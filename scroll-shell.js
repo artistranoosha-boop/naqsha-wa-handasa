@@ -42,13 +42,33 @@ function refreshPanel(id){const frame=frames.get(id);if(frame){frame.loading='ea
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data?.madar)return;const frame=[...frames.values()].find(f=>f.contentWindow===e.source);if(!frame)return;const d=e.data;if(d.type==='height'&&Number.isFinite(d.height))frame.style.height=Math.min(15000,Math.max(220,d.height))+'px';if(d.type==='progress'){window.madarProgressBadges?.();unlockResults();frames.forEach(f=>{if(f!==frame)tell(f,'progress')})}if(d.type==='ui-click')window.madarClickSound?.();if(d.type==='navigate')go(d.target);if(d.type==='active')frames.forEach(f=>{if(f!==frame)tell(f,'quiet')});if(d.type==='feedback'){if(Number.isFinite(d.dialogTop))window.scrollTo({top:Math.max(0,window.scrollY+frame.getBoundingClientRect().top+d.dialogTop-feedbackClearance(d.avoidStageNav)),behavior:'instant'});else frame.scrollIntoView({behavior:pref.reduce?'instant':'smooth',block:'center'})}});
 window.addEventListener('storage',e=>{if(e.key==='math-adventure.v1.madar-state'){window.madarProgressBadges?.();unlockResults();frames.forEach(f=>tell(f,'progress'))}});
 document.querySelector('#help').addEventListener('toggle',e=>{if(e.target.open)addFrame(document.querySelector('#help-frame'),'help','#help','كيف ألعب؟')});
-function start(){if(started)return;started=true;addFrame(document.querySelector('#welcome'),'welcome','#home','مرحبًا في نَقْشة وهندسة');addFrame(document.querySelector('#planet'),'planet','#world/geometry','كوكب الهندسة');document.querySelector('#station-buttons').innerHTML=titles.map((t,i)=>'<button data-station="'+i+'">'+t+'</button>').join('');document.querySelectorAll('[data-station]').forEach(b=>b.onclick=()=>showLesson(Number(b.dataset.station)));const station=new URLSearchParams(location.search).get('station');showLesson(/^[0-4]$/.test(station||'')?Number(station):0,false);addFrame(document.querySelector('#achievements-frame'),'achievements','#progress','إنجازاتي');addFrame(document.querySelector('#about-frame'),'about','#about','عن المشروع');}
+// Render the approved cover in the shell before lesson scripts finish.
+function mountWelcome(){
+ const host=document.querySelector('#welcome');
+ host.innerHTML=`<article class="adventure-welcome h-home"><section class="h-hero-copy"><span class="h-kicker">رحلة فلسطينية للصف الثالث</span><h1>نَقْشة وهندسة</h1><h2>من شكلٍ نراه… إلى مفهومٍ نبنيه.</h2><p>مع المعلمة رنا، نلاحظ الأشكال، نجرّب، ونبني اكتشافاتنا.</p><div class="h-actions"><a class="button" href="#world/geometry">ابدأ الاستكشاف</a><a class="button secondary" href="#help">كيف ألعب؟</a></div></section><div class="h-hero-art"><a class="h-hero-planet" href="#world/geometry" aria-label="افتح محطات كوكب الهندسة"><img fetchpriority="high" src="assets/heritage/planet-lessons-v2.webp" alt="كوكب تراثي بمحطات الشعاع والمستقيم يمينًا، ثم الزوايا والمستطيل والمربع والمثلث والمراجعة الشاملة"></a><div class="h-people"><img fetchpriority="high" src="assets/heritage/explorers.webp" alt="المعلمة رنا ورفيق المغامرة بالكوفية والتطريز الفلسطيني"></div><div class="h-hero-bird"><span class="bird-sprite h-shams" role="img" aria-label="شمس، عصفور الشمس الفلسطيني"></span></div></div></article>`;
+ host.classList.add('scene-visible');
+ host.querySelectorAll('a').forEach(a=>a.addEventListener('click',event=>{
+   event.preventDefault();
+   go(a.hash);
+ }));
+}
+function start(){if(started)return;started=true;mountWelcome();addFrame(document.querySelector('#planet'),'planet','#world/geometry','كوكب الهندسة');document.querySelector('#station-buttons').innerHTML=titles.map((t,i)=>'<button data-station="'+i+'">'+t+'</button>').join('');document.querySelectorAll('[data-station]').forEach(b=>b.onclick=()=>showLesson(Number(b.dataset.station)));const station=new URLSearchParams(location.search).get('station');showLesson(/^[0-4]$/.test(station||'')?Number(station):0,false);addFrame(document.querySelector('#achievements-frame'),'achievements','#progress','إنجازاتي');addFrame(document.querySelector('#about-frame'),'about','#about','عن المشروع');}
 // Start each page visit at the companion chooser, preserving existing preferences and progress.
 function beginCompanionVisit(){
  choice.querySelectorAll('[data-companion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.companion===pref.companion)));
  choice.addEventListener('close',()=>{if(['boy','girl'].includes(pref.companion))start()},{once:true});
  choice.showModal();
 }
-apply();beginCompanionVisit();
+function warmCover(){
+ if(location.protocol==='file:'||window.__MADAR_FILES)return;
+ // Warm the original cover artwork while the learner decides.
+ for(const file of ['planet-lessons-v2','explorers','shams-wings']){
+  const link=document.createElement('link');
+  link.rel='preload';link.as='image';link.fetchPriority='low';
+  link.href='assets/heritage/'+file+'.webp';
+  document.head.append(link);
+ }
+}
+apply();beginCompanionVisit();warmCover();
 
 window.addEventListener('resize',()=>frames.forEach(f=>tell(f,'viewport')));
