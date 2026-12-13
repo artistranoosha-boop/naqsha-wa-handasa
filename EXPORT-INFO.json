@@ -1,0 +1,10 @@
+{
+  "project": "نَقْشة وهندسة",
+  "version": 99,
+  "source_commit": "af79356987b03cc7e6c40b39b81c47f18407312e",
+  "site": "https://madar-alhandasa-rana.hospitabletanager16.chatgpt.site/",
+  "runtime_at_repository_root": true,
+  "offline_html": "Naqsha-Wa-Handasa-Offline-No-Audio-v99.html",
+  "offline_html_audio": false,
+  "audio_in_source_package": false
+}

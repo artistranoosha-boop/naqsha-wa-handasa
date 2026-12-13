@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-story03-acute-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل فتحة الباب أصغر من زاوية ركن الدفتر؟"
+    },
+    "correct": {
+      "file": "assets/audio/l02-story03-acute-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! هذه زاوية حادّة؛ فهي أصغر من الزاوية القائمة."
+    },
+    "hint": {
+      "file": "assets/audio/l02-story03-acute-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "انظر إلى ركن الدفتر المنقّط. هل يصل الباب إلى جانبه العلوي، أم تبقى فتحة الباب داخله؟"
+    },
+    "try": {
+      "file": "assets/audio/l02-story03-acute-try-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "حرّك الباب أولًا، ثم قارن فتحته بزاوية ركن الدفتر."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* A single, shared introduction to the established Palestinian sunbird companion. */
+(()=>{
+ 'use strict';
+ const nav=document.querySelector('header nav');
+ if(!nav||document.getElementById('shams-profile'))return;
+ const button=document.createElement('button');button.type='button';button.className='h-shams-profile-open';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','shams-profile');button.innerHTML='<span class="h-shams-profile-icon" aria-hidden="true"></span><span>مَن هو شمس؟</span>';nav.append(button);
+ const dialog=document.createElement('dialog');dialog.id='shams-profile';dialog.className='h-shams-profile';dialog.dir='rtl';dialog.setAttribute('aria-labelledby','shams-profile-title');dialog.innerHTML='<button type="button" class="h-shams-profile-close" aria-label="إغلاق التعريف بشمس">×</button><div class="h-shams-profile-art" role="img" aria-label="شمس، رفيق المغامرة المستوحى من عصفور الشمس الفلسطيني"></div><div class="h-shams-profile-copy"><h2 id="shams-profile-title">مرحبًا، أنا شمس!</h2><p>أنا رفيقك في «نَقْشة وهندسة»، وشخصيتي مستوحاة من عصفور الشمس الفلسطيني.</p><p>عندما تحتاج إلى مساعدة، اضغط «أعطني تلميحًا». سأساعدك على التفكير لتكتشف الإجابة بنفسك!</p><button type="button" class="h-shams-profile-return">هيا نكمل الاكتشاف</button></div>';document.body.append(dialog);
+ button.addEventListener('click',()=>{if(typeof stopAudio==='function')stopAudio();document.querySelectorAll('iframe').forEach(f=>{if(typeof tell==='function')tell(f,'quiet')});if(!dialog.open)dialog.showModal();dialog.querySelector('.h-shams-profile-return').focus();if(typeof tellHost==='function')requestAnimationFrame(()=>tellHost('feedback',{dialogTop:dialog.getBoundingClientRect().top}))});
+ dialog.querySelector('.h-shams-profile-close').addEventListener('click',()=>dialog.close());dialog.querySelector('.h-shams-profile-return').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(button.isConnected)button.focus({preventScroll:true})});
+})();

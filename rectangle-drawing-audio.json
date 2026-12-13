@@ -1,0 +1,41 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l03-drawing-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أكمل المستطيل على الشبكة. ارسم الضلعين الناقصين. ابدأ من نقطة، واسحب إلى النقطة المناسبة."
+    },
+    "correct": {
+      "file": "assets/audio/l03-drawing-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أكملت المستطيل برسم الضلع العلوي والضلع الأيمن. الشكل مغلق، وكل ضلعين متقابلين متساويان وزواياه قائمة."
+    },
+    "hint": {
+      "file": "assets/audio/l03-drawing-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ابحث عن مكان الرأس الرابع، ثم ارسم الضلعين اللذين يغلقان الإطار."
+    },
+    "retry": {
+      "file": "assets/audio/l03-drawing-retry.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "راجع الخطين: نحتاج ضلعًا أفقيًا يقابل الضلع السفلي، وضلعًا رأسيًا يقابل الضلع الأيسر، حتى يغلق المستطيل. تراجع عن الخط غير المناسب وأعد رسمه."
+    },
+    "empty": {
+      "file": "assets/audio/l03-drawing-empty.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ارسم خطًا بالسحب قبل التحقق. اختيار نقطة وحده لا يرسم ضلعًا."
+    },
+    "incomplete": {
+      "file": "assets/audio/l03-drawing-incomplete.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أكملت أحد الضلعين. ارسم الضلع الآخر لإغلاق المستطيل."
+    }
+  }
+}

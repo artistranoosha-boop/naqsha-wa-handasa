@@ -1,0 +1,11 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-warmup-intro-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "تأمّل البيت واكتشف. أين ترى شكلًا مربعًا؟ وأين ترى شكلًا مستطيلًا؟ المس جزءًا من البيت، ثم تتبّع حافته بإصبعك. هل تجد في غرفتك شيئًا يشبهه؟"
+    }
+  }
+}

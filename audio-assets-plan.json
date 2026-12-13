@@ -1,0 +1,518 @@
+{
+  "status": "awaiting_regeneration",
+  "note": "أسماء ومسارات للتسجيلات التي حُذفت. راجعي النصوص الحالية قبل إعادة التوليد، ولا تفعّلي الملف إلا بعد مراجعة التسجيل الجديد.",
+  "clips": {
+    "l01-01-goals-distinguish": {
+      "file": "assets/audio/l01-01-goals-distinguish.mp3",
+      "available": false
+    },
+    "l01-01-goals-draw": {
+      "file": "assets/audio/l01-01-goals-draw.mp3",
+      "available": false
+    },
+    "l01-01-goals-intro": {
+      "file": "assets/audio/l01-01-goals-intro.mp3",
+      "available": false
+    },
+    "l01-01-goals-name": {
+      "file": "assets/audio/l01-01-goals-name.mp3",
+      "available": false
+    },
+    "l01-02-warmup-hint": {
+      "file": "assets/audio/l01-02-warmup-hint.mp3",
+      "available": false
+    },
+    "l01-02-warmup-prompt": {
+      "file": "assets/audio/l01-02-warmup-prompt.mp3",
+      "available": false
+    },
+    "l01-03-explore-a-b": {
+      "file": "assets/audio/l01-03-explore-a-b.mp3",
+      "available": false
+    },
+    "l01-03-explore-a-c": {
+      "file": "assets/audio/l01-03-explore-a-c.mp3",
+      "available": false
+    },
+    "l01-03-explore-b-a": {
+      "file": "assets/audio/l01-03-explore-b-a.mp3",
+      "available": false
+    },
+    "l01-03-explore-b-c": {
+      "file": "assets/audio/l01-03-explore-b-c.mp3",
+      "available": false
+    },
+    "l01-03-explore-c-a": {
+      "file": "assets/audio/l01-03-explore-c-a.mp3",
+      "available": false
+    },
+    "l01-03-explore-c-b": {
+      "file": "assets/audio/l01-03-explore-c-b.mp3",
+      "available": false
+    },
+    "l01-03-explore-choose-second": {
+      "file": "assets/audio/l01-03-explore-choose-second.mp3",
+      "available": false
+    },
+    "l01-03-explore-prompt": {
+      "file": "assets/audio/l01-03-explore-prompt.mp3",
+      "available": false
+    },
+    "l01-03-explore-reset": {
+      "file": "assets/audio/l01-03-explore-reset.mp3",
+      "available": false
+    },
+    "l01-04-explain-01-segment": {
+      "file": "assets/audio/l01-04-explain-01-segment.mp3",
+      "available": false
+    },
+    "l01-04-explain-02-ray": {
+      "file": "assets/audio/l01-04-explain-02-ray.mp3",
+      "available": false
+    },
+    "l01-04-explain-03-line": {
+      "file": "assets/audio/l01-04-explain-03-line.mp3",
+      "available": false
+    },
+    "l01-04-explain-done": {
+      "file": "assets/audio/l01-04-explain-done.mp3",
+      "available": false
+    },
+    "l01-04-explain-fix-line": {
+      "file": "assets/audio/l01-04-explain-fix-line.mp3",
+      "available": false
+    },
+    "l01-04-explain-fix-ray": {
+      "file": "assets/audio/l01-04-explain-fix-ray.mp3",
+      "available": false
+    },
+    "l01-04-explain-intro": {
+      "file": "assets/audio/l01-04-explain-intro.mp3",
+      "available": false
+    },
+    "l01-05-clock-next": {
+      "file": "assets/audio/l01-05-clock-next.mp3",
+      "available": false
+    },
+    "l01-05-clock-observation": {
+      "file": "assets/audio/l01-05-clock-observation.mp3",
+      "available": false
+    },
+    "l01-05-clock-prompt": {
+      "file": "assets/audio/l01-05-clock-prompt.mp3",
+      "available": false
+    },
+    "l01-05-draw-done": {
+      "file": "assets/audio/l01-05-draw-done.mp3",
+      "available": false
+    },
+    "l01-05-draw-line-arrows": {
+      "file": "assets/audio/l01-05-draw-line-arrows.mp3",
+      "available": false
+    },
+    "l01-05-draw-line-correct": {
+      "file": "assets/audio/l01-05-draw-line-correct.mp3",
+      "available": false
+    },
+    "l01-05-draw-line-prompt": {
+      "file": "assets/audio/l01-05-draw-line-prompt.mp3",
+      "available": false
+    },
+    "l01-05-draw-miss-points": {
+      "file": "assets/audio/l01-05-draw-miss-points.mp3",
+      "available": false
+    },
+    "l01-05-draw-ray-arrows": {
+      "file": "assets/audio/l01-05-draw-ray-arrows.mp3",
+      "available": false
+    },
+    "l01-05-draw-ray-correct": {
+      "file": "assets/audio/l01-05-draw-ray-correct.mp3",
+      "available": false
+    },
+    "l01-05-draw-ray-prompt": {
+      "file": "assets/audio/l01-05-draw-ray-prompt.mp3",
+      "available": false
+    },
+    "l01-05-draw-second-point": {
+      "file": "assets/audio/l01-05-draw-second-point.mp3",
+      "available": false
+    },
+    "l01-05-draw-short-stroke": {
+      "file": "assets/audio/l01-05-draw-short-stroke.mp3",
+      "available": false
+    },
+    "l01-05-draw-wrong-origin": {
+      "file": "assets/audio/l01-05-draw-wrong-origin.mp3",
+      "available": false
+    },
+    "l01-06-apply-done": {
+      "file": "assets/audio/l01-06-apply-done.mp3",
+      "available": false
+    },
+    "l01-06-apply-fix-points": {
+      "file": "assets/audio/l01-06-apply-fix-points.mp3",
+      "available": false
+    },
+    "l01-06-apply-fix-shape": {
+      "file": "assets/audio/l01-06-apply-fix-shape.mp3",
+      "available": false
+    },
+    "l01-06-apply-intro": {
+      "file": "assets/audio/l01-06-apply-intro.mp3",
+      "available": false
+    },
+    "l01-06-apply-line-correct": {
+      "file": "assets/audio/l01-06-apply-line-correct.mp3",
+      "available": false
+    },
+    "l01-06-apply-line-hint": {
+      "file": "assets/audio/l01-06-apply-line-hint.mp3",
+      "available": false
+    },
+    "l01-06-apply-line-question": {
+      "file": "assets/audio/l01-06-apply-line-question.mp3",
+      "available": false
+    },
+    "l01-06-apply-missing-points": {
+      "file": "assets/audio/l01-06-apply-missing-points.mp3",
+      "available": false
+    },
+    "l01-06-apply-missing-shape": {
+      "file": "assets/audio/l01-06-apply-missing-shape.mp3",
+      "available": false
+    },
+    "l01-06-apply-ray-correct": {
+      "file": "assets/audio/l01-06-apply-ray-correct.mp3",
+      "available": false
+    },
+    "l01-06-apply-ray-hint": {
+      "file": "assets/audio/l01-06-apply-ray-hint.mp3",
+      "available": false
+    },
+    "l01-06-apply-ray-question": {
+      "file": "assets/audio/l01-06-apply-ray-question.mp3",
+      "available": false
+    },
+    "l01-06-apply-retry": {
+      "file": "assets/audio/l01-06-apply-retry.mp3",
+      "available": false
+    },
+    "l01-06-apply-segment-correct": {
+      "file": "assets/audio/l01-06-apply-segment-correct.mp3",
+      "available": false
+    },
+    "l01-06-apply-segment-hint": {
+      "file": "assets/audio/l01-06-apply-segment-hint.mp3",
+      "available": false
+    },
+    "l01-06-apply-segment-question": {
+      "file": "assets/audio/l01-06-apply-segment-question.mp3",
+      "available": false
+    },
+    "l01-07-name-application-done": {
+      "file": "assets/audio/l01-07-name-application-done.mp3",
+      "available": false
+    },
+    "l01-07-name-assessment-done": {
+      "file": "assets/audio/l01-07-name-assessment-done.mp3",
+      "available": false
+    },
+    "l01-07-name-line-correct": {
+      "file": "assets/audio/l01-07-name-line-correct.mp3",
+      "available": false
+    },
+    "l01-07-name-line-hint": {
+      "file": "assets/audio/l01-07-name-line-hint.mp3",
+      "available": false
+    },
+    "l01-07-name-line-prompt": {
+      "file": "assets/audio/l01-07-name-line-prompt.mp3",
+      "available": false
+    },
+    "l01-07-name-missing-point": {
+      "file": "assets/audio/l01-07-name-missing-point.mp3",
+      "available": false
+    },
+    "l01-07-name-ray-ab-correct": {
+      "file": "assets/audio/l01-07-name-ray-ab-correct.mp3",
+      "available": false
+    },
+    "l01-07-name-ray-ac-correct": {
+      "file": "assets/audio/l01-07-name-ray-ac-correct.mp3",
+      "available": false
+    },
+    "l01-07-name-ray-ad-correct": {
+      "file": "assets/audio/l01-07-name-ray-ad-correct.mp3",
+      "available": false
+    },
+    "l01-07-name-ray-prompt": {
+      "file": "assets/audio/l01-07-name-ray-prompt.mp3",
+      "available": false
+    },
+    "l01-07-name-ray-retry": {
+      "file": "assets/audio/l01-07-name-ray-retry.mp3",
+      "available": false
+    },
+    "l01-07-name-segment-correct": {
+      "file": "assets/audio/l01-07-name-segment-correct.mp3",
+      "available": false
+    },
+    "l01-07-name-segment-hint": {
+      "file": "assets/audio/l01-07-name-segment-hint.mp3",
+      "available": false
+    },
+    "l01-07-name-segment-prompt": {
+      "file": "assets/audio/l01-07-name-segment-prompt.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-done": {
+      "file": "assets/audio/l01-08-quiz-draw-done.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-empty": {
+      "file": "assets/audio/l01-08-quiz-draw-empty.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-line": {
+      "file": "assets/audio/l01-08-quiz-draw-line.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-line-correct": {
+      "file": "assets/audio/l01-08-quiz-draw-line-correct.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-line-retry": {
+      "file": "assets/audio/l01-08-quiz-draw-line-retry.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-ray": {
+      "file": "assets/audio/l01-08-quiz-draw-ray.mp3",
+      "available": false
+    },
+    "l01-08-quiz-draw-ray-retry": {
+      "file": "assets/audio/l01-08-quiz-draw-ray-retry.mp3",
+      "available": false
+    },
+    "l01-08-quiz-intro": {
+      "file": "assets/audio/l01-08-quiz-intro.mp3",
+      "available": false
+    },
+    "l01-08-quiz-missing": {
+      "file": "assets/audio/l01-08-quiz-missing.mp3",
+      "available": false
+    },
+    "l01-08-quiz-next-drawing": {
+      "file": "assets/audio/l01-08-quiz-next-drawing.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q01": {
+      "file": "assets/audio/l01-08-quiz-q01.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q01-correct": {
+      "file": "assets/audio/l01-08-quiz-q01-correct.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q01-hint": {
+      "file": "assets/audio/l01-08-quiz-q01-hint.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q02": {
+      "file": "assets/audio/l01-08-quiz-q02.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q02-correct": {
+      "file": "assets/audio/l01-08-quiz-q02-correct.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q02-hint": {
+      "file": "assets/audio/l01-08-quiz-q02-hint.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q03": {
+      "file": "assets/audio/l01-08-quiz-q03.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q03-correct": {
+      "file": "assets/audio/l01-08-quiz-q03-correct.mp3",
+      "available": false
+    },
+    "l01-08-quiz-q03-hint": {
+      "file": "assets/audio/l01-08-quiz-q03-hint.mp3",
+      "available": false
+    },
+    "l01-08-quiz-retry": {
+      "file": "assets/audio/l01-08-quiz-retry.mp3",
+      "available": false
+    },
+    "l01-09-review-after-retry": {
+      "file": "assets/audio/l01-09-review-after-retry.mp3",
+      "available": false
+    },
+    "l01-09-review-drawing": {
+      "file": "assets/audio/l01-09-review-drawing.mp3",
+      "available": false
+    },
+    "l01-09-review-first-try": {
+      "file": "assets/audio/l01-09-review-first-try.mp3",
+      "available": false
+    },
+    "l01-09-review-how": {
+      "file": "assets/audio/l01-09-review-how.mp3",
+      "available": false
+    },
+    "l01-09-review-intro": {
+      "file": "assets/audio/l01-09-review-intro.mp3",
+      "available": false
+    },
+    "l01-09-review-keep-practicing": {
+      "file": "assets/audio/l01-09-review-keep-practicing.mp3",
+      "available": false
+    },
+    "l01-09-review-pending-star": {
+      "file": "assets/audio/l01-09-review-pending-star.mp3",
+      "available": false
+    },
+    "l01-09-review-return-map": {
+      "file": "assets/audio/l01-09-review-return-map.mp3",
+      "available": false
+    },
+    "l01-10-summary-finish": {
+      "file": "assets/audio/l01-10-summary-finish.mp3",
+      "available": false
+    },
+    "l01-10-summary-intro": {
+      "file": "assets/audio/l01-10-summary-intro.mp3",
+      "available": false
+    },
+    "l01-10-summary-line": {
+      "file": "assets/audio/l01-10-summary-line.mp3",
+      "available": false
+    },
+    "l01-10-summary-ray": {
+      "file": "assets/audio/l01-10-summary-ray.mp3",
+      "available": false
+    },
+    "l01-10-summary-segment": {
+      "file": "assets/audio/l01-10-summary-segment.mp3",
+      "available": false
+    },
+    "station-data-01-pictures": {
+      "file": "assets/audio/station-data-01-pictures.mp3",
+      "available": false
+    },
+    "station-data-02-tables": {
+      "file": "assets/audio/station-data-02-tables.mp3",
+      "available": false
+    },
+    "station-data-03-review": {
+      "file": "assets/audio/station-data-03-review.mp3",
+      "available": false
+    },
+    "station-geometry-02-angles": {
+      "file": "assets/audio/station-geometry-02-angles.mp3",
+      "available": false
+    },
+    "station-geometry-03-quadrilaterals": {
+      "file": "assets/audio/station-geometry-03-quadrilaterals.mp3",
+      "available": false
+    },
+    "station-geometry-04-triangle": {
+      "file": "assets/audio/station-geometry-04-triangle.mp3",
+      "available": false
+    },
+    "station-geometry-05-review": {
+      "file": "assets/audio/station-geometry-05-review.mp3",
+      "available": false
+    },
+    "ui-01-welcome": {
+      "file": "assets/audio/ui-01-welcome.mp3",
+      "available": false
+    },
+    "ui-02-help": {
+      "file": "assets/audio/ui-02-help.mp3",
+      "available": false
+    },
+    "ui-03-worlds": {
+      "file": "assets/audio/ui-03-worlds.mp3",
+      "available": false
+    },
+    "ui-04-geometry": {
+      "file": "assets/audio/ui-04-geometry.mp3",
+      "available": false
+    },
+    "ui-05-data": {
+      "file": "assets/audio/ui-05-data.mp3",
+      "available": false
+    },
+    "ui-06-lab": {
+      "file": "assets/audio/ui-06-lab.mp3",
+      "available": false
+    },
+    "ui-07-challenges": {
+      "file": "assets/audio/ui-07-challenges.mp3",
+      "available": false
+    },
+    "ui-08-progress": {
+      "file": "assets/audio/ui-08-progress.mp3",
+      "available": false
+    },
+    "ui-09-about": {
+      "file": "assets/audio/ui-09-about.mp3",
+      "available": false
+    },
+    "ui-10-cover-title": {
+      "file": "assets/audio/ui-10-cover-title.mp3",
+      "available": false
+    },
+    "ui-11-cover-start": {
+      "file": "assets/audio/ui-11-cover-start.mp3",
+      "available": false
+    },
+    "ui-12-help-lesson-steps": {
+      "file": "assets/audio/ui-12-help-lesson-steps.mp3",
+      "available": false
+    },
+    "ui-13-help-audio": {
+      "file": "assets/audio/ui-13-help-audio.mp3",
+      "available": false
+    },
+    "ui-14-help-hints": {
+      "file": "assets/audio/ui-14-help-hints.mp3",
+      "available": false
+    },
+    "ui-15-help-feedback": {
+      "file": "assets/audio/ui-15-help-feedback.mp3",
+      "available": false
+    },
+    "ui-16-world-choice": {
+      "file": "assets/audio/ui-16-world-choice.mp3",
+      "available": false
+    },
+    "ui-17-geometry-stations": {
+      "file": "assets/audio/ui-17-geometry-stations.mp3",
+      "available": false
+    },
+    "ui-18-data-stations": {
+      "file": "assets/audio/ui-18-data-stations.mp3",
+      "available": false
+    },
+    "ui-19-lab-help": {
+      "file": "assets/audio/ui-19-lab-help.mp3",
+      "available": false
+    },
+    "ui-20-challenges-help": {
+      "file": "assets/audio/ui-20-challenges-help.mp3",
+      "available": false
+    },
+    "ui-21-progress-review": {
+      "file": "assets/audio/ui-21-progress-review.mp3",
+      "available": false
+    },
+    "ui-22-station-preview": {
+      "file": "assets/audio/ui-22-station-preview.mp3",
+      "available": false
+    }
+  }
+}

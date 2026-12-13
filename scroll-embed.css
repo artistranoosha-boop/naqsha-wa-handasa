@@ -1,0 +1,8 @@
+html,body{margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;overflow:hidden!important}body>header,body>footer,.journey-heading,.journey-steps,.warmup-heading,.scene-status,.scene-buttons-mobile{display:none!important}#content{width:100%!important;max-width:none!important;margin:0!important;padding:8px!important;box-sizing:border-box;animation:none!important;min-height:0!important}.scene-crop{overflow:hidden;display:flow-root;border-radius:24px}.scene-crop .scene{margin-top:-9.1%;margin-bottom:-5.6%;min-width:0!important;animation:none!important}.scene{min-width:0!important}body.scene-mode main{overflow:visible!important}article,.page{margin:0!important;padding:0!important}.panel{margin:0!important}.transition-enter{animation:none!important}h1{font-size:2rem}dialog{position:fixed;max-height:90vh}body[data-theme=bold] .panel{border:2px solid #607ca6}body[data-theme=lively] .panel{border:2px solid #b7a5ea}
+
+.scene-crop.planet-crop .scene{margin-top:-7.2%;margin-bottom:-5.6%}
+/* Modal height follows the outer viewport rather than the tall activity frame. */
+dialog{max-height:var(--host-dialog-height,70vh)!important;overflow-y:auto;overscroll-behavior:contain}
+
+/* The accordion already provides the help title in the scrolling site. */
+body[data-scroll-embed=true] .h-help .h-section-heading>h1{display:none}

@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-story03-obtuse-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل فتحة الباب أكبر من زاوية ركن الدفتر؟"
+    },
+    "correct": {
+      "file": "assets/audio/l02-story03-obtuse-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! هذه زاوية منفرجة؛ فهي أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة."
+    },
+    "hint": {
+      "file": "assets/audio/l02-story03-obtuse-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "انظر إلى ركن الدفتر المنقّط. هل تجاوز الباب جانبه العلوي؟ قارن مقدار الفتحة."
+    },
+    "try": {
+      "file": "assets/audio/l02-story03-obtuse-try-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "حرّك الباب أولًا، ثم قارن فتحته بزاوية ركن الدفتر."
+    }
+  }
+}

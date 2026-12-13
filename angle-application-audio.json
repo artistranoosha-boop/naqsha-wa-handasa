@@ -1,0 +1,113 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-application-window-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما نوع الزاوية المضيئة؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+    },
+    "correct": {
+      "file": "assets/audio/l02-application-window-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! الزاوية قائمة لأنها تطابق زاوية ركن الدفتر، ورأسها نقطة التقاء الضلعين البنفسجيين."
+    },
+    "type": {
+      "file": "assets/audio/l02-application-window-type-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حدّدت الرأس الصحيح. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر."
+    },
+    "vertex": {
+      "file": "assets/audio/l02-application-window-vertex-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ تتبّع الضلعين البنفسجيين حتى يلتقيا في نقطة واحدة."
+    },
+    "both": {
+      "file": "assets/audio/l02-application-window-both-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حاول مرة أخرى. قارن الزاوية بركن الدفتر، ثم ابحث عن نقطة التقاء الضلعين البنفسجيين."
+    },
+    "hint": {
+      "file": "assets/audio/l02-application-window-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "تتبّع الضلعين البنفسجيين حتى يلتقيا، وقارن فتحتهما بركن الدفتر."
+    },
+    "roof-question": {
+      "file": "assets/audio/l02-application-roof-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما نوع الزاوية المضيئة في السقف؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+    },
+    "roof-correct": {
+      "file": "assets/audio/l02-application-roof-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! هذه زاوية حادّة لأنها أصغر من الزاوية القائمة، ورأسها نقطة التقاء الضلعين البنفسجيين عند قاعدة السقف."
+    },
+    "roof-type": {
+      "file": "assets/audio/l02-application-roof-type-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حدّدت الرأس الصحيح. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر."
+    },
+    "roof-vertex": {
+      "file": "assets/audio/l02-application-roof-vertex-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ تتبّع الضلعين البنفسجيين حتى يلتقيا عند قاعدة السقف."
+    },
+    "roof-both": {
+      "file": "assets/audio/l02-application-roof-both-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حاول مرة أخرى. قارن الزاوية المضيئة بركن الدفتر، ثم ابحث عن نقطة التقاء الضلعين البنفسجيين."
+    },
+    "roof-hint": {
+      "file": "assets/audio/l02-application-roof-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ابدأ من قاعدة السقف: تتبّع الضلع الأفقي والضلع المائل البنفسجيين حتى يلتقيا، ثم قارن الفتحة بالزاوية القائمة."
+    },
+    "laptop-question": {
+      "file": "assets/audio/l02-application-laptop-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما نوع الزاوية المضيئة بين الشاشة ولوحة المفاتيح؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+    },
+    "laptop-correct": {
+      "file": "assets/audio/l02-application-laptop-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! هذه زاوية منفرجة لأنها أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة، ورأسها نقطة التقاء الضلعين عند مفصل الشاشة."
+    },
+    "laptop-type": {
+      "file": "assets/audio/l02-application-laptop-type-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حدّدت الرأس الصحيح عند المفصل. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر."
+    },
+    "laptop-vertex": {
+      "file": "assets/audio/l02-application-laptop-vertex-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ ابحث عن نقطة التقاء ضلع الشاشة وضلع لوحة المفاتيح."
+    },
+    "laptop-both": {
+      "file": "assets/audio/l02-application-laptop-both-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حاول مرة أخرى. قارن الفتحة المضيئة بالزاوية القائمة، ثم حدّد نقطة التقاء الضلعين عند مفصل الشاشة."
+    },
+    "laptop-hint": {
+      "file": "assets/audio/l02-application-laptop-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "انظر إلى الحاسوب من الجانب: تتبّع ضلع الشاشة وضلع لوحة المفاتيح حتى يلتقيا، ولاحظ هل تتجاوز الفتحة زاوية ركن الدفتر."
+    }
+  }
+}

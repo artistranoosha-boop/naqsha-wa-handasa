@@ -1,0 +1,23 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-summary-intro-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "تعلّمنا خصائص المستطيل والمربع. كلاهما له أربعة أضلاع وأربعة رؤوس وأربع زوايا قائمة. في المستطيل كل ضلعين متقابلين متساويان. وفي المربع الأضلاع الأربعة متساوية. لا تتغيّر هذه الخصائص عند تدوير الشكل. نستنتج الأطوال من الخصائص، ونعدّ وحدات الشبكة لنرسم أضلاعًا مستقيمة."
+    },
+    "rectangle": {
+      "file": "assets/audio/l03-summary-rectangle-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "المستطيل له أربعة أضلاع وأربعة رؤوس. كل ضلعين متقابلين متساويان، وزواياه الأربع قائمة."
+    },
+    "square": {
+      "file": "assets/audio/l03-summary-square-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "المربع له أربعة أضلاع وأربعة رؤوس. أضلاعه الأربعة متساوية، وزواياه الأربع قائمة."
+    }
+  }
+}

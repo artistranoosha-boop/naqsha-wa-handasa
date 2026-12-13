@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "goal-1": {
+      "file": "assets/audio/l03-objective-1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أميّز المستطيل والمربع في الأشياء من حولي."
+    },
+    "goal-2": {
+      "file": "assets/audio/l03-objective-2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحدّد أضلاعهما ورؤوسهما وزواياهما القائمة."
+    },
+    "goal-3": {
+      "file": "assets/audio/l03-objective-3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أقارن أطوال الأضلاع وأجد طول الضلع المجهول."
+    },
+    "goal-4": {
+      "file": "assets/audio/l03-objective-4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أرسم المستطيل والمربع على الشبكة وأكمل رسمهما."
+    }
+  }
+}

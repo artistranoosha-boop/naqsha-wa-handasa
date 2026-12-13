@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "lesson": "المثلث",
+  "status": "awaiting_recordings",
+  "clips": {
+    "goal-0": {
+      "speaker": "teacher",
+      "text": "أميّز المثلث وأكوّنه من ثلاث نقاط لا تقع على مستقيم واحد.",
+      "file": "assets/audio/l04-goal-0.mp3",
+      "available": false
+    },
+    "goal-1": {
+      "speaker": "teacher",
+      "text": "أسمّي رؤوس المثلث وأضلاعه وزواياه.",
+      "file": "assets/audio/l04-goal-1.mp3",
+      "available": false
+    },
+    "goal-2": {
+      "speaker": "teacher",
+      "text": "أصنّف المثلثات بحسب زواياها: حادّة، قائمة، منفرجة.",
+      "file": "assets/audio/l04-goal-2.mp3",
+      "available": false
+    },
+    "goal-3": {
+      "speaker": "teacher",
+      "text": "أرسم مثلثًا على الشبكة وأختار رأسه الثالث.",
+      "file": "assets/audio/l04-goal-3.mp3",
+      "available": false
+    },
+    "goal-4": {
+      "speaker": "teacher",
+      "text": "أعدّ المثلثات داخل شكل مركّب.",
+      "file": "assets/audio/l04-goal-4.mp3",
+      "available": false
+    },
+    "warmup": {
+      "speaker": "teacher",
+      "text": "انظر إلى الراية والمسطرة وسقف البيت. تتبّع الحواف المستقيمة.",
+      "file": "assets/audio/l04-warmup.mp3",
+      "available": false
+    },
+    "story-frame-bird": {
+      "speaker": "bird",
+      "text": "أريد إطارًا من ثلاثة عيدان.",
+      "file": "assets/audio/l04-story-frame-bird.mp3",
+      "available": false
+    },
+    "story-frame-child": {
+      "speaker": "child",
+      "available": false
+    },
+    "story-frame-child-girl": {
+      "speaker": "girl",
+      "text": "جمعت عودين… كيف أغلق الإطار؟",
+      "file": "assets/audio/l04-story-frame-child-girl.mp3",
+      "available": false
+    },
+    "story-frame-child-boy": {
+      "speaker": "boy",
+      "text": "جمعت عودين… كيف أغلق الإطار؟",
+      "file": "assets/audio/l04-story-frame-child-boy.mp3",
+      "available": false
+    },
+    "story-frame-teacher": {
+      "speaker": "teacher",
+      "text": "أضف العود الثالث ليصل بين الطرفين.",
+      "file": "assets/audio/l04-story-frame-teacher.mp3",
+      "available": false
+    },
+    "quiz-0-question": {
+      "text": "يمكن تكوين مثلث من ثلاث نقاط تقع على مستقيم واحد.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-0-question.mp3",
+      "available": false
+    },
+    "summary-intro": {
+      "speaker": "teacher",
+      "text": "المثلث شكل مغلق له ثلاثة أضلاع، وثلاثة رؤوس، وثلاث زوايا.",
+      "file": "assets/audio/l04-summary-intro.mp3",
+      "available": false
+    },
+    "summary-acute": {
+      "speaker": "teacher",
+      "text": "زواياه الثلاث حادّة.",
+      "file": "assets/audio/l04-summary-acute.mp3",
+      "available": false
+    },
+    "summary-right": {
+      "speaker": "teacher",
+      "text": "له زاوية قائمة.",
+      "file": "assets/audio/l04-summary-right.mp3",
+      "available": false
+    },
+    "summary-obtuse": {
+      "speaker": "teacher",
+      "text": "له زاوية منفرجة.",
+      "file": "assets/audio/l04-summary-obtuse.mp3",
+      "available": false
+    },
+    "story-parts-teacher": {
+      "speaker": "teacher",
+      "text": "المس كل جزء، وعدّه مرة واحدة.",
+      "file": "assets/audio/l04-story-parts-teacher.mp3",
+      "available": false
+    },
+    "story-names": {
+      "speaker": "teacher",
+      "text": "نسمّي الضلع بحرفَي طرفيه، ونسمّي الرأس أو الزاوية بحرف الرأس.",
+      "file": "assets/audio/l04-story-names.mp3",
+      "available": false
+    },
+    "story-angle-instruction": {
+      "speaker": "teacher",
+      "text": "اختر كل رأس لتضع عليه قالب الزاوية القائمة وتقارن الفتحتين.",
+      "file": "assets/audio/l04-story-angle-instruction.mp3",
+      "available": false
+    },
+    "quiz-1-question": {
+      "text": "أكمل اسم الضلع المضيء بحرفَي طرفيه.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-1-question.mp3",
+      "available": false
+    },
+    "quiz-2-question": {
+      "text": "قارنتُ زوايا مثلث بالزاوية القائمة، فوجدتُ زواياه الثلاث أصغر منها. ما نوع المثلث؟",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-2-question.mp3",
+      "available": false
+    },
+    "quiz-3-question": {
+      "text": "أكمل رسم مثلث قائم الزاوية، مستعينًا بالضلع المرسوم.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-3-question.mp3",
+      "available": false
+    },
+    "quiz-4-question": {
+      "text": "كم مثلثًا في الشكل؟ عدّ المثلثات الصغيرة والكبيرة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-4-question.mp3",
+      "available": false
+    },
+    "quiz-0-correct": {
+      "text": "العبارة خطأ؛ النقاط الثلاث على مستقيم واحد لا تكوّن مثلثًا مغلقًا. نحتاج إلى ثلاث نقاط لا تقع على مستقيم واحد.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-0-correct.mp3",
+      "available": false
+    },
+    "quiz-1-correct": {
+      "text": "اسم الضلع أ ج أو ج أ؛ نسمّي الضلع بحرفَي نقطتَي طرفيه، ويصح الترتيبان.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-1-correct.mp3",
+      "available": false
+    },
+    "quiz-2-correct": {
+      "text": "هو مثلث حادّ الزوايا؛ لأن زواياه الثلاث أصغر من الزاوية القائمة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-2-correct.mp3",
+      "available": false
+    },
+    "quiz-3-correct": {
+      "text": "أكملت ضلعين مستقيمين لإغلاق مثلث له زاوية قائمة. يصح كل موضع للرأس الثالث يحقق ذلك.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-3-correct.mp3",
+      "available": false
+    },
+    "quiz-4-correct": {
+      "text": "في الشكل ٦ مثلثات: ثلاثة صغيرة، واثنان يتكوّن كل منهما من جزأين، والمثلث الكامل.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-4-correct.mp3",
+      "available": false
+    },
+    "quiz-0-hint": {
+      "text": "تخيّل وصل النقاط الثلاث وهي على خط واحد. هل تحصل على شكل مغلق له ثلاثة أضلاع؟",
+      "speaker": "bird",
+      "file": "assets/audio/l04-quiz-0-hint.mp3",
+      "available": false
+    },
+    "quiz-0-retry": {
+      "text": "حاول مرة أخرى. تخيّل وصل النقاط الثلاث وهي على خط واحد. هل تحصل على شكل مغلق له ثلاثة أضلاع؟",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-0-retry.mp3",
+      "available": false
+    },
+    "quiz-1-hint": {
+      "text": "تتبّع الضلع الذهبي، واقرأ الحرف الموجود عند كل طرف.",
+      "speaker": "bird",
+      "file": "assets/audio/l04-quiz-1-hint.mp3",
+      "available": false
+    },
+    "quiz-1-retry": {
+      "text": "حاول مرة أخرى. تتبّع الضلع الذهبي، واقرأ الحرف الموجود عند كل طرف.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-1-retry.mp3",
+      "available": false
+    },
+    "quiz-2-hint": {
+      "text": "ما اسم الزاوية الأصغر من الزاوية القائمة؟ فكّر في الزوايا الثلاث معًا.",
+      "speaker": "bird",
+      "file": "assets/audio/l04-quiz-2-hint.mp3",
+      "available": false
+    },
+    "quiz-2-retry": {
+      "text": "حاول مرة أخرى. ما اسم الزاوية الأصغر من الزاوية القائمة؟ فكّر في الزوايا الثلاث معًا.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-2-retry.mp3",
+      "available": false
+    },
+    "quiz-3-hint": {
+      "text": "جرّب اختيار الرأس فوق أحد طرفَي الضلع، ثم ارسم الضلعين الناقصين. هذه طريقة صحيحة من عدة طرق.",
+      "speaker": "bird",
+      "file": "assets/audio/l04-quiz-3-hint.mp3",
+      "available": false
+    },
+    "quiz-3-retry": {
+      "text": "حاول مرة أخرى. جرّب اختيار الرأس فوق أحد طرفَي الضلع، ثم ارسم الضلعين الناقصين. هذه طريقة صحيحة من عدة طرق.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-3-retry.mp3",
+      "available": false
+    },
+    "quiz-4-hint": {
+      "text": "عدّ الصغار أولًا، ثم ابحث عن مثلثات تضم أكثر من جزء، ولا تنسَ الشكل الكامل.",
+      "speaker": "bird",
+      "file": "assets/audio/l04-quiz-4-hint.mp3",
+      "available": false
+    },
+    "quiz-4-retry": {
+      "text": "حاول مرة أخرى. عدّ الصغار أولًا، ثم ابحث عن مثلثات تضم أكثر من جزء، ولا تنسَ الشكل الكامل.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-quiz-4-retry.mp3",
+      "available": false
+    },
+    "angle-0-0": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-0-0.mp3",
+      "available": false
+    },
+    "angle-0-1": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-0-1.mp3",
+      "available": false
+    },
+    "angle-0-2": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-0-2.mp3",
+      "available": false
+    },
+    "angle-1-0": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-1-0.mp3",
+      "available": false
+    },
+    "angle-1-1": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-1-1.mp3",
+      "available": false
+    },
+    "angle-1-2": {
+      "text": "تطابق الزاوية القائمة؛ إنها زاوية قائمة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-1-2.mp3",
+      "available": false
+    },
+    "angle-2-0": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-2-0.mp3",
+      "available": false
+    },
+    "angle-2-1": {
+      "text": "أصغر من الزاوية القائمة؛ إنها زاوية حادّة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-2-1.mp3",
+      "available": false
+    },
+    "angle-2-2": {
+      "text": "أوسع من الزاوية القائمة؛ إنها زاوية منفرجة.",
+      "speaker": "teacher",
+      "file": "assets/audio/l04-angle-2-2.mp3",
+      "available": false
+    }
+  },
+  "voice_descriptions": {
+    "teacher": "صوت امرأة عربية بالغة، دافئ وواضح ومطمئن، فصحى مبسطة بإيقاع طبيعي مناسب للصف الثالث، دون نبرة آلية أو مبالغة.",
+    "boy": "صوت طفل صغير في عمر ثماني إلى تسع سنوات، فضولي وعفوي، فصحى واضحة، دون نبرة شبابية بالغة أو رفع طبقة مصطنع.",
+    "girl": "صوت طفلة في عمر ثماني إلى تسع سنوات، طبيعي ومشرق وفضولي، فصحى واضحة دون مبالغة أو إيقاع آلي.",
+    "bird": "شخصية عصفور مرحة بصوت حواري عربي خفيف وواضح، نبرة ودودة ووقفات طبيعية، دون صرير أو سرعة تعيق الفهم."
+  }
+}

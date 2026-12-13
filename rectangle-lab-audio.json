@@ -1,0 +1,11 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-lab-intro-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حرّك النقطة لتغيّر طول الإطار وعرضه، أو استخدم شريطي التحكم. جرّب إطارًا مختلف الأبعاد، ثم اجعل الطول والعرض متساويين. ماذا تلاحظ؟"
+    }
+  }
+}

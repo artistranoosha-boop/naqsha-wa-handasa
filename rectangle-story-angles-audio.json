@@ -1,0 +1,35 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-story-angles-intro.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لنختبر زوايا الإطار بزاوية المثلث القائم. اختر زاوية الإطار، وضع زاوية الأداة عليها، ودوّر الأداة حتى ينطبق ضلعاها على ضلعي الزاوية."
+    },
+    "hint": {
+      "file": "assets/audio/l03-story-angles-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ثبّت نقطة الأداة عند رأس الزاوية، ثم دوّرها حتى يسير كل ضلع منها على أحد ضلعي زاوية الإطار."
+    },
+    "rotate": {
+      "file": "assets/audio/l03-story-angles-rotate.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "نقطة الأداة في مكانها. دوّرها حتى ينطبق ضلعا الزاوية القائمة على ضلعي زاوية الإطار."
+    },
+    "correct": {
+      "file": "assets/audio/l03-story-angles-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "تطابقت الزاويتان؛ هذه زاوية قائمة."
+    },
+    "complete": {
+      "file": "assets/audio/l03-story-angles-complete.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اختبرنا الزوايا الأربع. كل زوايا المستطيل قائمة."
+    }
+  }
+}

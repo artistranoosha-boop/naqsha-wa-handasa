@@ -1,0 +1,7 @@
+.natural-context{max-width:55rem;line-height:1.9;color:var(--v-ink,#193d70)}
+.natural-task-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.5rem}
+.natural-gate{width:100%;max-height:380px;overflow:visible}
+.natural-options{display:flex;gap:.65rem;flex-wrap:wrap;margin:1.25rem 0}
+.natural-options [aria-pressed=true]{outline:3px solid var(--v-gold,#d7a227);outline-offset:3px}
+.summary-card.ray .summary-original-teacher{height:230px!important;object-fit:contain!important}
+@media(max-width:700px){.natural-task-layout{grid-template-columns:1fr}.natural-gate{grid-row:1;max-height:260px}}

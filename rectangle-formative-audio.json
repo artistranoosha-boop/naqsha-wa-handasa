@@ -1,0 +1,125 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "q1-question": {
+      "file": "assets/audio/l03-formative-q1-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أيّ الأشكال الآتية مربّع؟"
+    },
+    "q1-correct": {
+      "file": "assets/audio/l03-formative-q1-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "الشكل ب مربع؛ أضلاعه الأربعة متساوية وزواياه الأربع قائمة، حتى وهو مائل."
+    },
+    "q1-hint": {
+      "file": "assets/audio/l03-formative-q1-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ابحث عن شكل أضلاعه الأربعة متساوية وزواياه الأربع قائمة."
+    },
+    "q1-retry": {
+      "file": "assets/audio/l03-formative-q1-retry.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "راجع الفكرة. ابحث عن شكل أضلاعه الأربعة متساوية وزواياه الأربع قائمة."
+    },
+    "q1-support": {
+      "file": "assets/audio/l03-formative-q1-support.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "الشكل ب مربع؛ أضلاعه الأربعة متساوية وزواياه الأربع قائمة، حتى وهو مائل. جرّب تطبيق الفكرة من جديد."
+    },
+    "q2-question": {
+      "file": "assets/audio/l03-formative-q2-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "للمستطيل أربعة أضلاع وأربعة رؤوس وأربع زوايا قائمة. صح أم خطأ؟"
+    },
+    "q2-correct": {
+      "file": "assets/audio/l03-formative-q2-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "العبارة صحيحة؛ للمستطيل أربعة أضلاع وأربعة رؤوس وأربع زوايا قائمة، مهما تغيّر اتجاهه."
+    },
+    "q2-hint": {
+      "file": "assets/audio/l03-formative-q2-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "عدّ الأضلاع والرؤوس، وتذكّر فحص الزوايا بأداة الزاوية القائمة."
+    },
+    "q2-retry": {
+      "file": "assets/audio/l03-formative-q2-retry.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "راجع الفكرة. عدّ الأضلاع والرؤوس، وتذكّر فحص الزوايا بأداة الزاوية القائمة."
+    },
+    "q2-support": {
+      "file": "assets/audio/l03-formative-q2-support.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "العبارة صحيحة؛ للمستطيل أربعة أضلاع وأربعة رؤوس وأربع زوايا قائمة، مهما تغيّر اتجاهه. جرّب تطبيق الفكرة من جديد."
+    },
+    "q3-question": {
+      "file": "assets/audio/l03-formative-q3-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما طول الضلع المجهول في هذا المربع؟"
+    },
+    "q3-correct": {
+      "file": "assets/audio/l03-formative-q3-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طول الضلع المجهول ٤ وحدات؛ جميع أضلاع المربع متساوية."
+    },
+    "q3-hint": {
+      "file": "assets/audio/l03-formative-q3-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "اقرأ طول الضلع المعلوم، ثم تذكّر علاقة أطوال أضلاع المربع."
+    },
+    "q3-retry": {
+      "file": "assets/audio/l03-formative-q3-retry.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "راجع الفكرة. اقرأ طول الضلع المعلوم، ثم تذكّر علاقة أطوال أضلاع المربع."
+    },
+    "q3-support": {
+      "file": "assets/audio/l03-formative-q3-support.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طول الضلع المجهول ٤ وحدات؛ جميع أضلاع المربع متساوية. جرّب تطبيق الفكرة من جديد."
+    },
+    "q4-question": {
+      "file": "assets/audio/l03-formative-q4-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أكمل مربعًا طول ضلعه ٣ وحدات على الشبكة."
+    },
+    "q4-correct": {
+      "file": "assets/audio/l03-formative-q4-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "رسمت ثلاثة أضلاع لإكمال مربع مغلق، طول كل ضلع فيه ٣ وحدات وزواياه الأربع قائمة."
+    },
+    "q4-hint": {
+      "file": "assets/audio/l03-formative-q4-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "عدّ ٣ وحدات أفقية من أحد طرفي الضلع المعطى، ثم أكمل الأضلاع الثلاثة لإغلاق المربع."
+    },
+    "q4-retry": {
+      "file": "assets/audio/l03-formative-q4-retry.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "راجع الفكرة. عدّ ٣ وحدات أفقية من أحد طرفي الضلع المعطى، ثم أكمل الأضلاع الثلاثة لإغلاق المربع."
+    },
+    "q4-support": {
+      "file": "assets/audio/l03-formative-q4-support.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "رسمت ثلاثة أضلاع لإكمال مربع مغلق، طول كل ضلع فيه ٣ وحدات وزواياه الأربع قائمة. جرّب تطبيق الفكرة من جديد."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-story-frame-intro.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "للإطار أضلاع مستقيمة. وأين يلتقي ضلعان نجد رأسًا."
+    },
+    "side": {
+      "file": "assets/audio/l03-story-frame-side.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذا ضلع من أضلاع الإطار؛ قطعة مستقيمة بين رأسين."
+    },
+    "vertex": {
+      "file": "assets/audio/l03-story-frame-vertex.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذا رأس من رؤوس الإطار؛ هنا يلتقي ضلعان."
+    },
+    "child": {
+      "file": "assets/audio/l03-story-frame-child.mp3",
+      "available": false,
+      "speaker": "child",
+      "text": "سألمس الأضلاع والرؤوس واحدًا واحدًا، وألاحظ عددها."
+    },
+    "bird": {
+      "file": "assets/audio/l03-story-frame-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "تتبّع الأشرطة الملوّنة، ثم ابحث عن النقاط الذهبية عند أركان الإطار."
+    },
+    "complete": {
+      "file": "assets/audio/l03-story-frame-complete.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! اكتشفنا أربعة أضلاع وأربعة رؤوس. الخطوة التالية هي فحص الزوايا."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "acute": {
+      "file": "assets/audio/l02-lab-acute-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية حادّة. الفتحة أصغر من الزاوية القائمة."
+    },
+    "right": {
+      "file": "assets/audio/l02-lab-right-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية قائمة. الفتحة تطابق زاوية ركن الدفتر."
+    },
+    "obtuse": {
+      "file": "assets/audio/l02-lab-obtuse-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية منفرجة. الفتحة أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة."
+    },
+    "hint": {
+      "file": "assets/audio/l02-lab-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "جرّب فتحة أصغر من ركن الدفتر، ثم فتحة تطابقه، ثم فتحة أكبر منه. يمكنك الوصول إلى الزاوية القائمة بمفتاح Home."
+    }
+  }
+}

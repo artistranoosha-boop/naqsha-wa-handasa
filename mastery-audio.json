@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "status": "awaiting_recordings",
+  "clips": {
+    "mastery-l1-v1-q1": {
+      "file": "assets/audio/mastery-l1-v1-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "خطّ له طرفان محدّدان، ولا سهم عليه. ما اسمه؟ ١: قطعة مستقيمة. ٢: شعاع. ٣: مستقيم"
+    },
+    "mastery-l1-v1-q2": {
+      "file": "assets/audio/mastery-l1-v1-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ينطلق شعاع من س ويمرّ بص. أي تسمية صحيحة؟ ١: ص س. ٢: س ص. ٣: س فقط"
+    },
+    "mastery-l1-v1-q3": {
+      "file": "assets/audio/mastery-l1-v1-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أدرنا رسم مستقيم. ماذا يحدث لامتداده؟ ١: يمتد في اتجاه واحد. ٢: يتوقف عند نقطة. ٣: يبقى ممتدًا في اتجاهين"
+    },
+    "mastery-l1-v1-q4": {
+      "file": "assets/audio/mastery-l1-v1-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "رسمت شعاعًا يبدأ من ك. أين أضع السهم؟ ١: عند ك فقط. ٢: عند الجهة الممتدّة بعيدًا عن ك. ٣: عند الجهتين"
+    },
+    "mastery-l1-v1-q5": {
+      "file": "assets/audio/mastery-l1-v1-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طرفا قطعة مستقيمة هما ل وم. أيّ تسمية تصحّ؟ ١: ل م أو م ل. ٢: ل فقط. ٣: م فقط"
+    },
+    "mastery-l1-v2-q1": {
+      "file": "assets/audio/mastery-l1-v2-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "رسم عليه سهمان في اتجاهين متعاكسين. ماذا يمثّل؟ ١: شعاعًا. ٢: مستقيمًا. ٣: قطعة مستقيمة"
+    },
+    "mastery-l1-v2-q2": {
+      "file": "assets/audio/mastery-l1-v2-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "يبدأ شعاع من م ويمرّ بن. أي حرف نكتب أولًا؟ ١: ن. ٢: م. ٣: أيّ حرف منهما"
+    },
+    "mastery-l1-v2-q3": {
+      "file": "assets/audio/mastery-l1-v2-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل النقطة المرسومة على مستقيم توقف امتداده؟ ١: نعم، هي نهايته. ٢: لا، يستمر في الاتجاهين. ٣: تحوّله إلى شعاع"
+    },
+    "mastery-l1-v2-q4": {
+      "file": "assets/audio/mastery-l1-v2-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أي وصف يساعدك على رسم شعاع؟ ١: طرفان دون أسهم. ٢: سهم في كل جهة. ٣: نقطة بداية وامتداد في جهة واحدة"
+    },
+    "mastery-l1-v2-q5": {
+      "file": "assets/audio/mastery-l1-v2-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "القطعة من د إلى هـ، وع داخلها. أي اسم يسمّيها كاملة؟ ١: د ع. ٢: د هـ. ٣: ع هـ"
+    },
+    "mastery-l2-v1-q1": {
+      "file": "assets/audio/mastery-l2-v1-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "فتحة باب أصغر من الزاوية القائمة. ما نوعها؟ ١: منفرجة. ٢: حادّة. ٣: قائمة"
+    },
+    "mastery-l2-v1-q2": {
+      "file": "assets/audio/mastery-l2-v1-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أين تجد رأس الزاوية؟ ١: في نهاية أحد الشعاعين. ٢: عند نقطة بدايتهما المشتركة. ٣: في أي مكان بينهما"
+    },
+    "mastery-l2-v1-q3": {
+      "file": "assets/audio/mastery-l2-v1-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ممّ يتكوّن ضلعا الزاوية؟ ١: ثلاث قطع مستقيمة. ٢: شعاعين لهما بداية مشتركة. ٣: دائرتين"
+    },
+    "mastery-l2-v1-q4": {
+      "file": "assets/audio/mastery-l2-v1-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "فتحة زاوية تطابق ركن الدفتر تمامًا. ما اسمها؟ ١: قائمة. ٢: حادّة. ٣: مستقيمة"
+    },
+    "mastery-l2-v1-q5": {
+      "file": "assets/audio/mastery-l2-v1-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أطلنا رسم ضلعَي زاوية دون تغيير الفتحة. هل تكبر الزاوية؟ ١: نعم. ٢: لا. ٣: تصبح مستقيمة"
+    },
+    "mastery-l2-v2-q1": {
+      "file": "assets/audio/mastery-l2-v2-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "فتحة أكبر من القائمة وأصغر من المستقيمة. ما اسمها؟ ١: حادّة. ٢: منفرجة. ٣: قائمة"
+    },
+    "mastery-l2-v2-q2": {
+      "file": "assets/audio/mastery-l2-v2-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "يجتمع شعاعان عند النقطة س. ماذا نسمّي س؟ ١: ضلع الزاوية. ٢: رأس الزاوية. ٣: اسم نوع الزاوية"
+    },
+    "mastery-l2-v2-q3": {
+      "file": "assets/audio/mastery-l2-v2-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "كم ضلعًا للزاوية؟ ١: ضلعان. ٢: ثلاثة أضلاع. ٣: أربعة أضلاع"
+    },
+    "mastery-l2-v2-q4": {
+      "file": "assets/audio/mastery-l2-v2-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أي أداة تساعدك على فحص زاوية قائمة؟ ١: حافة دائرية. ٢: ركن دفتر قائم. ٣: لون الشكل"
+    },
+    "mastery-l2-v2-q5": {
+      "file": "assets/audio/mastery-l2-v2-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أيّ شيء تقارنه لتعرف أي الزاويتين أكبر؟ ١: طول الضلعين فقط. ٢: لون الشعاعين. ٣: اتساع الفتحتين"
+    },
+    "mastery-l3-v1-q1": {
+      "file": "assets/audio/mastery-l3-v1-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "للنافذة المستطيلة ضلع علوي طوله ٦ وحدات. ما طول السفلي المقابل؟ ١: ٣ وحدات. ٢: ٦ وحدات. ٣: ١٢ وحدة"
+    },
+    "mastery-l3-v1-q2": {
+      "file": "assets/audio/mastery-l3-v1-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "بلاطة مربّعة طول ضلعها ٧ وحدات. ما طول ضلع آخر منها؟ ١: ٤ وحدات. ٢: ٧ وحدات. ٣: ١٤ وحدة"
+    },
+    "mastery-l3-v1-q3": {
+      "file": "assets/audio/mastery-l3-v1-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "كم زاوية قائمة في البلاطة المربّعة؟ ١: ٢. ٢: ٣. ٣: ٤"
+    },
+    "mastery-l3-v1-q4": {
+      "file": "assets/audio/mastery-l3-v1-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "عدَدْتَ ٥ وحدات متساوية على ضلع، و٥ على المقابل له. ماذا تلاحظ؟ ١: متساويان في الطول. ٢: أحدهما أطول. ٣: لا يمكن المقارنة"
+    },
+    "mastery-l3-v1-q5": {
+      "file": "assets/audio/mastery-l3-v1-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أي وصف يكفي لاختيار مربع؟ ١: أربعة أضلاع فقط. ٢: أربعة أضلاع متساوية وأربع زوايا قائمة. ٣: ضلعان متساويان فقط"
+    },
+    "mastery-l3-v2-q1": {
+      "file": "assets/audio/mastery-l3-v2-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ضلعان متقابلان في مستطيل؛ أحدهما ٥ وحدات. والآخر؟ ١: ٥ وحدات. ٢: ٣ وحدات. ٣: ١٠ وحدات"
+    },
+    "mastery-l3-v2-q2": {
+      "file": "assets/audio/mastery-l3-v2-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ضلع مربع طوله ٣ وحدات. كم طول الضلع المقابل؟ ١: ٦ وحدات. ٢: ٣ وحدات. ٣: ٩ وحدات"
+    },
+    "mastery-l3-v2-q3": {
+      "file": "assets/audio/mastery-l3-v2-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل تبقى زوايا المستطيل قائمة عندما ندير الرسم؟ ١: نعم. ٢: لا. ٣: تبقى زاويتان فقط"
+    },
+    "mastery-l3-v2-q4": {
+      "file": "assets/audio/mastery-l3-v2-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حافة تضم ٦ وحدات، وأخرى ٤ من الوحدات نفسها. أيّهما أطول؟ ١: ذات ٤ وحدات. ٢: ذات ٦ وحدات. ٣: متساويتان"
+    },
+    "mastery-l3-v2-q5": {
+      "file": "assets/audio/mastery-l3-v2-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل يكفي لون البلاطة لتعرف أنها مربع؟ ١: نعم. ٢: لا، أفحص الأضلاع والزوايا. ٣: أفحص اللون فقط"
+    },
+    "mastery-l4-v1-q1": {
+      "file": "assets/audio/mastery-l4-v1-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "رتّبت ثلاثة أضلاع، وبقيت بينها فجوة. هل اكتمل مثلث؟ ١: نعم. ٢: لا، يجب إغلاق الشكل. ٣: يكفي ضلعان"
+    },
+    "mastery-l4-v1-q2": {
+      "file": "assets/audio/mastery-l4-v1-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "كم رأسًا وكم زاوية في المثلث؟ ١: ٣ رؤوس و٣ زوايا. ٢: ٤ رؤوس و٣ زوايا. ٣: ٣ رؤوس و٤ زوايا"
+    },
+    "mastery-l4-v1-q3": {
+      "file": "assets/audio/mastery-l4-v1-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طرفا ضلع في المثلث هما ب وج. أي اسم يصحّ؟ ١: أ ب. ٢: ب ج أو ج ب. ٣: ب فقط"
+    },
+    "mastery-l4-v1-q4": {
+      "file": "assets/audio/mastery-l4-v1-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "مثلث له زاوية قائمة. ما اسمه؟ ١: مثلث قائم الزاوية. ٢: مثلث حادّ الزوايا. ٣: مربع"
+    },
+    "mastery-l4-v1-q5": {
+      "file": "assets/audio/mastery-l4-v1-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ثلاث نقاط على خط مستقيم واحد. هل تكوّن مثلثًا عند وصلها؟ ١: نعم. ٢: لا. ٣: دائمًا"
+    },
+    "mastery-l4-v2-q1": {
+      "file": "assets/audio/mastery-l4-v2-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "كم ضلعًا نحتاج لتركيب نقشة مثلّثة مغلقة؟ ١: ضلعان. ٢: ثلاثة أضلاع. ٣: أربعة أضلاع"
+    },
+    "mastery-l4-v2-q2": {
+      "file": "assets/audio/mastery-l4-v2-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أدرت نقشة مثلّثة. كم بقي عدد رؤوسها؟ ١: ٢. ٢: ٣. ٣: ٤"
+    },
+    "mastery-l4-v2-q3": {
+      "file": "assets/audio/mastery-l4-v2-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أيّهما نحتاج لتسمية ضلع؟ ١: حرفَي طرفَيه. ٢: لونه. ٣: حرف رأس واحد فقط"
+    },
+    "mastery-l4-v2-q4": {
+      "file": "assets/audio/mastery-l4-v2-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "مثلث زواياه الثلاث حادّة. ما اسمه؟ ١: منفرج الزاوية. ٢: حادّ الزوايا. ٣: قائم الزاوية"
+    },
+    "mastery-l4-v2-q5": {
+      "file": "assets/audio/mastery-l4-v2-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لرسم مثلث مغلق من ثلاثة رؤوس، كم ضلعًا تصل بينها؟ ١: ضلعين. ٢: ثلاثة أضلاع. ٣: أربعة أضلاع"
+    },
+    "mastery-l5-v1-q1": {
+      "file": "assets/audio/mastery-l5-v1-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "حافة مستقيمة محدّدة بين ركنين من البوابة تمثّل ماذا؟ ١: قطعة مستقيمة. ٢: مستقيمًا بلا نهاية. ٣: زاوية"
+    },
+    "mastery-l5-v1-q2": {
+      "file": "assets/audio/mastery-l5-v1-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "فتحة الباب أوسع من القائمة وأقل من المستقيمة. ما نوعها؟ ١: حادّة. ٢: منفرجة. ٣: قائمة"
+    },
+    "mastery-l5-v1-q3": {
+      "file": "assets/audio/mastery-l5-v1-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زخرفة مربّعة، طول ضلع منها ٥ وحدات. طول ضلعها الآخر؟ ١: ١٠ وحدات. ٢: ٥ وحدات. ٣: ٣ وحدات"
+    },
+    "mastery-l5-v1-q4": {
+      "file": "assets/audio/mastery-l5-v1-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قطعة زخرفية مغلقة من ثلاثة أضلاع مستقيمة. ما شكلها؟ ١: مستطيل. ٢: مثلث. ٣: مربع"
+    },
+    "mastery-l5-v1-q5": {
+      "file": "assets/audio/mastery-l5-v1-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قائمتا نافذة مستطيلة متقابلتان. إحداهما ٤ وحدات. ما طول الأخرى؟ ١: ٤ وحدات. ٢: ٨ وحدات. ٣: وحدتان"
+    },
+    "mastery-l5-v2-q1": {
+      "file": "assets/audio/mastery-l5-v2-q1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أي رسم يحتاج سهمين في اتجاهين؟ ١: القطعة المستقيمة. ٢: المستقيم. ٣: الشعاع"
+    },
+    "mastery-l5-v2-q2": {
+      "file": "assets/audio/mastery-l5-v2-q2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "فتحة أصغر من ركن الدفتر القائم. ما نوعها؟ ١: حادّة. ٢: قائمة. ٣: منفرجة"
+    },
+    "mastery-l5-v2-q3": {
+      "file": "assets/audio/mastery-l5-v2-q3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "بلاطة لها أربعة أضلاع متساوية وأربع زوايا قائمة. ما شكلها؟ ١: مثلث. ٢: مربع. ٣: دائرة"
+    },
+    "mastery-l5-v2-q4": {
+      "file": "assets/audio/mastery-l5-v2-q4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "كم زاوية في نقشة مثلّثة؟ ١: ٢. ٢: ٣. ٣: ٤"
+    },
+    "mastery-l5-v2-q5": {
+      "file": "assets/audio/mastery-l5-v2-q5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "مستطيل أدرناه حتى صار مائلًا. هل تتغيّر زواياه القائمة؟ ١: نعم. ٢: لا. ٣: يتحوّل إلى مثلث"
+    }
+  }
+}

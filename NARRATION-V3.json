@@ -1,0 +1,1448 @@
+{
+  "provider_requested": "ElevenLabs",
+  "generation_status": "blocked-account-sign-in-required",
+  "generated_in_this_revision": 0,
+  "voices": {
+    "teacher": {
+      "description": "امرأة بالغة، عربية فصحى بسيطة، دافئة ومطمئنة، طبقة متوسطة، سرعة معتدلة، وقفة بعد السؤال، دون أداء آلي.",
+      "voice_id": null
+    },
+    "boy": {
+      "description": "ولد صغير بعمر الصف الثالث، صوت طفولي واضح وفضولي، غير شبابي، دون مبالغة أو صراخ.",
+      "voice_id": null
+    },
+    "girl": {
+      "description": "بنت صغيرة بعمر الصف الثالث، صوت طفولي دافئ وواضح وواثق، غير بالغ أو حاد.",
+      "voice_id": null
+    },
+    "bird": {
+      "description": "شخصية كرتونية صغيرة، مرحة وخفيفة وأعلى قليلًا، تلميحات قصيرة واضحة، دون صفير أو صراخ.",
+      "voice_id": null
+    }
+  },
+  "clips": [
+    {
+      "id": "v3-bird-welcome",
+      "voice": "bird",
+      "title": "ترحيب العصفور",
+      "text": "أنا معكم! عندما تحتاج إلى مساعدة، اطلب تلميحًا، ولنكتشف الفكرة معًا.",
+      "status": "pending-elevenlabs"
+    },
+    {
+      "id": "v3-choose-girl",
+      "voice": "girl",
+      "title": "رفيقة المغامرة",
+      "text": "هيا نكتشف الطريق معًا! سأحمل دفتر الرحلة، ونجرّب خطوة خطوة.",
+      "status": "pending-elevenlabs"
+    },
+    {
+      "id": "v3-choose-boy",
+      "voice": "boy",
+      "title": "رفيق المغامرة",
+      "text": "هيا نبحث عن فكرة جديدة! جهّز فضولك، ولنبدأ الاكتشاف.",
+      "status": "pending-elevenlabs"
+    },
+    {
+      "id": "v3-welcome",
+      "voice": "teacher",
+      "title": "ترحيب نَقْشة وهندسة",
+      "text": "أهلًا بك في نَقْشة وهندسة! أنا المعلمة رنا. اختر رفيق مغامرتك، واكتشف معنا خمس محطات مليئة بالتجارب والتحديات.",
+      "status": "pending-elevenlabs"
+    },
+    {
+      "id": "ui-01-welcome",
+      "voice": "teacher",
+      "title": "ترحيب الصفحة الرئيسية",
+      "text": "أهلًا بك في مغامرات الرياضيات! أنا المعلمة رنا. اضغط «ابدأ المغامرة»، واختر عالمًا من خريطة العوالم.",
+      "existing_file": "assets/audio/ui-01-welcome.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-02-help",
+      "voice": "teacher",
+      "title": "كيف أستخدم المنصّة؟",
+      "text": "اختر العالم، ثم افتح إحدى محطّاته. اتّبع الخطوات بالترتيب. يمكنك تشغيل الصوت أو إيقافه من أعلى الشاشة.",
+      "existing_file": "assets/audio/ui-02-help.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-03-worlds",
+      "voice": "boy",
+      "title": "شاشة اختيار العالم",
+      "text": "أمامنا عالمان: الهندسة والقياس، والبيانات. لنختر عالمًا ونفتح إحدى محطّاته.",
+      "existing_file": "assets/audio/ui-03-worlds.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-04-geometry",
+      "voice": "teacher",
+      "title": "واجهة الهندسة والقياس",
+      "text": "أهلًا بك في عالم الهندسة والقياس. اختر محطة، أو اضغط «ابدأ من المحطة الأولى».",
+      "existing_file": "assets/audio/ui-04-geometry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-05-data",
+      "voice": "teacher",
+      "title": "واجهة عالم البيانات",
+      "text": "أهلًا بك في عالم البيانات. سنتعرّف إلى طرق ترتيب المعلومات وقراءتها بالصور والجداول.",
+      "existing_file": "assets/audio/ui-05-data.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-06-lab",
+      "voice": "teacher",
+      "title": "واجهة المختبر الحالية",
+      "text": "هذه مساحة مختبر الرياضيات. جرّب أنشطة الرسم والساعة من داخل درس الشعاع والمستقيم.",
+      "existing_file": "assets/audio/ui-06-lab.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-07-challenges",
+      "voice": "bird",
+      "title": "واجهة التحديات الحالية",
+      "text": "أهلًا بك في ساحة التحدّيات! يمكنك الآن العودة إلى خريطة العوالم واختيار محطة للتدرّب.",
+      "existing_file": "assets/audio/ui-07-challenges.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-08-progress",
+      "voice": "teacher",
+      "title": "ملف الإنجاز",
+      "text": "هنا ترى العوالم التي زرتها. افتح خريطة العوالم لاختيار محطتك التالية.",
+      "existing_file": "assets/audio/ui-08-progress.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-09-about",
+      "voice": "teacher",
+      "title": "عن المشروع",
+      "text": "مغامرات الرياضيات منصّة تعليمية للصف الثالث الأساسي، تستند إلى كتاب الرياضيات الفلسطيني، الجزء الأول. تجد في هذه الصفحة بيانات المشروع ومصادره.",
+      "existing_file": "assets/audio/ui-09-about.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-10-cover-title",
+      "voice": "boy",
+      "title": "قراءة عنوان الغلاف عند طلبها",
+      "text": "مغامرات الرياضيات! اكتشف، جرّب، وتحدَّ!",
+      "existing_file": "assets/audio/ui-10-cover-title.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-11-cover-start",
+      "voice": "bird",
+      "title": "دعوة البدء على الغلاف",
+      "text": "جاهز للمغامرة؟ اضغط «ابدأ المغامرة» لنختار عالمًا!",
+      "existing_file": "assets/audio/ui-11-cover-start.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-12-help-lesson-steps",
+      "voice": "teacher",
+      "title": "تعليمات رحلة التعلّم ضمن المساعدة",
+      "text": "يبدأ الدرس بالأهداف ثم التهيئة. استمع إلى التوجيه أو اقرأه، ونفّذ النشاط، ثم استخدم زر الانتقال عندما يظهر.",
+      "existing_file": "assets/audio/ui-12-help-lesson-steps.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-13-help-audio",
+      "voice": "teacher",
+      "title": "شرح التحكم بالصوت",
+      "text": "اضغط زر الصوت في أعلى الشاشة لتفعيله أو إيقافه. وفي الشاشات التي فيها تسجيل، يمكنك الاستماع مرة أخرى.",
+      "existing_file": "assets/audio/ui-13-help-audio.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-14-help-hints",
+      "voice": "bird",
+      "title": "تعليمات زر التلميح",
+      "text": "إذا احتجت مساعدة، اضغط «أعطني تلميحًا». اسمع التلميح، ثم جرّب مرة ثانية.",
+      "existing_file": "assets/audio/ui-14-help-hints.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-15-help-feedback",
+      "voice": "teacher",
+      "title": "تعليمات زر التحقّق",
+      "text": "بعد اختيار إجابتك أو إكمال الرسم، اضغط زر التحقّق. اقرأ رسالتي أو استمع إليها لتعرف سبب الإجابة أو كيف تحاول مرة أخرى.",
+      "existing_file": "assets/audio/ui-15-help-feedback.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-16-world-choice",
+      "voice": "teacher",
+      "title": "شرح بطاقتَي العوالم",
+      "text": "اختر بطاقة الهندسة والقياس أو بطاقة البيانات. اضغط «افتح هذا العالم» لترى محطّاته.",
+      "existing_file": "assets/audio/ui-16-world-choice.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-17-geometry-stations",
+      "voice": "boy",
+      "title": "قراءة محطّات عالم الهندسة",
+      "text": "محطّاتنا: الشعاع والمستقيم، والزاوية وأنواعها، والمستطيل والمربّع، والمثلث، ثم المراجعة الشاملة.",
+      "existing_file": "assets/audio/ui-17-geometry-stations.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-18-data-stations",
+      "voice": "boy",
+      "title": "قراءة محطّات عالم البيانات",
+      "text": "محطّاتنا: البيانات وتمثيلها بالصور، وتمثيل البيانات بالجداول، ثم المراجعة الشاملة.",
+      "existing_file": "assets/audio/ui-18-data-stations.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-19-lab-help",
+      "voice": "bird",
+      "title": "تعليمات المختبر عند تشغيل أنشطته",
+      "text": "حرّك أداة التجربة، وراقب شو بيتغيّر وشو بيظل في مكانه. إذا أردت أن تبدأ من جديد، استخدم زر الإعادة.",
+      "existing_file": "assets/audio/ui-19-lab-help.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-20-challenges-help",
+      "voice": "teacher",
+      "title": "تعليمات ساحة التحديات عند إتاحة أسئلتها",
+      "text": "اقرأ سؤال التحدّي أو استمع إليه. جرّب الإجابة، ثم اضغط زر التحقّق لتعرف كيف أديت.",
+      "existing_file": "assets/audio/ui-20-challenges-help.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-21-progress-review",
+      "voice": "teacher",
+      "title": "شرح مراجعة التقويم من واجهة الإنجاز عند إتاحتها",
+      "text": "عند فتح نتيجة التقويم، يمكنك معرفة ما أتقنته من أول محاولة وما أتقنته بعد المحاولة، والعودة إلى شرح الدرس.",
+      "existing_file": "assets/audio/ui-21-progress-review.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "ui-22-station-preview",
+      "voice": "teacher",
+      "title": "شاشة محطة ما زالت قيد الإعداد",
+      "text": "هذه المحطّة قيد الإعداد. يمكنك العودة إلى قائمة المحطّات واختيار نشاط متاح.",
+      "existing_file": "assets/audio/ui-22-station-preview.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-geometry-02-angles",
+      "voice": "teacher",
+      "title": "مدخل الزاوية وأنواعها",
+      "text": "أهلًا بك في محطّة الزاوية وأنواعها. رح نلاحظ الزوايا من حولنا ونكتشف كيف نميّز أنواعها.",
+      "existing_file": "assets/audio/station-geometry-02-angles.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-geometry-03-quadrilaterals",
+      "voice": "teacher",
+      "title": "مدخل المستطيل والمربّع",
+      "text": "أهلًا بك في محطّة المستطيل والمربّع. تأمّل الشكلين، وفكّر: ماذا تلاحظ في الأضلاع والزوايا؟",
+      "existing_file": "assets/audio/station-geometry-03-quadrilaterals.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-geometry-04-triangle",
+      "voice": "teacher",
+      "title": "مدخل المثلث",
+      "text": "أهلًا بك في محطّة المثلث. سنتأمّل أضلاعه ورؤوسه ونكتشف كيف نتعرّف إليه.",
+      "existing_file": "assets/audio/station-geometry-04-triangle.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-geometry-05-review",
+      "voice": "bird",
+      "title": "مدخل مراجعة الهندسة",
+      "text": "لنراجع ما اكتشفناه في عالم الهندسة والقياس!",
+      "existing_file": "assets/audio/station-geometry-05-review.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-data-01-pictures",
+      "voice": "teacher",
+      "title": "مدخل البيانات وتمثيلها بالصور",
+      "text": "أهلًا بك في محطّة البيانات وتمثيلها بالصور. سنرتّب المعلومات ونقرأها من خلال الصور.",
+      "existing_file": "assets/audio/station-data-01-pictures.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-data-02-tables",
+      "voice": "teacher",
+      "title": "مدخل تمثيل البيانات بالجداول",
+      "text": "أهلًا بك في محطّة تمثيل البيانات بالجداول. سنتعلّم كيف نرتّب المعلومات في صفوف وأعمدة ونقرأها.",
+      "existing_file": "assets/audio/station-data-02-tables.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "station-data-03-review",
+      "voice": "bird",
+      "title": "مدخل مراجعة البيانات",
+      "text": "لنراجع ما تعلّمناه عن قراءة الصور والجداول في عالم البيانات!",
+      "existing_file": "assets/audio/station-data-03-review.mp3",
+      "status": "outdated-do-not-regenerate-verbatim",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-01-goals-intro",
+      "voice": "teacher",
+      "title": "تقديم الأهداف",
+      "text": "مرحبًا بك في المحطّة الأولى: الشعاع والمستقيم. لنقرأ أهداف رحلتنا، ثم نبدأ التهيئة.",
+      "existing_file": "assets/audio/l01-01-goals-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-01-goals-distinguish",
+      "voice": "boy",
+      "title": "الهدف ١",
+      "text": "أميّز القطعة المستقيمة والشعاع والمستقيم من النقاط والأسهم.",
+      "existing_file": "assets/audio/l01-01-goals-distinguish.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-01-goals-draw",
+      "voice": "boy",
+      "title": "الهدف ٢",
+      "text": "أرسم شعاعًا يبدأ من نقطة، وأرسم مستقيمًا يمتد في اتجاهين.",
+      "existing_file": "assets/audio/l01-01-goals-draw.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-01-goals-name",
+      "voice": "boy",
+      "title": "الهدف ٣",
+      "text": "أسمّي الأشكال في الرسم باستخدام حروف النقاط.",
+      "existing_file": "assets/audio/l01-01-goals-name.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-02-warmup-prompt",
+      "voice": "teacher",
+      "title": "السؤال والملاحظة",
+      "text": "أمامك مسطرة وكتاب وسبّورة. أشر إلى حافّة في كل صورة. من أين تبدأ الحافّة؟ وأين تنتهي؟",
+      "existing_file": "assets/audio/l01-02-warmup-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-02-warmup-hint",
+      "voice": "bird",
+      "title": "تلميح الملاحظة",
+      "text": "اختر حافّة واحدة. مرّر إصبعك على طولها. عند أي طرف بدأت؟ وعند أي طرف توقّفت؟",
+      "existing_file": "assets/audio/l01-02-warmup-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-prompt",
+      "voice": "teacher",
+      "title": "قبل اختيار النقاط",
+      "text": "اختر أي نقطتين مختلفتين. الأولى تظهر بالأخضر، والثانية بالبرتقالي. لاحظ الجزء الذي يتلوّن بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-choose-second",
+      "voice": "teacher",
+      "title": "بعد اختيار نقطة واحدة",
+      "text": "اختر نقطة ثانية مختلفة.",
+      "existing_file": "assets/audio/l01-03-explore-choose-second.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-a-b",
+      "voice": "teacher",
+      "title": "ألف ← باء",
+      "text": "بدأتَ عند ألف، وانتهيتَ عند باء. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-a-b.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-a-c",
+      "voice": "teacher",
+      "title": "ألف ← جيم",
+      "text": "بدأتَ عند ألف، وانتهيتَ عند جيم. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-a-c.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-b-a",
+      "voice": "teacher",
+      "title": "باء ← ألف",
+      "text": "بدأتَ عند باء، وانتهيتَ عند ألف. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-b-a.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-b-c",
+      "voice": "teacher",
+      "title": "باء ← جيم",
+      "text": "بدأتَ عند باء، وانتهيتَ عند جيم. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-b-c.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-c-a",
+      "voice": "teacher",
+      "title": "جيم ← ألف",
+      "text": "بدأتَ عند جيم، وانتهيتَ عند ألف. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-c-a.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-c-b",
+      "voice": "teacher",
+      "title": "جيم ← باء",
+      "text": "بدأتَ عند جيم، وانتهيتَ عند باء. تلوّن الجزء بينهما.",
+      "existing_file": "assets/audio/l01-03-explore-c-b.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-03-explore-reset",
+      "voice": "bird",
+      "title": "دعوة لإعادة التجربة",
+      "text": "جرّب نقطتين أخريين. هل تغيّر الجزء الملوّن؟",
+      "existing_file": "assets/audio/l01-03-explore-reset.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-intro",
+      "voice": "teacher",
+      "title": "قبل تعليمات الخطوة الأولى",
+      "text": "استمع إلى كل خطوة أو اقرأها. اضغط على اليدين في صورة الطفل لتطبّق الحركة، ثم اضغط «أنهيت هذه الخطوة». سيظهر لك التوجيه التالي.",
+      "existing_file": "assets/audio/l01-04-explain-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-01-segment",
+      "voice": "teacher",
+      "title": "توجيه القطعة المستقيمة",
+      "text": "اضغط على كل يد في الصورة حتى تصبح اليدان مقبوضتين. لاحظ النقطتين عند القبضتين. الجزء الواصل بين النقطتين اسمه قطعة مستقيمة.",
+      "existing_file": "assets/audio/l01-04-explain-01-segment.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-02-ray",
+      "voice": "teacher",
+      "title": "توجيه الشعاع",
+      "text": "افتح اليد على يسار الشاشة، واترك اليد على يمين الشاشة مقبوضة. يبدأ الشعاع عند النقطة التي تمثّلها القبضة، ويمتد باتجاه السهم.",
+      "existing_file": "assets/audio/l01-04-explain-02-ray.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-03-line",
+      "voice": "teacher",
+      "title": "توجيه المستقيم",
+      "text": "افتح اليد الثانية أيضًا. شاهد الطفل وهو يمدّ ذراعيه، وانظر إلى السهمين. المستقيم يمتدّ بلا نهاية في الاتجاهين.",
+      "existing_file": "assets/audio/l01-04-explain-03-line.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-fix-segment",
+      "voice": "teacher",
+      "title": "تأكيد الخطوة واليدان ليستا مقبوضتين",
+      "text": "اضغط على اليدين حتى تصبحا مقبوضتين، ثم حاول تأكيد الخطوة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-fix-ray",
+      "voice": "teacher",
+      "title": "تأكيد خطوة الشعاع بوضعية مختلفة",
+      "text": "اترك يد يمين الشاشة مقبوضة، وافتح يد يسار الشاشة.",
+      "existing_file": "assets/audio/l01-04-explain-fix-ray.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-fix-line",
+      "voice": "teacher",
+      "title": "تأكيد الخطوة وإحدى اليدين مقبوضة",
+      "text": "افتح اليدين على الشاشة، ثم اضغط «أنهيت هذه الخطوة».",
+      "existing_file": "assets/audio/l01-04-explain-fix-line.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-04-explain-done",
+      "voice": "teacher",
+      "title": "بعد تأكيد الخطوات الثلاث",
+      "text": "أحسنت! أكملت الشرح. اضغط «انتقل إلى التجريب».",
+      "existing_file": "assets/audio/l01-04-explain-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-clock-prompt",
+      "voice": "teacher",
+      "title": "شاشة الساعة",
+      "text": "حرّك المنزلق لتغيّر اتجاه مؤشر الساعة. راقب النقطة الخضراء في الوسط. هل تحرّكت عندما تغيّر اتجاه المؤشر؟",
+      "existing_file": "assets/audio/l01-05-clock-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-clock-observation",
+      "voice": "boy",
+      "title": "بعد تغيير الاتجاه لأول مرة",
+      "text": "تغيّر اتجاه المؤشر، لكن نقطة البداية الخضراء ظلّت في مكانها.",
+      "existing_file": "assets/audio/l01-05-clock-observation.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-clock-next",
+      "voice": "teacher",
+      "title": "بعد تجربة الساعة",
+      "text": "الآن اضغط «انتقل إلى الرسم» لترسم شعاعًا ومستقيمًا على الشبكة.",
+      "existing_file": "assets/audio/l01-05-clock-next.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-ray-prompt",
+      "voice": "teacher",
+      "title": "مهمة رسم الشعاع",
+      "text": "ضع إصبعك أو المؤشر عند النقطة ألف، واسحب لترسم خطًا. ثم أضف سهمًا عند الطرف الذي انتهى عنده رسمك.",
+      "existing_file": "assets/audio/l01-05-draw-ray-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-line-prompt",
+      "voice": "teacher",
+      "title": "مهمة رسم المستقيم",
+      "text": "اختر نقطتين مختلفتين، ثم اسحب لترسم خطًا يصل إليهما ويمرّ بهما. أضف سهمًا عند كل طرف.",
+      "existing_file": "assets/audio/l01-05-draw-line-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-wrong-origin",
+      "voice": "bird",
+      "title": "بدء الشعاع بعيدًا عن ألف",
+      "text": "ضع إصبعك عند ألف، ثم اسحب من هناك.",
+      "existing_file": "assets/audio/l01-05-draw-wrong-origin.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-short-stroke",
+      "voice": "bird",
+      "title": "سحب قصير جدًا",
+      "text": "جرّب أن تسحب مسافة أطول حتى يظهر الرسم بوضوح.",
+      "existing_file": "assets/audio/l01-05-draw-short-stroke.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-second-point",
+      "voice": "bird",
+      "title": "اختيار نقطة واحدة أو تكرارها",
+      "text": "اختر نقطة ثانية تختلف عن الأولى.",
+      "existing_file": "assets/audio/l01-05-draw-second-point.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-miss-points",
+      "voice": "bird",
+      "title": "الخط لا يصل إلى النقطتين",
+      "text": "أعد المحاولة. ارسم خطًا مستقيمًا يمرّ بالنقطتين ويصل إليهما.",
+      "existing_file": "assets/audio/l01-05-draw-miss-points.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-ray-arrows",
+      "voice": "teacher",
+      "title": "تصحيح الأسهم في رسم الشعاع",
+      "text": "اترك نقطة البداية من دون سهم. ضع سهمًا واحدًا عند الطرف الآخر.",
+      "existing_file": "assets/audio/l01-05-draw-ray-arrows.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-line-arrows",
+      "voice": "teacher",
+      "title": "تصحيح الأسهم في رسم المستقيم",
+      "text": "ضع سهمًا عند كل طرف، ليظهر امتداد المستقيم في الاتجاهين.",
+      "existing_file": "assets/audio/l01-05-draw-line-arrows.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-ray-correct",
+      "voice": "teacher",
+      "title": "نجاح رسم الشعاع",
+      "text": "أحسنت! يبدأ شعاعك عند ألف، ويمتد باتجاه السهم.",
+      "existing_file": "assets/audio/l01-05-draw-ray-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-line-correct",
+      "voice": "teacher",
+      "title": "نجاح رسم المستقيم",
+      "text": "أحسنت! يمرّ مستقيمك بالنقطتين ويمتد في الاتجاهين.",
+      "existing_file": "assets/audio/l01-05-draw-line-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-05-draw-done",
+      "voice": "teacher",
+      "title": "اكتمال الرسمين",
+      "text": "أكملت مهمّتَي الرسم. يمكنك الآن الانتقال إلى التطبيق.",
+      "existing_file": "assets/audio/l01-05-draw-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-intro",
+      "voice": "teacher",
+      "title": "بداية سلسلة الأمثلة",
+      "text": "حلّ الأمثلة بالترتيب. اختر اسم الشكل، ثم اضغط على كل نقطة ملوّنة تراها. إذا لم تجد نقاط نهاية، اختر «لا توجد نقاط نهاية».",
+      "existing_file": "assets/audio/l01-06-apply-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-ray-question",
+      "voice": "boy",
+      "title": "المثال ١",
+      "text": "ما اسم هذا الشكل؟ وأين نقطة بدايته؟",
+      "existing_file": "assets/audio/l01-06-apply-ray-question.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-segment-question",
+      "voice": "boy",
+      "title": "المثال ٢",
+      "text": "ما اسم هذا الشكل؟ وأين النقطتان اللتان تحدّانه؟",
+      "existing_file": "assets/audio/l01-06-apply-segment-question.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-line-question",
+      "voice": "boy",
+      "title": "المثال ٣",
+      "text": "ما اسم هذا الشكل؟ وهل له نقاط نهاية؟",
+      "existing_file": "assets/audio/l01-06-apply-line-question.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-missing-shape",
+      "voice": "teacher",
+      "title": "التحقّق دون اسم",
+      "text": "اختر اسم الشكل أولًا، ثم تحقّق من إجابتك.",
+      "existing_file": "assets/audio/l01-06-apply-missing-shape.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-missing-points",
+      "voice": "teacher",
+      "title": "التحقّق دون اختيار النقاط",
+      "text": "راجع الرسم وحدّد النقاط، أو اختر «لا توجد نقاط نهاية».",
+      "existing_file": "assets/audio/l01-06-apply-missing-points.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-fix-points",
+      "voice": "teacher",
+      "title": "الاسم صحيح، النقاط تحتاج تعديلًا",
+      "text": "اسم الشكل صحيح. راجع اختيار النقاط وحاول مرة أخرى.",
+      "existing_file": "assets/audio/l01-06-apply-fix-points.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-fix-shape",
+      "voice": "teacher",
+      "title": "النقاط صحيحة، الاسم يحتاج تعديلًا",
+      "text": "اختيار النقاط صحيح. جرّب اختيار اسم الشكل مرة أخرى.",
+      "existing_file": "assets/audio/l01-06-apply-fix-shape.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-retry",
+      "voice": "teacher",
+      "title": "الاسم والنقاط يحتاجان مراجعة",
+      "text": "حاول مرة أخرى. انظر إلى الطرفين قبل اختيار الاسم والنقاط.",
+      "existing_file": "assets/audio/l01-06-apply-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-ray-correct",
+      "voice": "teacher",
+      "title": "نجاح المثال ١",
+      "text": "إجابتك صحيحة. هذا شعاع. يبدأ عند النقطة الخضراء ويمتد باتجاه السهم.",
+      "existing_file": "assets/audio/l01-06-apply-ray-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-segment-correct",
+      "voice": "teacher",
+      "title": "نجاح المثال ٢",
+      "text": "إجابتك صحيحة. هذه قطعة مستقيمة، لها نقطتا نهاية. الجزء بين النقطتين هو القطعة.",
+      "existing_file": "assets/audio/l01-06-apply-segment-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-line-correct",
+      "voice": "teacher",
+      "title": "نجاح المثال ٣",
+      "text": "إجابتك صحيحة. هذا مستقيم. السهمان يدلان على أنه يمتد بلا نهاية في الاتجاهين.",
+      "existing_file": "assets/audio/l01-06-apply-line-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-ray-hint",
+      "voice": "bird",
+      "title": "تلميح المثال ١",
+      "text": "ابحث عن نقطة واحدة. السهم يدلّ على أن الشعاع يستمر في جهته.",
+      "existing_file": "assets/audio/l01-06-apply-ray-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-segment-hint",
+      "voice": "bird",
+      "title": "تلميح المثال ٢",
+      "text": "انظر إلى الطرفين. إذا رأيت نقطة عند كل طرف، اضغط على النقطتين بأي ترتيب.",
+      "existing_file": "assets/audio/l01-06-apply-segment-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-line-hint",
+      "voice": "bird",
+      "title": "تلميح المثال ٣",
+      "text": "انظر إلى السهمين. هل ترى نقطة نهاية عند أي طرف؟",
+      "existing_file": "assets/audio/l01-06-apply-line-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-06-apply-done",
+      "voice": "teacher",
+      "title": "اكتمال الأمثلة",
+      "text": "أكملت الأمثلة الثلاثة. اضغط «انتقل إلى تسمية الأشعة».",
+      "existing_file": "assets/audio/l01-06-apply-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-prompt",
+      "voice": "teacher",
+      "title": "سؤال تسمية أحد الأشعة",
+      "text": "سمِّ أحد الأشعة التي تبدأ من ألف. اضغط على ألف أولًا، ثم اختر باء أو جيم أو دال.",
+      "existing_file": "assets/audio/l01-07-name-ray-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-segment-prompt",
+      "voice": "teacher",
+      "title": "تسمية القطعة في رسم مستقل",
+      "text": "سمِّ القطعة البرتقالية. اضغط على النقطتين ألف وباء عند طرفيها، بأي ترتيب.",
+      "existing_file": "assets/audio/l01-07-name-segment-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-line-prompt",
+      "voice": "teacher",
+      "title": "تسمية المستقيم في رسم مستقل",
+      "text": "سمِّ المستقيم البنفسجي. اختر أي نقطتين مختلفتين من جيم ودال وميم. يمكنك اختيارهما بأي ترتيب.",
+      "existing_file": "assets/audio/l01-07-name-line-prompt.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-missing-point",
+      "voice": "teacher",
+      "title": "اختيار أقل من نقطتين",
+      "text": "اختر نقطتين مختلفتين قبل التحقّق.",
+      "existing_file": "assets/audio/l01-07-name-missing-point.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-ab-correct",
+      "voice": "teacher",
+      "title": "تسمية ألف باء",
+      "text": "إجابتك صحيحة. هذا الشعاع ألف باء. يبدأ من ألف ويمرّ بباء.",
+      "existing_file": "assets/audio/l01-07-name-ray-ab-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-ac-correct",
+      "voice": "teacher",
+      "title": "تسمية ألف جيم",
+      "text": "إجابتك صحيحة. هذا الشعاع ألف جيم. يبدأ من ألف ويمرّ بجيم.",
+      "existing_file": "assets/audio/l01-07-name-ray-ac-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-ad-correct",
+      "voice": "teacher",
+      "title": "تسمية ألف دال",
+      "text": "إجابتك صحيحة. هذا الشعاع ألف دال. يبدأ من ألف ويمرّ بدال.",
+      "existing_file": "assets/audio/l01-07-name-ray-ad-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-segment-correct",
+      "voice": "teacher",
+      "title": "أحد ترتيبَي الطرفين",
+      "text": "إجابتك صحيحة. ألف وباء هما طرفا القطعة. يمكن تسميتها ألف باء أو باء ألف.",
+      "existing_file": "assets/audio/l01-07-name-segment-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-line-correct",
+      "voice": "teacher",
+      "title": "أي زوج صحيح",
+      "text": "إجابتك صحيحة. النقطتان اللتان اخترتهما تقعان على المستقيم نفسه. يمكنك كتابة حرفَيهما بأي ترتيب.",
+      "existing_file": "assets/audio/l01-07-name-line-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-retry",
+      "voice": "teacher",
+      "title": "ترتيب الشعاع غير صحيح",
+      "text": "حاول مرة أخرى. ابدأ بحرف نقطة الانطلاق، ثم اختر حرف نقطة يمرّ بها الشعاع.",
+      "existing_file": "assets/audio/l01-07-name-ray-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-ray-hint",
+      "voice": "bird",
+      "title": "تلميح الشعاع",
+      "text": "من وين تنطلق الأشعة الثلاثة؟ اختر النقطة المشتركة أولًا.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-segment-hint",
+      "voice": "bird",
+      "title": "تلميح القطعة",
+      "text": "تتبّع القطعة البرتقالية. عند أي نقطتين تتوقّف؟",
+      "existing_file": "assets/audio/l01-07-name-segment-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-line-hint",
+      "voice": "bird",
+      "title": "تلميح المستقيم",
+      "text": "اتبع الخط بين السهمين واختر نقطتين مختلفتين عليه، مثل جيم ثم دال.",
+      "existing_file": "assets/audio/l01-07-name-line-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-application-done",
+      "voice": "teacher",
+      "title": "بعد تسمية المستقيم في التطبيق",
+      "text": "أكملت التسمية. اضغط «انتقل إلى التقويم».",
+      "existing_file": "assets/audio/l01-07-name-application-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-07-name-assessment-done",
+      "voice": "teacher",
+      "title": "بعد تسمية الشعاع في التقويم",
+      "text": "أكملتَ مهام التقويم! اضغط «انتقل إلى خريطة إنجازي» لتشوف نجومك.",
+      "existing_file": "assets/audio/l01-07-name-assessment-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-intro",
+      "voice": "teacher",
+      "title": "بدء التقويم المتنوّع",
+      "text": "أمامك خمس مهام قصيرة. اختر اسم شكل، وأكمل الفراغ، وأجب عن صح أو خطأ. بعد ذلك سترسم شكلًا وتسمّي شعاعًا.",
+      "existing_file": "assets/audio/l01-08-quiz-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q01",
+      "voice": "boy",
+      "title": "السؤال ١ · اختيار من متعدد",
+      "text": "انظر إلى الرسم. ما اسم هذا الشكل؟",
+      "existing_file": "assets/audio/l01-08-quiz-q01.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q02",
+      "voice": "boy",
+      "title": "السؤال ٢ · إكمال الفراغ",
+      "text": "الشكل الذي له نقطة بداية وسهم واحد هو… اسحب الكلمة المناسبة إلى الفراغ، أو اضغط عليها.",
+      "existing_file": "assets/audio/l01-08-quiz-q02.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q03",
+      "voice": "boy",
+      "title": "السؤال ٣ · صح أو خطأ",
+      "text": "صح أم خطأ؟ الشكل في الرسم يمتد بلا نهاية في الاتجاهين.",
+      "existing_file": "assets/audio/l01-08-quiz-q03.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-missing",
+      "voice": "teacher",
+      "title": "التحقّق من دون اختيار",
+      "text": "اختر إجابة أولًا، ثم اضغط «تحقّق من إجابتي».",
+      "existing_file": "assets/audio/l01-08-quiz-missing.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-retry",
+      "voice": "teacher",
+      "title": "الإجابة غير صحيحة",
+      "text": "حاول مرة أخرى. تأمّل النقاط والأسهم، ثم جرّب إجابة أخرى.",
+      "existing_file": "assets/audio/l01-08-quiz-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q01-correct",
+      "voice": "teacher",
+      "title": "السؤال ١ صحيح",
+      "text": "إجابتك صحيحة. السهمان يدلان على أن المستقيم يمتد بلا نهاية في الاتجاهين.",
+      "existing_file": "assets/audio/l01-08-quiz-q01-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q02-correct",
+      "voice": "teacher",
+      "title": "السؤال ٢ صحيح",
+      "text": "إجابتك صحيحة. يبدأ الشعاع عند النقطة ويمتد باتجاه السهم.",
+      "existing_file": "assets/audio/l01-08-quiz-q02-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q03-correct",
+      "voice": "teacher",
+      "title": "السؤال ٣ · اختيار خطأ صحيح",
+      "text": "إجابتك صحيحة. العبارة خاطئة. في الرسم نقطتا نهاية، لذلك هذا الشكل قطعة مستقيمة.",
+      "existing_file": "assets/audio/l01-08-quiz-q03-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q01-hint",
+      "voice": "bird",
+      "title": "تلميح السؤال ١",
+      "text": "تتبّع الرسم بعينيك إلى الطرفين. ما العلامة التي تراها عند كل طرف؟",
+      "existing_file": "assets/audio/l01-08-quiz-q01-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q02-hint",
+      "voice": "bird",
+      "title": "تلميح السؤال ٢",
+      "text": "تأمّل الطرف السفلي ثم الطرف العلوي. هل العلامة نفسها عند الطرفين؟",
+      "existing_file": "assets/audio/l01-08-quiz-q02-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-q03-hint",
+      "voice": "bird",
+      "title": "تلميح السؤال ٣",
+      "text": "هل ترى عند أي طرف سهمًا يخبرك أن الخط يستمر؟",
+      "existing_file": "assets/audio/l01-08-quiz-q03-hint.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-ray",
+      "voice": "teacher",
+      "title": "مهمّة الرسم عند عرض الشعاع",
+      "text": "ارسم شعاعًا يبدأ من ألف ويمرّ بباء. اسحب على الشبكة، وأضف السهم في مكانه، ثم اضغط «تحقّق من رسمي».",
+      "existing_file": "assets/audio/l01-08-quiz-draw-ray.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-line",
+      "voice": "teacher",
+      "title": "مهمّة الرسم عند عرض المستقيم",
+      "text": "ارسم مستقيمًا يمرّ بألف وباء. أضف الأسهم في أماكنها، ثم اضغط «تحقّق من رسمي».",
+      "existing_file": "assets/audio/l01-08-quiz-draw-line.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-empty",
+      "voice": "teacher",
+      "title": "الضغط على التحقّق قبل الرسم",
+      "text": "ارسم الخط على الشبكة أولًا، ثم أضف الأسهم قبل التحقّق.",
+      "existing_file": "assets/audio/l01-08-quiz-draw-empty.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-ray-retry",
+      "voice": "teacher",
+      "title": "الشعاع لا يمرّ بالنقطتين",
+      "text": "أعد المحاولة. ابدأ من ألف، واسحب في اتجاه باء حتى يمرّ رسمك بها.",
+      "existing_file": "assets/audio/l01-08-quiz-draw-ray-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-line-retry",
+      "voice": "teacher",
+      "title": "المستقيم لا يمرّ بالنقطتين",
+      "text": "أعد المحاولة. ارسم خطًا يصل إلى النقطتين ألف وباء ويمرّ بهما.",
+      "existing_file": "assets/audio/l01-08-quiz-draw-line-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-ray-correct",
+      "voice": "teacher",
+      "title": "رسم الشعاع صحيح",
+      "text": "رسمك صحيح. يبدأ الشعاع عند ألف ويمرّ بباء، والسهم يدلّ على اتجاه امتداده.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-line-correct",
+      "voice": "teacher",
+      "title": "رسم المستقيم صحيح",
+      "text": "رسمك صحيح. يمرّ المستقيم بألف وباء ويمتدّ في الاتجاهين.",
+      "existing_file": "assets/audio/l01-08-quiz-draw-line-correct.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-draw-done",
+      "voice": "teacher",
+      "title": "بعد مهمة الرسم الواحدة",
+      "text": "أكملتَ مهمّة الرسم. اضغط «انتقل إلى مهمّة التسمية».",
+      "existing_file": "assets/audio/l01-08-quiz-draw-done.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-08-quiz-next-drawing",
+      "voice": "teacher",
+      "title": "بعد السؤال الثالث",
+      "text": "أكملتَ أسئلة التمييز. اضغط «انتقل إلى مهمّة الرسم».",
+      "existing_file": "assets/audio/l01-08-quiz-next-drawing.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-intro",
+      "voice": "teacher",
+      "title": "خريطة إنجازي · تقديم المسار",
+      "text": "هذه خريطة إنجازك. لكل هدف محطة: أميّز، أرسم، أسمّي. شوف لون النجمة واقرأ ما تعنيه.",
+      "existing_file": "assets/audio/l01-09-review-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-how",
+      "voice": "teacher",
+      "title": "صفحة مراجعة الإجابات داخل التقويم",
+      "text": "افتح السؤال اللي بدك تراجعه. قارن إجابتك الأولى بآخر إجابة، واقرأ التفسير. وفي مهمّة الرسم، قارن رسمك بالنموذج الصحيح.",
+      "existing_file": "assets/audio/l01-09-review-how.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-drawing",
+      "voice": "boy",
+      "title": "عند مراجعة مهمة رسم",
+      "text": "أقارن رسمي الأول بالرسم الصحيح. هل يمرّ بالنقاط المطلوبة؟ أين وضعت الأسهم؟",
+      "existing_file": "assets/audio/l01-09-review-drawing.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-first-try",
+      "voice": "teacher",
+      "title": "معنى النجمة الصفراء",
+      "text": "النجمة الصفراء تعني أنك أنجزت الهدف من أول محاولة.",
+      "existing_file": "assets/audio/l01-09-review-first-try.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-after-retry",
+      "voice": "teacher",
+      "title": "معنى النجمة الخضراء",
+      "text": "النجمة الخضراء تعني أنك أنجزت الهدف من المحاولة الثانية أو بعدها.",
+      "existing_file": "assets/audio/l01-09-review-after-retry.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-keep-practicing",
+      "voice": "teacher",
+      "title": "مهمة تحتاج مراجعة",
+      "text": "يمكنك مراجعة التفسير، أو العودة إلى الشرح، ثم إعادة المهمة.",
+      "existing_file": "assets/audio/l01-09-review-keep-practicing.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-return-map",
+      "voice": "teacher",
+      "title": "الخروج من مراجعة الإجابات",
+      "text": "اضغط «العودة إلى خريطة إنجازي» لتشوف نجومك من جديد.",
+      "existing_file": "assets/audio/l01-09-review-return-map.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-09-review-pending-star",
+      "voice": "teacher",
+      "title": "الهدف قيد الإنجاز",
+      "text": "إذا كانت النجمة رمادية، فالمهمّة لسه قيد الإنجاز. ارجع للمهمّة وجربها مرة أخرى.",
+      "existing_file": "assets/audio/l01-09-review-pending-star.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-10-summary-intro",
+      "voice": "boy",
+      "title": "عنوان ماذا تعلّمنا؟",
+      "text": "الآن أتذكّر كيف أميّز الأشكال، وكيف أرسمها وأسمّيها.",
+      "existing_file": "assets/audio/l01-10-summary-intro.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-10-summary-segment",
+      "voice": "teacher",
+      "title": "بطاقة القطعة المستقيمة",
+      "text": "للقطعة المستقيمة نقطتا نهاية. أسمّيها بحرفَي طرفيها بأي ترتيب، مثل ألف باء أو باء ألف.",
+      "existing_file": "assets/audio/l01-10-summary-segment.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-10-summary-ray",
+      "voice": "teacher",
+      "title": "بطاقة الشعاع",
+      "text": "للشعاع نقطة بداية وسهم يبيّن اتجاه امتداده. أكتب حرف البداية أولًا، ثم حرف نقطة يمرّ بها.",
+      "existing_file": "assets/audio/l01-10-summary-ray.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-10-summary-line",
+      "voice": "teacher",
+      "title": "بطاقة المستقيم",
+      "text": "يمتد المستقيم بلا نهاية في الاتجاهين. أسمّيه بحرفَي أي نقطتين مختلفتين عليه، بأي ترتيب.",
+      "existing_file": "assets/audio/l01-10-summary-line.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l01-10-summary-finish",
+      "voice": "bird",
+      "title": "ختام الدرس",
+      "text": "أحسنت! انتهت رحلة الشعاع والمستقيم. يمكنك العودة إلى محطّات عالم الهندسة والقياس.",
+      "existing_file": "assets/audio/l01-10-summary-finish.mp3",
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-01-goals-intro",
+      "voice": "teacher",
+      "title": "تقديم الأهداف",
+      "text": "لنقرأ أهداف محطّة «الزاوية وأنواعها»، ثم نبدأ التهيئة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-01-goals-vertex-sides",
+      "voice": "boy",
+      "title": "الهدف ١",
+      "text": "أحدّد رأس الزاوية وضلعَيها في الرسم.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-01-goals-classify",
+      "voice": "boy",
+      "title": "الهدف ٢",
+      "text": "أصنّف الزاوية إلى حادّة أو قائمة أو منفرجة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-01-goals-draw",
+      "voice": "boy",
+      "title": "الهدف ٣",
+      "text": "أرسم زاوية حادّة، وزاوية قائمة، وزاوية منفرجة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-02-warmup-prompt",
+      "voice": "teacher",
+      "title": "سؤال التهيئة المقترح",
+      "text": "انظر حولك. هل ترى مكانًا تلتقي فيه حافّتان؟ أشر إلى مكان التقائهما.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-02-warmup-hint",
+      "voice": "bird",
+      "title": "تلميح التهيئة",
+      "text": "انظر إلى ركن كتابك. مرّر إصبعك على الحافّتين حتى تلتقيا.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-03-explore-prompt",
+      "voice": "teacher",
+      "title": "توجيه الاستكشاف المقترح",
+      "text": "تأمّل الضلعين ومكان التقائهما. ماذا يحدث للفتحة بينهما إذا حرّكت أحد الضلعين؟",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-04-explain-parts",
+      "voice": "teacher",
+      "title": "شرح أجزاء الزاوية",
+      "text": "نقطة التقاء الضلعين تُسمّى رأس الزاوية، والشعاعان الخارجان من الرأس هما ضلعَاها.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-04-explain-right",
+      "voice": "teacher",
+      "title": "شرح القائمة",
+      "text": "الزاوية القائمة مثل زاوية ركن ورقة مستطيلة. ويمكن أن نضع عند رأسها مربعًا صغيرًا يدل عليها.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-04-explain-acute",
+      "voice": "teacher",
+      "title": "شرح الحادّة",
+      "text": "إذا كانت فتحة الزاوية أصغر من فتحة الزاوية القائمة، فهي زاوية حادّة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-04-explain-obtuse",
+      "voice": "teacher",
+      "title": "شرح المنفرجة",
+      "text": "إذا كانت فتحة الزاوية أكبر من القائمة وأصغر من فتحة خط مستقيم، فهي زاوية منفرجة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-05-experiment-prompt",
+      "voice": "teacher",
+      "title": "التجريب المقترح",
+      "text": "حرّك أحد الضلعين. اجعل الفتحة أصغر، ثم أكبر. قارنها في كل مرة بالزاوية القائمة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-05-experiment-observation",
+      "voice": "boy",
+      "title": "بعد تغيير الفتحة",
+      "text": "تغيّرت فتحة الزاوية، والرأس ظل في مكانه.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-06-apply-part-question",
+      "voice": "boy",
+      "title": "سؤال الأجزاء",
+      "text": "أين رأس الزاوية، وأين ضلعَاها؟",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-06-apply-type-question",
+      "voice": "boy",
+      "title": "سؤال التصنيف",
+      "text": "ما نوع هذه الزاوية؟ قارن فتحتها بالزاوية القائمة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-06-apply-correct",
+      "voice": "teacher",
+      "title": "إجابة صحيحة عامة",
+      "text": "إجابتك صحيحة. اقرأ التفسير لتتذكّر كيف عرفت.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-06-apply-retry",
+      "voice": "teacher",
+      "title": "إجابة خاطئة عامة",
+      "text": "حاول مرة أخرى. قارن فتحة الزاوية بفتحة ركن الورقة المستطيلة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-06-apply-hint",
+      "voice": "bird",
+      "title": "تلميح التصنيف",
+      "text": "الفتحة أصغر من ركن الورقة، أم تساويه، أم أكبر منه؟",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-07-quiz-parts",
+      "voice": "teacher",
+      "title": "تقويم تحديد الأجزاء",
+      "text": "حدّد رأس الزاوية وضلعَيها في الرسم.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-07-quiz-classify",
+      "voice": "teacher",
+      "title": "تقويم تصنيف الزاوية",
+      "text": "اختر نوع الزاوية، ثم اختر السبب الذي يفسّر إجابتك.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-07-quiz-draw",
+      "voice": "teacher",
+      "title": "تقويم الرسم",
+      "text": "ارسم الزاوية المطلوبة. اجعل الضلعين يلتقيان في نقطة واحدة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-08-review-intro",
+      "voice": "teacher",
+      "title": "مراجعة التقويم",
+      "text": "راجع إجاباتك في تحديد الأجزاء، وتصنيف الزوايا، ورسمها. يمكنك العودة إلى الشرح أو الانتقال إلى الملخّص.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-09-summary-intro",
+      "voice": "boy",
+      "title": "ملخّص الزوايا",
+      "text": "تعلّمت أن للزاوية رأسًا وضلعين. وأميّز أنواعها بمقارنة فتحتها بالزاوية القائمة.",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    },
+    {
+      "id": "l02-09-summary-finish",
+      "voice": "bird",
+      "title": "ختام المحطّة",
+      "text": "أحسنت! هل تستطيع الآن العثور على زاوية حادّة أو قائمة أو منفرجة من حولك؟",
+      "existing_file": null,
+      "status": "requires-voice-and-script-review",
+      "provider_of_existing_file": "not-verified"
+    }
+  ]
+}

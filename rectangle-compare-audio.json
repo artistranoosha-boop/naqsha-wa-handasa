@@ -1,0 +1,65 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "intro": {
+      "file": "assets/audio/l03-compare-intro.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارن الإطارين في الصورة. ضع كل بطاقة في المكان المناسب. اختر البطاقة ثم مكانها، أو اسحبها."
+    },
+    "hint": {
+      "file": "assets/audio/l03-compare-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "إذا وجدت الخاصية في الإطارين، فاختر كلا الشكلين. انظر إلى أطوال الأضلاع وعلامات الزوايا القائمة."
+    },
+    "correct-1": {
+      "file": "assets/audio/l03-compare-correct-1.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "للمستطيل والمربع أربعة أضلاع وأربع زوايا قائمة."
+    },
+    "retry-1": {
+      "file": "assets/audio/l03-compare-retry-1.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارن الخاصية في الإطارين. هل تنطبق على أحد الشكلين أم عليهما معًا؟"
+    },
+    "correct-2": {
+      "file": "assets/audio/l03-compare-correct-2.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذه الخاصية في الشكلين؛ وفي المربع تتساوى الأضلاع الأربعة أيضًا."
+    },
+    "retry-2": {
+      "file": "assets/audio/l03-compare-retry-2.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارن الخاصية في الإطارين. هل تنطبق على أحد الشكلين أم عليهما معًا؟"
+    },
+    "correct-3": {
+      "file": "assets/audio/l03-compare-correct-3.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أضلاع المربع الأربعة متساوية، بينما المستطيل المعروض له ضلعان أطول من الضلعين الآخرين."
+    },
+    "retry-3": {
+      "file": "assets/audio/l03-compare-retry-3.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارن الخاصية في الإطارين. هل تنطبق على أحد الشكلين أم عليهما معًا؟"
+    },
+    "correct-4": {
+      "file": "assets/audio/l03-compare-correct-4.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذا وصف المستطيل المعروض في الصورة؛ فيه طولان مختلفان. أضلاع المربع متساوية."
+    },
+    "retry-4": {
+      "file": "assets/audio/l03-compare-retry-4.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارن الخاصية في الإطارين. هل تنطبق على أحد الشكلين أم عليهما معًا؟"
+    }
+  }
+}

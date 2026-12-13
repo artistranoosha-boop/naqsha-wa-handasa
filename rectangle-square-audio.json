@@ -1,0 +1,17 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "sides": {
+      "file": "assets/audio/l03-square-sides-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لدينا إطار جديد. لنتحقّق من أطوال أضلاعه. اختر ضلعًا، ثم ضع الشريط الأزرق عليه ودوّره عند الحاجة."
+    },
+    "angles": {
+      "file": "assets/audio/l03-square-angles-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "قارنّا أطوال الأضلاع الأربعة. لنفحص الزوايا الآن. اختر زاوية، ثم ضع الأداة ودوّرها حتى تنطبق على ضلعي الزاوية."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "episode": "l02-story01-v2",
+  "status": "awaiting_recordings",
+  "clips": {
+    "s01-bird-01-bird": {
+      "file": "assets/audio/l02-story01-v2-s01-bird-01-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "وصلنا إلى بوابة الزوايا، لكن المفتاح لم يكتمل!"
+    },
+    "s01-child-02-girl": {
+      "file": "assets/audio/l02-story01-v2-s01-child-02-girl.mp3",
+      "available": false,
+      "speaker": "girl",
+      "text": "أمامنا شعاعان. كيف نجمعهما؟"
+    },
+    "s01-child-02-boy": {
+      "file": "assets/audio/l02-story01-v2-s01-child-02-boy.mp3",
+      "available": false,
+      "speaker": "boy",
+      "text": "أمامنا شعاعان. كيف نجمعهما؟"
+    },
+    "s02-rana-01-teacher": {
+      "file": "assets/audio/l02-story01-v2-s02-rana-01-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لنجرّب وضع نقطتَي البداية في مكان واحد."
+    },
+    "s02-child-02-girl": {
+      "file": "assets/audio/l02-story01-v2-s02-child-02-girl.mp3",
+      "available": false,
+      "speaker": "girl",
+      "text": "سأحرّك الشعاع الأزرق نحو بداية الشعاع الأصفر."
+    },
+    "s02-child-02-boy": {
+      "file": "assets/audio/l02-story01-v2-s02-child-02-boy.mp3",
+      "available": false,
+      "speaker": "boy",
+      "text": "سأحرّك الشعاع الأزرق نحو بداية الشعاع الأصفر."
+    },
+    "s03-child-01-girl": {
+      "file": "assets/audio/l02-story01-v2-s03-child-01-girl.mp3",
+      "available": false,
+      "speaker": "girl",
+      "text": "ساعدني في جمع البدايتين!"
+    },
+    "s03-child-01-boy": {
+      "file": "assets/audio/l02-story01-v2-s03-child-01-boy.mp3",
+      "available": false,
+      "speaker": "boy",
+      "text": "ساعدني في جمع البدايتين!"
+    },
+    "s03-bird-02-bird": {
+      "file": "assets/audio/l02-story01-v2-s03-bird-02-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "اسحب بداية الشعاع الأزرق نحو بداية الشعاع الأصفر."
+    },
+    "s04-rana-01-teacher": {
+      "file": "assets/audio/l02-story01-v2-s04-rana-01-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! تكوّنت زاوية."
+    },
+    "s04-rana-02-teacher": {
+      "file": "assets/audio/l02-story01-v2-s04-rana-02-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "الزاوية شكل يتكوّن من شعاعين لهما نقطة بداية مشتركة."
+    },
+    "s04-bird-03-bird": {
+      "file": "assets/audio/l02-story01-v2-s04-bird-03-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "اكتشفنا أول سرّ! هيا نكمل."
+    }
+  }
+}

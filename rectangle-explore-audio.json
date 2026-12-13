@@ -1,0 +1,41 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "step-1": {
+      "file": "assets/audio/l03-explore-step-1-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسحب الشريط الأزرق فوق الشريط الأصفر. ماذا تلاحظ؟"
+    },
+    "step-2": {
+      "file": "assets/audio/l03-explore-step-2-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسحب الشريط الأخضر فوق الشريط البنفسجي. ماذا تلاحظ؟"
+    },
+    "step-3": {
+      "file": "assets/audio/l03-explore-step-3-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اختر الشريط الأزرق، ثم دوّره وضعه على الشريط البنفسجي. هل هما متساويان؟"
+    },
+    "step-4": {
+      "file": "assets/audio/l03-explore-step-4-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسحب الشريط الأزرق فوق الشريط الأصفر. ماذا تلاحظ؟"
+    },
+    "step-5": {
+      "file": "assets/audio/l03-explore-step-5-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسحب الشريط الأخضر فوق الشريط البنفسجي. ماذا تلاحظ؟"
+    },
+    "step-6": {
+      "file": "assets/audio/l03-explore-step-6-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اختر الشريط الأزرق، ثم دوّره وضعه على الشريط البنفسجي. هل هما متساويان؟"
+    }
+  }
+}

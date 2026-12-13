@@ -1,0 +1,245 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "l2-explain-1-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: عندما نفتح الباب نرى فتحة بين حافّتين تلتقيان. نمثّل الزاوية بشعاعين لهما نقطة بداية مشتركة.",
+      "file": "assets/audio/l2-explain-1-boy.mp3",
+      "available": false
+    },
+    "l2-explain-1-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: عندما نفتح الباب نرى فتحة بين حافّتين تلتقيان. نمثّل الزاوية بشعاعين لهما نقطة بداية مشتركة.",
+      "file": "assets/audio/l2-explain-1-girl.mp3",
+      "available": false
+    },
+    "l2-explain-2-boy": {
+      "speaker": "teacher",
+      "text": "سأل شمس: ممّ تتكوّن الزاوية؟ قالت رنا: من شعاعين نسميهما ضلعَي الزاوية.",
+      "file": "assets/audio/l2-explain-2-boy.mp3",
+      "available": false
+    },
+    "l2-explain-2-girl": {
+      "speaker": "teacher",
+      "text": "سأل شمس: ممّ تتكوّن الزاوية؟ قالت رنا: من شعاعين نسميهما ضلعَي الزاوية.",
+      "file": "assets/audio/l2-explain-2-girl.mp3",
+      "available": false
+    },
+    "l2-explain-3-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: ب هو رأس الزاوية. يمكن أن نسمّي الزاوية بحرف رأسها: الزاوية ب.",
+      "file": "assets/audio/l2-explain-3-boy.mp3",
+      "available": false
+    },
+    "l2-explain-3-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: ب هو رأس الزاوية. يمكن أن نسمّي الزاوية بحرف رأسها: الزاوية ب.",
+      "file": "assets/audio/l2-explain-3-girl.mp3",
+      "available": false
+    },
+    "l2-explain-4-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: الزاوية التي تطابق ركن الدفتر تُسمّى زاوية قائمة.",
+      "file": "assets/audio/l2-explain-4-boy.mp3",
+      "available": false
+    },
+    "l2-explain-4-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: الزاوية التي تطابق ركن الدفتر تُسمّى زاوية قائمة.",
+      "file": "assets/audio/l2-explain-4-girl.mp3",
+      "available": false
+    },
+    "l2-explain-5-boy": {
+      "speaker": "teacher",
+      "text": "فتح المستكشف الباب قليلًا. قالت رنا: الزاوية الأصغر من القائمة تسمّى حادّة.",
+      "file": "assets/audio/l2-explain-5-boy.mp3",
+      "available": false
+    },
+    "l2-explain-5-girl": {
+      "speaker": "teacher",
+      "text": "فتحت المستكشفة الباب قليلًا. قالت رنا: الزاوية الأصغر من القائمة تسمّى حادّة.",
+      "file": "assets/audio/l2-explain-5-girl.mp3",
+      "available": false
+    },
+    "l2-explain-6-boy": {
+      "speaker": "teacher",
+      "text": "فتح المستكشف الباب أكثر. قالت رنا: الزاوية الأكبر من القائمة والأصغر من المستقيمة تسمّى منفرجة.",
+      "file": "assets/audio/l2-explain-6-boy.mp3",
+      "available": false
+    },
+    "l2-explain-6-girl": {
+      "speaker": "teacher",
+      "text": "فتحت المستكشفة الباب أكثر. قالت رنا: الزاوية الأكبر من القائمة والأصغر من المستقيمة تسمّى منفرجة.",
+      "file": "assets/audio/l2-explain-6-girl.mp3",
+      "available": false
+    },
+    "l3-explain-1-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: حواف إطار النافذة أضلاع، وأركانه رؤوس. للمستطيل أربعة أضلاع وأربعة رؤوس.",
+      "file": "assets/audio/l3-explain-1-boy.mp3",
+      "available": false
+    },
+    "l3-explain-1-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: حواف إطار النافذة أضلاع، وأركانه رؤوس. للمستطيل أربعة أضلاع وأربعة رؤوس.",
+      "file": "assets/audio/l3-explain-1-girl.mp3",
+      "available": false
+    },
+    "l3-explain-2-boy": {
+      "speaker": "teacher",
+      "text": "سأل شمس: أي ضلع يشبه الضلع العلوي؟ قالت رنا: كل ضلعين متقابلين في المستطيل متساويان في الطول.",
+      "file": "assets/audio/l3-explain-2-boy.mp3",
+      "available": false
+    },
+    "l3-explain-2-girl": {
+      "speaker": "teacher",
+      "text": "سأل شمس: أي ضلع يشبه الضلع العلوي؟ قالت رنا: كل ضلعين متقابلين في المستطيل متساويان في الطول.",
+      "file": "assets/audio/l3-explain-2-girl.mp3",
+      "available": false
+    },
+    "l3-explain-3-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: زوايا المستطيل الأربع قائمة، مثل زوايا ركن الدفتر.",
+      "file": "assets/audio/l3-explain-3-boy.mp3",
+      "available": false
+    },
+    "l3-explain-3-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: زوايا المستطيل الأربع قائمة، مثل زوايا ركن الدفتر.",
+      "file": "assets/audio/l3-explain-3-girl.mp3",
+      "available": false
+    },
+    "l3-explain-4-boy": {
+      "speaker": "teacher",
+      "text": "وضع المستكشف بلاطة قرب النافذة. قالت رنا: للمربّع أربعة أضلاع متساوية وأربع زوايا قائمة.",
+      "file": "assets/audio/l3-explain-4-boy.mp3",
+      "available": false
+    },
+    "l3-explain-4-girl": {
+      "speaker": "teacher",
+      "text": "وضعت المستكشفة بلاطة قرب النافذة. قالت رنا: للمربّع أربعة أضلاع متساوية وأربع زوايا قائمة.",
+      "file": "assets/audio/l3-explain-4-girl.mp3",
+      "available": false
+    },
+    "l4-explain-1-boy": {
+      "speaker": "teacher",
+      "text": "قال شمس: لنصنع نقشة من ثلاثة أضلاع! المثلث شكل مغلق من ثلاث قطع مستقيمة.",
+      "file": "assets/audio/l4-explain-1-boy.mp3",
+      "available": false
+    },
+    "l4-explain-1-girl": {
+      "speaker": "teacher",
+      "text": "قال شمس: لنصنع نقشة من ثلاثة أضلاع! المثلث شكل مغلق من ثلاث قطع مستقيمة.",
+      "file": "assets/audio/l4-explain-1-girl.mp3",
+      "available": false
+    },
+    "l4-explain-2-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: نسمّي الضلع بحرفَي طرفيه، بأي ترتيب. والرأس نسمّيه بحرفه.",
+      "file": "assets/audio/l4-explain-2-boy.mp3",
+      "available": false
+    },
+    "l4-explain-2-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: نسمّي الضلع بحرفَي طرفيه، بأي ترتيب. والرأس نسمّيه بحرفه.",
+      "file": "assets/audio/l4-explain-2-girl.mp3",
+      "available": false
+    },
+    "l4-explain-3-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: نسمّي الزاوية بحرف رأسها.",
+      "file": "assets/audio/l4-explain-3-boy.mp3",
+      "available": false
+    },
+    "l4-explain-3-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: نسمّي الزاوية بحرف رأسها.",
+      "file": "assets/audio/l4-explain-3-girl.mp3",
+      "available": false
+    },
+    "l4-explain-4-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: عندما تكون زوايا المثلث الثلاث حادّة، نسمّيه مثلثًا حادّ الزوايا.",
+      "file": "assets/audio/l4-explain-4-boy.mp3",
+      "available": false
+    },
+    "l4-explain-4-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: عندما تكون زوايا المثلث الثلاث حادّة، نسمّيه مثلثًا حادّ الزوايا.",
+      "file": "assets/audio/l4-explain-4-girl.mp3",
+      "available": false
+    },
+    "l4-explain-5-boy": {
+      "speaker": "teacher",
+      "text": "رأى المستكشف زاوية تطابق ركن الدفتر. قالت رنا: هذا مثلث قائم الزاوية.",
+      "file": "assets/audio/l4-explain-5-boy.mp3",
+      "available": false
+    },
+    "l4-explain-5-girl": {
+      "speaker": "teacher",
+      "text": "رأت المستكشفة زاوية تطابق ركن الدفتر. قالت رنا: هذا مثلث قائم الزاوية.",
+      "file": "assets/audio/l4-explain-5-girl.mp3",
+      "available": false
+    },
+    "l4-explain-6-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: إذا كانت إحدى زوايا المثلث منفرجة، نسمّيه مثلثًا منفرج الزاوية.",
+      "file": "assets/audio/l4-explain-6-boy.mp3",
+      "available": false
+    },
+    "l4-explain-6-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: إذا كانت إحدى زوايا المثلث منفرجة، نسمّيه مثلثًا منفرج الزاوية.",
+      "file": "assets/audio/l4-explain-6-girl.mp3",
+      "available": false
+    },
+    "l5-explain-1-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: الحافة المحدودة بين طرفين نمثّلها بقطعة مستقيمة. والشعاع يبدأ من نقطة ويمتد في جهة، والمستقيم يمتد في جهتين.",
+      "file": "assets/audio/l5-explain-1-boy.mp3",
+      "available": false
+    },
+    "l5-explain-1-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: الحافة المحدودة بين طرفين نمثّلها بقطعة مستقيمة. والشعاع يبدأ من نقطة ويمتد في جهة، والمستقيم يمتد في جهتين.",
+      "file": "assets/audio/l5-explain-1-girl.mp3",
+      "available": false
+    },
+    "l5-explain-2-boy": {
+      "speaker": "teacher",
+      "text": "قال شمس: نحتاج ركنًا مثل ركن الدفتر. قالت رنا: الزاوية القائمة هي المناسبة.",
+      "file": "assets/audio/l5-explain-2-boy.mp3",
+      "available": false
+    },
+    "l5-explain-2-girl": {
+      "speaker": "teacher",
+      "text": "قال شمس: نحتاج ركنًا مثل ركن الدفتر. قالت رنا: الزاوية القائمة هي المناسبة.",
+      "file": "assets/audio/l5-explain-2-girl.mp3",
+      "available": false
+    },
+    "l5-explain-3-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: البلاطة المربّعة لها أربعة أضلاع متساوية وأربع زوايا قائمة.",
+      "file": "assets/audio/l5-explain-3-boy.mp3",
+      "available": false
+    },
+    "l5-explain-3-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: البلاطة المربّعة لها أربعة أضلاع متساوية وأربع زوايا قائمة.",
+      "file": "assets/audio/l5-explain-3-girl.mp3",
+      "available": false
+    },
+    "l5-explain-4-boy": {
+      "speaker": "teacher",
+      "text": "قالت رنا: النقشة المغلقة من ثلاثة أضلاع مثلث؛ له ثلاثة رؤوس وثلاث زوايا.",
+      "file": "assets/audio/l5-explain-4-boy.mp3",
+      "available": false
+    },
+    "l5-explain-4-girl": {
+      "speaker": "teacher",
+      "text": "قالت رنا: النقشة المغلقة من ثلاثة أضلاع مثلث؛ له ثلاثة رؤوس وثلاث زوايا.",
+      "file": "assets/audio/l5-explain-4-girl.mp3",
+      "available": false
+    }
+  }
+}

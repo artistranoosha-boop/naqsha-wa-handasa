@@ -1,0 +1,23 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-story03-right-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هل تطابق فتحة الباب ركن الدفتر؟"
+    },
+    "hint": {
+      "file": "assets/audio/l02-story03-right-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ضع رأس ركن الدفتر عند مفصل الباب، ولاحظ هل يطابق جانباه جانبي الفتحة."
+    },
+    "response": {
+      "file": "assets/audio/l02-story03-right-response-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "تطابقت الزاويتان! هذه زاوية قائمة، مثل زاوية ركن الدفتر."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "acute": {
+      "file": "assets/audio/l02-summary-acute-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية حادّة، فتحتها أصغر من فتحة الزاوية القائمة."
+    },
+    "right": {
+      "file": "assets/audio/l02-summary-right-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية قائمة، مثل زاوية ركن الدفتر."
+    },
+    "obtuse": {
+      "file": "assets/audio/l02-summary-obtuse-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية منفرجة، فتحتها أكبر من فتحة الزاوية القائمة وأصغر من فتحة الزاوية المستقيمة."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "instruction": {
+      "file": "assets/audio/l01-heritage-warmup-instruction-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أمامك نافذة من بيت فلسطيني وبلاطة مزخرفة. اختر صورة، ثم ابدأ من أحد طرفَي الحافة المضيئة، واسحب إلى الطرف الآخر. يمكنك البدء من أي طرف."
+    }
+  }
+}

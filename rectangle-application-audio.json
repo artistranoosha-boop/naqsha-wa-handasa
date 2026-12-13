@@ -1,0 +1,65 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "example-1-question": {
+      "file": "assets/audio/l03-application-1-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما طول الضلع المجهول؟ اختر طول الضلع الأزرق المقابل."
+    },
+    "example-1-correct": {
+      "file": "assets/audio/l03-application-1-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طول الضلع المجهول ٦ وحدات؛ لأن كل ضلعين متقابلين في المستطيل متساويان."
+    },
+    "example-1-hint": {
+      "file": "assets/audio/l03-application-1-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "ابحث عن الضلع الأزرق المقابل، ثم اقرأ طوله."
+    },
+    "example-1-retry-3": {
+      "file": "assets/audio/l03-application-1-retry-3.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "٣ وحدات طول الضلع الأخضر المجاور. المطلوب الضلع الأزرق المقابل للضلع ذي الطول ٦ وحدات. قارن الضلعين المتقابلين."
+    },
+    "example-1-retry-9": {
+      "file": "assets/audio/l03-application-1-retry-9.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لا نحتاج إلى جمع أطوال الأضلاع هنا. ابحث عن الضلع الأزرق المقابل للمجهول؛ كل ضلعين متقابلين في المستطيل متساويان."
+    },
+    "example-2-question": {
+      "file": "assets/audio/l03-application-2-question.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ما طول الضلع المجهول في هذا المربع؟ تذكّر أطوال أضلاع المربع، حتى لو تغيّر اتجاهه."
+    },
+    "example-2-correct": {
+      "file": "assets/audio/l03-application-2-correct.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "طول الضلع المجهول ٤ وحدات؛ لأن أضلاع المربع الأربعة متساوية. ميل الشكل لا يغيّر أطوالها."
+    },
+    "example-2-hint": {
+      "file": "assets/audio/l03-application-2-hint.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "انظر إلى الضلع المعلوم: طوله ٤ وحدات. هل يغيّر ميل المربع أطوال أضلاعه؟"
+    },
+    "example-2-retry-2": {
+      "file": "assets/audio/l03-application-2-retry-2.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "ميل المربع لا يقصّر أضلاعه. طول الضلع المعلوم ٤ وحدات؛ قارن به الضلع المجهول."
+    },
+    "example-2-retry-8": {
+      "file": "assets/audio/l03-application-2-retry-8.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "٨ وحدات مجموع طولي ضلعين. المطلوب طول ضلع واحد، وجميع أضلاع المربع متساوية."
+    }
+  }
+}

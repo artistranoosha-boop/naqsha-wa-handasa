@@ -1,0 +1,324 @@
+نصوص القصة المصوّرة المسموعة — سرّ بوابة الزوايا
+جميع التسجيلات التالية قيد الإعداد، وليست موجودة بعد. توضع الملفات في assets/audio/ ثم يغيّر available إلى true في angle-story-audio.json بعد فحصها. لا يوجد اتصال بـElevenLabs أو مفتاح API في التطبيق.
+المعلمة: امرأة بالغة، دافئة وواضحة ومطمئنة. الطفل والطفلة: صوت طفولي صغير ٨–٩ سنوات، فضولي وعفوي، لا صوت مراهق. العصفور: صوت شخصية ناطقة خفيف ومرح دون حدة. فصحى طبيعية ووقفات مناسبة، دون نبرة آلية.
+
+المفتاح لم يكتمل
+l02-story01-v2-s01-bird-01-bird.mp3
+وصلنا إلى بوابة الزوايا، لكن المفتاح لم يكتمل!
+
+l02-story01-v2-s01-child-02-girl.mp3
+أمامنا شعاعان. كيف نجمعهما؟
+
+l02-story01-v2-s01-child-02-boy.mp3
+أمامنا شعاعان. كيف نجمعهما؟
+
+لنجرّب مع المعلمة رنا
+l02-story01-v2-s02-rana-01-teacher.mp3
+لنجرّب وضع نقطتَي البداية في مكان واحد.
+
+l02-story01-v2-s02-child-02-girl.mp3
+سأحرّك الشعاع الأزرق نحو بداية الشعاع الأصفر.
+
+l02-story01-v2-s02-child-02-boy.mp3
+سأحرّك الشعاع الأزرق نحو بداية الشعاع الأصفر.
+
+دورك في القصة
+l02-story01-v2-s03-child-01-girl.mp3
+ساعدني في جمع البدايتين!
+
+l02-story01-v2-s03-child-01-boy.mp3
+ساعدني في جمع البدايتين!
+
+l02-story01-v2-s03-bird-02-bird.mp3
+اسحب بداية الشعاع الأزرق نحو بداية الشعاع الأصفر.
+
+تكوّنت زاوية
+l02-story01-v2-s04-rana-01-teacher.mp3
+أحسنت! تكوّنت زاوية.
+
+l02-story01-v2-s04-rana-02-teacher.mp3
+الزاوية شكل يتكوّن من شعاعين لهما نقطة بداية مشتركة.
+
+l02-story01-v2-s04-bird-03-bird.mp3
+اكتشفنا أول سرّ! هيا نكمل.
+
+
+الجزء الثاني: رأس الزاوية — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story02-question-bird.mp3
+bird
+أين يجتمع الشعاعان؟
+
+assets/audio/l02-story02-response-teacher.mp3
+teacher
+أحسنت! هذه النقطة تُسمّى رأس الزاوية. رأس الزاوية هو نقطة البداية المشتركة للشعاعين.
+
+
+
+الجزء الثاني — المشهد الثاني: ضلعَا الزاوية — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story02-sides-question-teacher.mp3
+teacher
+المس كل شعاع لتكتشف ضلعَي الزاوية.
+
+assets/audio/l02-story02-sides-blue-teacher.mp3
+teacher
+هذا الشعاع الأزرق ضلعٌ من ضلعَي الزاوية.
+
+assets/audio/l02-story02-sides-yellow-teacher.mp3
+teacher
+هذا الشعاع الأصفر ضلعٌ من ضلعَي الزاوية.
+
+assets/audio/l02-story02-sides-complete-bird.mp3
+bird
+اكتشفت الضلعين! للزاوية ضلعان ورأس واحد.
+
+
+
+الجزء الثالث — المشهد الأول: الزاوية القائمة — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story03-right-question-teacher.mp3
+teacher
+هل تطابق فتحة الباب ركن الدفتر؟
+
+assets/audio/l02-story03-right-hint-bird.mp3
+bird
+ضع رأس ركن الدفتر عند مفصل الباب، ولاحظ هل يطابق جانباه جانبي الفتحة.
+
+assets/audio/l02-story03-right-response-teacher.mp3
+teacher
+تطابقت الزاويتان! هذه زاوية قائمة، مثل زاوية ركن الدفتر.
+
+
+
+الجزء الثالث — المشهد الثاني: الزاوية الحادة — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story03-acute-question-teacher.mp3
+teacher
+هل فتحة الباب أصغر من زاوية ركن الدفتر؟
+
+assets/audio/l02-story03-acute-correct-teacher.mp3
+teacher
+أحسنت! هذه زاوية حادّة؛ فهي أصغر من الزاوية القائمة.
+
+assets/audio/l02-story03-acute-hint-bird.mp3
+bird
+انظر إلى ركن الدفتر المنقّط. هل يصل الباب إلى جانبه العلوي، أم تبقى فتحة الباب داخله؟
+
+assets/audio/l02-story03-acute-try-bird.mp3
+bird
+حرّك الباب أولًا، ثم قارن فتحته بزاوية ركن الدفتر.
+
+
+
+الجزء الثالث — المشهد الثالث: الزاوية المنفرجة — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story03-obtuse-question-teacher.mp3
+teacher
+هل فتحة الباب أكبر من زاوية ركن الدفتر؟
+
+assets/audio/l02-story03-obtuse-correct-teacher.mp3
+teacher
+أحسنت! هذه زاوية منفرجة؛ فهي أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة.
+
+assets/audio/l02-story03-obtuse-hint-bird.mp3
+bird
+انظر إلى ركن الدفتر المنقّط. هل تجاوز الباب جانبه العلوي؟ قارن مقدار الفتحة.
+
+assets/audio/l02-story03-obtuse-try-bird.mp3
+bird
+حرّك الباب أولًا، ثم قارن فتحته بزاوية ركن الدفتر.
+
+
+
+خاتمة القصة — مفاتيح الزوايا الثلاثة — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-story04-ending-acute-teacher.mp3
+teacher
+زاوية حادّة، أصغر من الزاوية القائمة.
+
+assets/audio/l02-story04-ending-right-teacher.mp3
+teacher
+زاوية قائمة، مثل زاوية ركن الدفتر.
+
+assets/audio/l02-story04-ending-obtuse-teacher.mp3
+teacher
+زاوية منفرجة، أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة.
+
+
+
+مختبر الزوايا — التجريب — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-lab-acute-teacher.mp3
+teacher
+زاوية حادّة. الفتحة أصغر من الزاوية القائمة.
+
+assets/audio/l02-lab-right-teacher.mp3
+teacher
+زاوية قائمة. الفتحة تطابق زاوية ركن الدفتر.
+
+assets/audio/l02-lab-obtuse-teacher.mp3
+teacher
+زاوية منفرجة. الفتحة أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة.
+
+assets/audio/l02-lab-hint-bird.mp3
+bird
+جرّب فتحة أصغر من ركن الدفتر، ثم فتحة تطابقه، ثم فتحة أكبر منه. يمكنك الوصول إلى الزاوية القائمة بمفتاح Home.
+
+
+
+التطبيق — المثال الأول: زاوية النافذة — تسجيلات جديدة لم تولّد بعد
+assets/audio/l02-application-window-question-teacher.mp3
+teacher
+ما نوع الزاوية المضيئة؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم.
+
+assets/audio/l02-application-window-correct-teacher.mp3
+teacher
+أحسنت! الزاوية قائمة لأنها تطابق زاوية ركن الدفتر، ورأسها نقطة التقاء الضلعين البنفسجيين.
+
+assets/audio/l02-application-window-type-teacher.mp3
+teacher
+حدّدت الرأس الصحيح. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر.
+
+assets/audio/l02-application-window-vertex-teacher.mp3
+teacher
+نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ تتبّع الضلعين البنفسجيين حتى يلتقيا في نقطة واحدة.
+
+assets/audio/l02-application-window-both-teacher.mp3
+teacher
+حاول مرة أخرى. قارن الزاوية بركن الدفتر، ثم ابحث عن نقطة التقاء الضلعين البنفسجيين.
+
+assets/audio/l02-application-window-hint-bird.mp3
+bird
+تتبّع الضلعين البنفسجيين حتى يلتقيا، وقارن فتحتهما بركن الدفتر.
+
+
+
+التطبيق — المثال الثاني: زاوية السقف — تسجيلات جديدة قيد الإعداد
+assets/audio/l02-application-roof-question-teacher.mp3
+teacher
+ما نوع الزاوية المضيئة في السقف؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم.
+
+assets/audio/l02-application-roof-correct-teacher.mp3
+teacher
+أحسنت! هذه زاوية حادّة لأنها أصغر من الزاوية القائمة، ورأسها نقطة التقاء الضلعين البنفسجيين عند قاعدة السقف.
+
+assets/audio/l02-application-roof-type-teacher.mp3
+teacher
+حدّدت الرأس الصحيح. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر.
+
+assets/audio/l02-application-roof-vertex-teacher.mp3
+teacher
+نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ تتبّع الضلعين البنفسجيين حتى يلتقيا عند قاعدة السقف.
+
+assets/audio/l02-application-roof-both-teacher.mp3
+teacher
+حاول مرة أخرى. قارن الزاوية المضيئة بركن الدفتر، ثم ابحث عن نقطة التقاء الضلعين البنفسجيين.
+
+assets/audio/l02-application-roof-hint-bird.mp3
+bird
+ابدأ من قاعدة السقف: تتبّع الضلع الأفقي والضلع المائل البنفسجيين حتى يلتقيا، ثم قارن الفتحة بالزاوية القائمة.
+
+
+
+التطبيق — المثال الثالث: زاوية الشاشة — تسجيلات جديدة قيد الإعداد
+assets/audio/l02-application-laptop-question-teacher.mp3
+teacher
+ما نوع الزاوية المضيئة بين الشاشة ولوحة المفاتيح؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم.
+
+assets/audio/l02-application-laptop-correct-teacher.mp3
+teacher
+أحسنت! هذه زاوية منفرجة لأنها أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة، ورأسها نقطة التقاء الضلعين عند مفصل الشاشة.
+
+assets/audio/l02-application-laptop-type-teacher.mp3
+teacher
+حدّدت الرأس الصحيح عند المفصل. حاول مرة أخرى في نوع الزاوية؛ قارن فتحتها بزاوية ركن الدفتر.
+
+assets/audio/l02-application-laptop-vertex-teacher.mp3
+teacher
+نوع الزاوية صحيح. حاول مرة أخرى في الرأس؛ ابحث عن نقطة التقاء ضلع الشاشة وضلع لوحة المفاتيح.
+
+assets/audio/l02-application-laptop-both-teacher.mp3
+teacher
+حاول مرة أخرى. قارن الفتحة المضيئة بالزاوية القائمة، ثم حدّد نقطة التقاء الضلعين عند مفصل الشاشة.
+
+assets/audio/l02-application-laptop-hint-bird.mp3
+bird
+انظر إلى الحاسوب من الجانب: تتبّع ضلع الشاشة وضلع لوحة المفاتيح حتى يلتقيا، ولاحظ هل تتجاوز الفتحة زاوية ركن الدفتر.
+
+
+
+التقويم التكويني الجديد للزوايا — أربعة أسئلة متنوعة — التسجيلات قيد الإعداد
+assets/audio/l02-formative-v1-q01-question-teacher.mp3
+teacher
+ما نوع الزاوية المرسومة؟
+
+assets/audio/l02-formative-v1-q01-correct-teacher.mp3
+teacher
+هذه زاوية حادّة؛ لأن فتحتها أصغر من الزاوية القائمة.
+
+assets/audio/l02-formative-v1-q01-hint-bird.mp3
+bird
+قارن الفتحة بزاوية ركن الدفتر.
+
+assets/audio/l02-formative-v1-q01-retry-teacher.mp3
+teacher
+حاول مرة أخرى. قارن الفتحة بزاوية ركن الدفتر.
+
+assets/audio/l02-formative-v1-q01-support-teacher.mp3
+teacher
+هذه زاوية حادّة؛ لأن فتحتها أصغر من الزاوية القائمة. أعد المحاولة لتطبّق الفكرة.
+
+assets/audio/l02-formative-v1-q02-question-teacher.mp3
+teacher
+المس رأس الزاوية في الرسم.
+
+assets/audio/l02-formative-v1-q02-correct-teacher.mp3
+teacher
+رأس الزاوية هو نقطة البداية المشتركة للشعاعين، وليس نقطة على أحد الضلعين فقط.
+
+assets/audio/l02-formative-v1-q02-hint-bird.mp3
+bird
+تتبّع الشعاعين حتى تصل إلى نقطة البداية المشتركة.
+
+assets/audio/l02-formative-v1-q02-retry-teacher.mp3
+teacher
+حاول مرة أخرى. تتبّع الشعاعين حتى تصل إلى نقطة البداية المشتركة.
+
+assets/audio/l02-formative-v1-q02-support-teacher.mp3
+teacher
+رأس الزاوية هو نقطة البداية المشتركة للشعاعين، وليس نقطة على أحد الضلعين فقط. أعد المحاولة لتطبّق الفكرة.
+
+assets/audio/l02-formative-v1-q03-question-teacher.mp3
+teacher
+طابق كل جزء باسمه المناسب.
+
+assets/audio/l02-formative-v1-q03-correct-teacher.mp3
+teacher
+الجزء ١ هو رأس الزاوية: نقطة البداية المشتركة. والجزء ٢ ضلع الزاوية: أحد الشعاعين.
+
+assets/audio/l02-formative-v1-q03-hint-bird.mp3
+bird
+النقطة المشتركة هي الرأس، وكل شعاع من الشعاعين ضلع للزاوية.
+
+assets/audio/l02-formative-v1-q03-retry-teacher.mp3
+teacher
+حاول مرة أخرى. النقطة المشتركة هي الرأس، وكل شعاع من الشعاعين ضلع للزاوية.
+
+assets/audio/l02-formative-v1-q03-support-teacher.mp3
+teacher
+الجزء ١ هو رأس الزاوية: نقطة البداية المشتركة. والجزء ٢ ضلع الزاوية: أحد الشعاعين. أعد المحاولة لتطبّق الفكرة.
+
+assets/audio/l02-formative-v1-q04-question-teacher.mp3
+teacher
+أي زاوية فتحتها أكبر: أ أم ب؟
+
+assets/audio/l02-formative-v1-q04-correct-teacher.mp3
+teacher
+فتحة الزاوية ب أكبر؛ فهي منفرجة، بينما الزاوية أ حادّة.
+
+assets/audio/l02-formative-v1-q04-hint-bird.mp3
+bird
+قارن الفتحتين البنفسجيتين، وابدأ من رأس كل زاوية.
+
+assets/audio/l02-formative-v1-q04-retry-teacher.mp3
+teacher
+حاول مرة أخرى. قارن الفتحتين البنفسجيتين، وابدأ من رأس كل زاوية.
+
+assets/audio/l02-formative-v1-q04-support-teacher.mp3
+teacher
+فتحة الزاوية ب أكبر؛ فهي منفرجة، بينما الزاوية أ حادّة. أعد المحاولة لتطبّق الفكرة.
+

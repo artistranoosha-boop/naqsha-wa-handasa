@@ -1,0 +1,17 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-story02-question-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "أين يجتمع الشعاعان؟"
+    },
+    "response": {
+      "file": "assets/audio/l02-story02-response-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! هذه النقطة تُسمّى رأس الزاوية. رأس الزاوية هو نقطة البداية المشتركة للشعاعين."
+    }
+  }
+}

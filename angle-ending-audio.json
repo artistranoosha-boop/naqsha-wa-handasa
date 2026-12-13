@@ -1,0 +1,23 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "acute": {
+      "file": "assets/audio/l02-story04-ending-acute-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية حادّة، أصغر من الزاوية القائمة."
+    },
+    "right": {
+      "file": "assets/audio/l02-story04-ending-right-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية قائمة، مثل زاوية ركن الدفتر."
+    },
+    "obtuse": {
+      "file": "assets/audio/l02-story04-ending-obtuse-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "زاوية منفرجة، أكبر من الزاوية القائمة وأصغر من الزاوية المستقيمة."
+    }
+  }
+}

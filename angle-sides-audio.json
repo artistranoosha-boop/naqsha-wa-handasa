@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_recordings",
+  "clips": {
+    "question": {
+      "file": "assets/audio/l02-story02-sides-question-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "المس كل شعاع لتكتشف ضلعَي الزاوية."
+    },
+    "blue": {
+      "file": "assets/audio/l02-story02-sides-blue-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذا الشعاع الأزرق ضلعٌ من ضلعَي الزاوية."
+    },
+    "yellow": {
+      "file": "assets/audio/l02-story02-sides-yellow-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "هذا الشعاع الأصفر ضلعٌ من ضلعَي الزاوية."
+    },
+    "complete": {
+      "file": "assets/audio/l02-story02-sides-complete-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "اكتشفت الضلعين! للزاوية ضلعان ورأس واحد."
+    }
+  }
+}
