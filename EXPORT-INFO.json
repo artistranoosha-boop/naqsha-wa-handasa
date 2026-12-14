@@ -2,9 +2,13 @@
   "project": "نَقْشة وهندسة",
   "version": 99,
   "source_commit": "af79356987b03cc7e6c40b39b81c47f18407312e",
-  "site": "https://madar-alhandasa-rana.hospitabletanager16.chatgpt.site/",
+  "site": "https://artistranoosha-boop.github.io/naqsha-wa-handasa/",
   "runtime_at_repository_root": true,
   "offline_html": "Naqsha-Wa-Handasa-Offline-No-Audio-v99.html",
   "offline_html_audio": false,
-  "audio_in_source_package": false
+  "audio_in_source_package": false,
+  "repository": "https://github.com/artistranoosha-boop/naqsha-wa-handasa",
+  "publish_branch": "main",
+  "previous_site": "https://madar-alhandasa-rana.hospitabletanager16.chatgpt.site/",
+  "offline_html_note": "Generated on demand from download.html; not stored in the repository."
 }
