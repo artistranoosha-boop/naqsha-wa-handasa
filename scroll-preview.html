@@ -1,24 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><script defer src="audio-status.js?v=99"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نَقْشة وهندسة | من شكلٍ نراه… إلى مفهومٍ نبنيه.</title><link rel="stylesheet" href="scroll-shell.css?v=identity2"><script defer src="scroll-shell.js?v=cover102"></script><link rel="stylesheet" href="experience-v3.css?v=3"><script defer src="experience-parent-v3.js?v=heritage1"></script><link rel="stylesheet" href="heritage.css?v=naqsha-brand1"><script defer src="heritage-common.js?v=naqsha-brand1"></script><script defer src="heritage-parent.js?v=naqsha-brand1"></script><link rel="stylesheet" href="shams-profile.css?v=1"><link rel="stylesheet" href="shell-compact.css?v=1"><script defer src="shams-profile.js?v=1"></script><script defer src="audio-pending.js?v=99"></script><script>
-/* Retry local artwork after transient failures, without restarting the activity. */
-(function(){
- const jobs=new WeakMap();
- document.addEventListener('error',function(event){
-  const image=event.target;
-  if(!(image instanceof HTMLImageElement)||!image.getAttribute('src'))return;
-  const url=new URL(image.src,document.baseURI);
-  if(url.origin!==location.origin||!url.pathname.includes('/assets/'))return;
-  const count=Number(url.searchParams.get('retry')||0);
-  if(!(count<2))return;
-  const before=image.src;
-  clearTimeout(jobs.get(image));
-  jobs.set(image,setTimeout(function(){
-   if(!image.isConnected||image.src!==before||image.naturalWidth)return;
-   url.searchParams.set('retry',count+1);
-   image.src=url.href;
-  },count===0?900:3200));
- },true);
-})();
-</script><style>
+<!doctype html><html lang="ar" dir="rtl"><head><script defer src="audio-status.js?v=100"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نَقْشة وهندسة | من شكلٍ نراه… إلى مفهومٍ نبنيه.</title><link rel="stylesheet" href="scroll-shell.css?v=100"><script defer src="scroll-shell.js?v=100"></script><link rel="stylesheet" href="experience-v3.css?v=100"><script defer src="experience-parent-v3.js?v=100"></script><link rel="stylesheet" href="heritage.css?v=100"><script defer src="heritage-common.js?v=100"></script><script defer src="heritage-parent.js?v=100"></script><link rel="stylesheet" href="shams-profile.css?v=100"><link rel="stylesheet" href="shell-compact.css?v=100"><script defer src="shams-profile.js?v=100"></script><script defer src="audio-pending.js?v=100"></script><script src="image-retry.js?v=100"></script><style>
 #welcome .button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:Kufi,Arial,sans-serif;font-weight:700}
 #welcome .h-hero-art{width:100%;position:relative}
 #welcome .h-hero-art .h-people{background:none!important;overflow:hidden}
