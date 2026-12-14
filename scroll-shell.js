@@ -28,7 +28,51 @@ function showLesson(li,move=true){selected=Math.max(0,Math.min(4,li));frames.for
  if(!panels.has(selected)){const panel=document.createElement('div');panel.dataset.lesson=selected;document.querySelector('#lesson-panels').append(panel);panels.set(selected,panel);rs.forEach((route,i)=>{const section=document.createElement('section');section.id='lesson-'+selected+'-'+i;section.className='activity-section';section.setAttribute('aria-label',names[i]);section.dataset.navTarget='lesson-'+selected+'-'+stageGroup(selected,i);if(selected===0&&(i===6||i===7)){section.classList.add('application-substage');section.setAttribute('aria-label','التطبيق: '+names[i])}section.innerHTML='<h2>'+names[i]+'</h2>';panel.append(section);if(route.startsWith('#results/')||route.startsWith('#answers/')){section.dataset.lockedRoute=route;section.innerHTML+='<p class="locked">أكمل أسئلة الدرس أولًا لتظهر نتائجك ومراجعة إجاباتك هنا.</p>'}else addFrame(section,'lesson-'+selected+'-'+i,route,names[i]+' — '+titles[selected]);activeObserver.observe(section)});}
  document.querySelector('#stage-nav').innerHTML=stageNavigation(selected).map(({label,index})=>'<a href="#lesson-'+selected+'-'+index+'">'+label+'</a>').join('');unlockResults();if(move)scrollToSection('learning');}
 function unlockResults(){const state=read('math-adventure.v1.madar-state',{});panels.forEach((panel,li)=>{const answers=state.quizzes?.[li]?.answers||[];const done=answers.length>=4&&answers.every(x=>x.solved);if(done)panel.querySelectorAll('[data-locked-route]').forEach(s=>{s.querySelector('.locked')?.remove();addFrame(s,s.id,s.dataset.lockedRoute,s.querySelector('h2').textContent)})})}
-function scrollToSection(id){const el=document.getElementById(id);if(el){const targetFrame=el.querySelector('iframe');if(targetFrame)targetFrame.loading='eager';if(id==='planet')window.madarPortal?.(el);el.scrollIntoView({behavior:pref.reduce?'instant':'smooth',block:'start'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}}
+// Activities above a destination load lazily and grow after the jump starts.
+// Keep the chosen section just below the sticky bars until the layout settles,
+// and stop as soon as the learner scrolls by themselves.
+let alignJob=0;
+function sectionOffset(el){
+ const header=document.querySelector('body>header')?.getBoundingClientRect().height||0;
+ const nav=document.querySelector('#stage-nav');
+ const inLesson=el.id!=='learning'&&!!el.closest('#learning')&&nav&&!nav.hidden&&nav.children.length;
+ return header+(inLesson?nav.getBoundingClientRect().height:0)+12;
+}
+function alignSection(el,smooth){
+ const job=++alignJob,events=['wheel','touchstart','keydown','pointerdown'];
+ const off=()=>sectionOffset(el),want=()=>Math.max(0,Math.round(window.scrollY+el.getBoundingClientRect().top-off()));
+ const finish=()=>{events.forEach(n=>window.removeEventListener(n,interrupt,true));if(job===alignJob)alignJob++};
+ const interrupt=()=>finish();
+ events.forEach(n=>window.addEventListener(n,interrupt,{passive:true,capture:true}));
+ const begin=performance.now();let changed=begin,travelling=smooth,lastY=window.scrollY,still=0,expected;
+ window.scrollTo({top:want(),behavior:smooth?'smooth':'instant'});expected=window.scrollY;
+ function settle(){window.scrollTo({top:want(),behavior:'instant'});expected=window.scrollY;changed=performance.now()}
+ function tick(now){
+  if(job!==alignJob||!el.isConnected)return finish();
+  if(travelling){
+   const y=window.scrollY;still=Math.abs(y-lastY)<1?still+1:0;lastY=y;
+   if(still>8||now-begin>4000){travelling=false;settle()}
+   return requestAnimationFrame(tick);
+  }
+  const gap=el.getBoundingClientRect().top-off();
+  if(Math.abs(gap)<=2)expected=window.scrollY;
+  else if(Math.abs(window.scrollY-expected)>2)return finish();
+  else settle();
+  if(now-begin>12000||(now-changed>1500&&now-begin>2500))return finish();
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+function revealSection(el){const targetFrame=el.querySelector('iframe');if(targetFrame)targetFrame.loading='eager';alignSection(el,!pref.reduce&&!matchMedia('(prefers-reduced-motion: reduce)').matches);el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+function scrollToSection(id){const el=document.getElementById(id);if(el){if(id==='planet')window.madarPortal?.(el);revealSection(el)}}
+// Stage tabs and header links use the same steady jump instead of native anchors.
+document.querySelector('#stage-nav').addEventListener('click',e=>{const a=e.target.closest('a[href^="#lesson-"]');if(!a)return;const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();revealSection(el)});
+document.querySelectorAll('body>header a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();revealSection(el)}));
+// On narrow screens the stage tabs scroll sideways: keep the current tab visible.
+// A soft fade marks the side of a sideways-scrolling bar that still hides links.
+function edgeHint(bar){if(!bar)return;const update=()=>{const max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('has-more',max>2&&Math.abs(bar.scrollLeft)<max-2)};bar.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(bar);new MutationObserver(update).observe(bar,{childList:true});update()}
+edgeHint(document.querySelector('body>header nav'));edgeHint(document.querySelector('#stage-nav'));
+new MutationObserver(()=>{const nav=document.querySelector('#stage-nav'),a=nav.querySelector('a[aria-current=step]');if(!a||nav.scrollWidth<=nav.clientWidth+1)return;const n=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),pad=12;if(r.left<n.left+pad)nav.scrollBy({left:r.left-n.left-pad,behavior:'instant'});else if(r.right>n.right-pad)nav.scrollBy({left:r.right-n.right+pad,behavior:'instant'})}).observe(document.querySelector('#stage-nav'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
 function feedbackClearance(includeStages=false){let clearance=document.querySelector('header').getBoundingClientRect().height+24;if(includeStages){const nav=document.querySelector('#stage-nav')?.getBoundingClientRect();if(nav&&nav.top<=clearance&&nav.bottom>0)clearance=Math.max(clearance,nav.bottom+24)}return clearance}
 function go(route){
  const alias=route.match(/^#lesson\/geometry\/(\d+)\/(naming|naming-segment|naming-line|formative|review|review-answers)$/);if(alias){const i=alias[1],a=alias[2];route={naming:'#naming/0','naming-segment':'#naming/1','naming-line':'#naming/2',formative:'#test/'+i,review:'#results/'+i,'review-answers':'#answers/'+i}[a]}

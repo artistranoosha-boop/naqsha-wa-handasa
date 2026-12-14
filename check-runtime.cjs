@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),os=require('os'),path=require('path');
 const memory=new Map(),events={};
 function node(id){
  return {id,dataset:{},style:{},attrs:{},innerHTML:'',textContent:'',isConnected:true,open:false,children:[],classList:{toggle(){},remove(){},add(){}},addEventListener(name,fn){this[name]=fn},removeAttribute(k){delete this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},querySelector(){return null},querySelectorAll(){return []},focus(){},replaceChildren(){this.children=[]},append(n){this.children.push(n)},showModal(){this.open=true},close(){this.open=false;this.closeEvent?.()},closest(){return null}};
@@ -8,7 +8,7 @@ for(const id of ['notice','preferences','feedback','feedback-title','feedback-te
 const sandbox={Intl,Math,JSON,Number,String,Object,Array,Boolean,Set,Map,WeakMap,RegExp,Date,console,setTimeout:()=>0,clearTimeout(){},Audio:function(){},MutationObserver:function(){this.observe=()=>{};this.disconnect=()=>{}},window:{matchMedia:()=>({matches:false}),scrollTo(){},addEventListener(n,fn){events[n]=fn},speechSynthesis:{cancel(){},getVoices(){return []}}},document:{body:node('body'),activeElement:null,hidden:false,querySelector(s){return nodes.get(s)||null},querySelectorAll(){return []},addEventListener(n,fn){events['doc-'+n]=fn},createElement:()=>node('new')},location:{hash:'#home',replace(h){this.hash=h}},localStorage:{getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)}};
 sandbox.speechSynthesis=sandbox.window.speechSynthesis;
 vm.createContext(sandbox);
-for(const file of ['audio-assets.js','app.js','madar.js'])vm.runInContext(fs.readFileSync('madar-site/'+file,'utf8'),sandbox,{filename:file});
+for(const file of ['audio-assets.js','app.js','madar.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+file,'utf8'),sandbox,{filename:file});
 assert(content.innerHTML.includes('ابدأ الاستكشاف'));
 function run(code){return vm.runInContext(code,sandbox)}
 assert.equal(run('Object.keys(worlds).length'),1);
@@ -40,7 +40,8 @@ assert(run('assessmentLog["draw:ray"].solved'));
 assert(run('validDrawing([50,50],[250,50],[[50,50],[150,50]])'));
 assert(!run('validDrawing([50,50],[55,51],[[50,50]])'));
 const snapshots={home:run('home()'),planet:run('planetView()'),help:run('helpView()'),about:run('about()'),progress:run('achievementsView()')};
-fs.writeFileSync('madar-site/template-check.json',JSON.stringify(snapshots));
+// Snapshot for manual inspection; kept outside the published site.
+const checkOutput=path.join(os.tmpdir(),'naqsha-checks');fs.mkdirSync(checkOutput,{recursive:true});fs.writeFileSync(path.join(checkOutput,'template-check.json'),JSON.stringify(snapshots));
 console.log('PASS: bootstrap, scope, navigation templates, five stations, objectives, tracing, exploration, hand states, geometry markers, naming, 20 questions, stars, local assessment data, drawing validation.');
 // Exercise verification logic with actual handlers and isolated UI fixtures.
 const captured=[];
@@ -96,7 +97,7 @@ console.log('PASS: ray, segment and line application validation including incorr
 assert(run('edgesDrawing(worlds.geometry)').includes('data-action="drawing-check"'));
 console.log('PASS: drawing practice exposes explicit verification before progress.');
 nodes.set('#companion-choice',node('companion-choice'));
-vm.runInContext(fs.readFileSync('madar-site/companion.js','utf8'),sandbox,{filename:'companion.js'});
+vm.runInContext(fs.readFileSync(__dirname+'/companion.js','utf8'),sandbox,{filename:'companion.js'});
 assert(run('companionAssetPath("assets/madar-welcome.webp","girl")').endsWith('girl-home.webp'));
 assert.equal(run('companionAssetPath("assets/lesson-ruler.webp","girl")'),'assets/lesson-ruler.webp');
 assert.equal(run('companionAssetPath("assets/explorers.webp","boy")'),'assets/explorers.webp');
