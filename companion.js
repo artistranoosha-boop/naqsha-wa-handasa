@@ -69,7 +69,7 @@ window.madarAfterRender=()=>{
  beforeCompanionRender?.();
  if(/^#(?:results|progress)/.test(location.hash)){
   const panel=content.querySelector("section.panel");
-  if(panel&&!panel.querySelector(".companion-trophy")){const art=document.createElement("img");art.className="companion-trophy";art.src="assets/lesson-trophy.webp";art.alt="رفيق المغامرة يحمل كأس الإنجاز";panel.prepend(art)}
+  if(panel&&!panel.querySelector(".companion-trophy")){const art=document.createElement("img");art.loading="lazy";art.className="companion-trophy";art.src="assets/lesson-trophy.webp";art.alt="رفيق المغامرة يحمل كأس الإنجاز";panel.prepend(art)}
  }
  syncCompanionAssets();
 };
