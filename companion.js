@@ -2,13 +2,13 @@
 // One shared learning engine; only visual companion assets vary.
 const companionImageMap={
  "madar-welcome.webp":"girl-home.webp","madar-planet.webp":"girl-planet.webp","madar-planet-done.webp":"girl-planet.webp",
- "madar-help.webp":"girl-help.webp","madar-entry.webp":"girl-entry.webp","explorers.webp":"girl-explorers-shams.webp","explorers-shams.webp":"girl-explorers-shams.webp",
- "welcome.webp":"girl-explorers-shams.webp","welcome-shams.webp":"girl-explorers-shams.webp","geometry-scene.webp":"girl-explorers-shams.webp","lesson-objectives.webp":"girl-explorers-shams.webp","lesson-phone.webp":"girl-explorers-shams.webp",
+ "madar-help.webp":"girl-help.webp","madar-entry.webp":"girl-entry.webp","explorers.webp":"girl-explorers-shams-sm.webp","explorers-shams-sm.webp":"girl-explorers-shams-sm.webp",
+ "welcome.webp":"girl-explorers-shams-sm.webp","welcome-shams-sm.webp":"girl-explorers-shams-sm.webp","geometry-scene.webp":"girl-explorers-shams-sm.webp","lesson-objectives.webp":"girl-explorers-shams-sm.webp","lesson-phone.webp":"girl-explorers-shams-sm.webp",
  "lesson-characters.webp":"girl-characters.webp","hands-sprite.webp":"girl-hands.webp",
  "lesson-ray-demo.webp":"girl-clock.webp","lesson-drawing.webp":"girl-drawing.webp","lesson-trophy.webp":"girl-trophy.webp"
 };
 const boyIdentityImageMap={
- "welcome.webp":"explorers-shams.webp","welcome-shams.webp":"explorers-shams.webp","geometry-scene.webp":"explorers-shams.webp","lesson-objectives.webp":"explorers-shams.webp","lesson-phone.webp":"explorers-shams.webp",
+ "welcome.webp":"explorers-shams-sm.webp","welcome-shams-sm.webp":"explorers-shams-sm.webp","geometry-scene.webp":"explorers-shams-sm.webp","lesson-objectives.webp":"explorers-shams-sm.webp","lesson-phone.webp":"explorers-shams-sm.webp",
  "lesson-characters.webp":"boy-characters.webp",
  "lesson-ray-demo.webp":"boy-clock.webp",
  "lesson-drawing.webp":"boy-drawing.webp",
