@@ -470,6 +470,20 @@ window.madarBeforeRender=()=>{
  if(feedbackDialog.open)feedbackDialog.close();
  content.classList.remove("transition-enter");
 };
+// After a correct drawing or application example, offer the next step rather than "try again".
+function legacyNextActions(fb){
+ const drawing=fb.closest(".drawing-panel"),apply=fb.closest(".application-panel");
+ if(drawing&&drawing.dataset.assessment===undefined&&drawing.dataset.short===undefined){
+  const rest=[...drawing.querySelectorAll('[data-action="drawing-mode"]')].find(b=>b.dataset.done!=="true");
+  if(rest)return [{label:rest.dataset.mode==="line"?"انتقل إلى رسم المستقيم":"انتقل إلى رسم الشعاع",primary:true,run:()=>rest.click()}];
+  return [{label:"انتقل إلى التسمية",primary:true,run:()=>location.hash="#naming/0"}];
+ }
+ if(apply){
+  const next=apply.querySelector('[data-action="apply-next"]')||apply.querySelector("[data-naming-link]");
+  if(next)return [{label:next.textContent.trim(),primary:true,run:()=>next.click()}];
+ }
+ return [];
+}
 window.madarAfterRender=()=>{
  document.body.classList.toggle("scene-mode",!!content.querySelector(".scene"));
  void content.offsetWidth;content.classList.add("transition-enter");
@@ -485,10 +499,11 @@ window.madarAfterRender=()=>{
     if(fb.classList.contains("drawing-feedback") && lastLegacyAction!=="drawing-check")continue;
     if(fb.dataset.modalText===fb.textContent)continue;fb.dataset.modalText=fb.textContent;
     const kind=fb.dataset.result==="bird"?"bird":"teacher";
-    showFeedback(kind==="bird"?"تلميح يساعدك":fb.dataset.result==="success"?"أحسنت!":"نراجع إجابتك",fb.textContent,kind);
+    showFeedback(kind==="bird"?"تلميح يساعدك":fb.dataset.result==="success"?"أحسنت!":"نراجع إجابتك",fb.textContent,kind,fb.dataset.result==="success"?legacyNextActions(fb):[]);
    }
  });
- content.querySelectorAll(".apply-feedback,.drawing-feedback").forEach(el=>observedFeedback.observe(el,{childList:true,subtree:true,characterData:true}));
+ // Watch the whole content: the next application example replaces its panel and feedback element.
+ observedFeedback.observe(content,{childList:true,subtree:true,characterData:true});
  if(route==="results"){
   const items=madarState.quizzes[id]?.answers||[];
   if(items.filter(x=>x.solved&&x.attempts===1&&!x.supported).length>=2){
