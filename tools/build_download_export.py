@@ -42,6 +42,6 @@ def silent(x):
 for p in sorted(d.glob('*.json')):
  if p.name in {'download-manifest.json','madar-html-download.json'} or p.name.endswith('.tmp.json'):continue
  data=json.loads(p.read_text());silent(data);inline[p.name]='data:application/json;base64,'+base64.b64encode(json.dumps(data,ensure_ascii=False).encode()).decode()
-manifest={'version':99,'source_base_commit':'a46203e8657d0d37a26f236da8cbeb1ff4c7c74d','revision':'recordings-removed-pending-regeneration','template':'download-template.txt','placeholder':prior['placeholder'],'filename':'Madar-Latest-Images-Only.html','assets':assets,'inline':inline,'totalBytes':sum(a['size'] for a in assets),'templateSha256':hashlib.sha256(old.encode()).hexdigest()}
+manifest={'version':99,'source_base_commit':'a46203e8657d0d37a26f236da8cbeb1ff4c7c74d','revision':'recordings-removed-pending-regeneration','template':'download-template.txt','placeholder':prior['placeholder'],'filename':'Naqsha-Wa-Handasa-Offline-No-Audio.html','assets':assets,'inline':inline,'totalBytes':sum(a['size'] for a in assets),'templateSha256':hashlib.sha256(old.encode()).hexdigest()}
 (d/'download-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False));assert old.count(prior['placeholder'])==1
 print('Updated images-only browser export:',len(assets),'assets; latest source inlined; audio excluded.')
