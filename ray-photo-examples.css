@@ -1,0 +1,35 @@
+/* أمثلة من حياتنا — كل القواعد تحت .rp-panel حتى لا تمس بقية الموقع. */
+.rp-panel{display:block!important;margin-bottom:22px;color:var(--v-ink)}
+.rp-panel .rp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:6px}
+.rp-panel h2{margin:0}
+.rp-panel .rp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rp-panel .rp-tab{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--v-edge,#d7e3f4);background:#fff;font:700 1rem Kufi;color:var(--v-brand);cursor:pointer}
+.rp-panel .rp-tab.is-current{background:var(--v-brand);border-color:var(--v-brand);color:#fff}
+.rp-panel .rp-tab.is-done:not(.is-current){background:#e6f4ea;border-color:#8bc39b;color:#1f5d33}
+.rp-panel .rp-tab:disabled{opacity:.55;cursor:default}
+.rp-panel .rp-task{min-height:1.8em;margin:8px 0 12px;font:700 clamp(1.08rem,2.2vw,1.3rem)/1.7 Kufi;color:var(--v-ink)}
+.rp-panel .rp-task.rp-done{color:#1f5d33}
+.rp-panel .rp-stage{position:relative;width:min(100%,980px,calc(var(--host-dialog-height,72vh) * .9));margin:0 auto;aspect-ratio:1448/1086;border-radius:22px;overflow:hidden;border:3px solid var(--v-edge,#d7e3f4);background:#e9eef5;box-shadow:0 10px 24px rgba(22,52,103,.1)}
+.rp-panel .rp-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.rp-panel .rp-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rp-panel .rp-halo{fill:none;stroke:#fff;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.rp-panel .rp-stroke{fill:none;stroke:var(--v-brand,#174cc4);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.rp-panel .rp-dot{stroke:#fff;stroke-width:7}
+.rp-panel .rp-end{fill:#c4570c}
+.rp-panel .rp-start{fill:#08735c}
+.rp-panel .rp-grow .rp-stroke:not(.rp-head),.rp-panel .rp-grow .rp-halo:not(.rp-head){stroke-dasharray:1;stroke-dashoffset:1;animation:rp-draw .9s ease-out forwards}
+.rp-panel .rp-grow .rp-halo:not(.rp-head){stroke-dasharray:none;stroke-dashoffset:0;animation:rp-fade .9s ease-out both}
+.rp-panel .rp-grow .rp-head{animation:rp-fade .35s ease-out .8s both}
+@keyframes rp-draw{to{stroke-dashoffset:0}}
+@keyframes rp-fade{from{opacity:0}}
+.rp-panel .rp-hot{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid #fff;background:rgba(255,214,90,.45);box-shadow:0 0 0 4px var(--v-brand,#174cc4),0 6px 16px rgba(0,0,0,.25);cursor:pointer;padding:0;animation:rp-pulse 1.8s ease-in-out infinite}
+.rp-panel .rp-hot:focus-visible{outline:4px solid var(--v-accent,#f2b632);outline-offset:4px}
+.rp-panel .rp-hot.rp-nudge{animation:rp-nudge .5s ease-in-out 2}
+@keyframes rp-pulse{50%{transform:scale(1.12)}}
+@keyframes rp-nudge{50%{transform:scale(1.3)}}
+.rp-panel .rp-note{margin:14px auto 0;max-width:980px;padding:12px 16px;border-radius:16px;background:var(--v-soft,#f1f6ff);border:2px solid var(--v-edge,#d7e3f4);font-size:1.08rem;line-height:1.9}
+.rp-panel .rp-actions{justify-content:center;margin-top:14px}
+body.reduce-motion .rp-panel *,body.reduce-motion .rp-panel *::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){.rp-panel *{animation:none!important}}
+@media(max-width:700px){.rp-panel .rp-hot{width:46px;height:46px;margin:-23px 0 0 -23px;border-width:3px}.rp-panel .rp-stage{border-radius:16px}}
+body.simple-font .rp-panel .rp-tab,body.simple-font .rp-panel .rp-task{font-family:inherit}
