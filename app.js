@@ -8,7 +8,7 @@ const worlds = {
   },
 };
 
-const poses = {welcome: "assets/welcome.webp", explain: null, think: null, experiment: null, celebrate: null};
+const poses = {welcome: "assets/welcome-shams.webp", explain: null, think: null, experiment: null, celebrate: null};
 const steps = ["التهيئة", "الاستكشاف", "الشرح", "التجريب", "التطبيق", "التقويم التكويني", "الملخص"];
 const number = new Intl.NumberFormat("ar-PS");
 const content = document.querySelector("#content");
@@ -148,7 +148,7 @@ function worldCards() {
     </a>`).join("")}</div>`;
 }
 
-const worldScenes = {geometry: "assets/geometry-scene.webp", data: "assets/data-scene.webp"};
+const worldScenes = {geometry: "assets/geometry-scene.webp", data: "assets/data-scene-shams.webp"};
 
 function worldsMap() {
   const cards = Object.entries(worlds).map(([id, world]) => `
@@ -732,7 +732,7 @@ function beginDrawing(board, start, pointerId) {
 function characterFeedback() {
   return `<div class="apply-feedback-card">
           <span class="apply-avatar avatar-teacher"><img src="assets/lesson-characters.webp" alt="المعلمة رنا"></span>
-          <span class="apply-avatar avatar-bird"><img src="${worldScenes.data}" alt="العصفور الأزرق"></span>
+          <span class="apply-avatar avatar-bird"><img src="${worldScenes.data}" alt="شمس، عصفور الشمس الفلسطيني"></span>
           <p class="apply-feedback" role="status" aria-atomic="true"></p>${replayButton()}
         </div>`;
 }
