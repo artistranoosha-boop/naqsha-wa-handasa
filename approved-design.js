@@ -2,14 +2,14 @@
 // Visual source of truth: Madar-Al-Handasa/APPROVALS.md and its approved images.
 function refCrop(file,box,alt,extra=''){
  const [x,y,w,h]=box;const sw=1672;
- return '<span class="ref-crop '+extra+'" style="aspect-ratio:'+w+'/'+h+'"><img src="assets/approved/'+file+'.webp" alt="'+alt+'" style="width:'+(sw/w*100)+'%;left:'+(-x/w*100)+'%;top:'+(-y/h*100)+'%"></span>';
+ return '<span class="ref-crop '+extra+'" style="aspect-ratio:'+w+'/'+h+'"><img loading=lazy src="assets/approved/'+file+'.webp" alt="'+alt+'" style="width:'+(sw/w*100)+'%;left:'+(-x/w*100)+'%;top:'+(-y/h*100)+'%"></span>';
 }
 function refPortrait(kind='child'){
- if(kind==='teacher')return '<span class="ref-portrait teacher-portrait"><img src="assets/rana-unified-v2.webp" alt="المعلمة رنا بالهوية المعتمدة"></span>';
+ if(kind==='teacher')return '<span class="ref-portrait teacher-portrait"><img loading=lazy src="assets/rana-unified-v2.webp" alt="المعلمة رنا بالهوية المعتمدة"></span>';
  if(kind==='bird')return refCrop('22-draw-ray-preview',[1205,637,85,85],'شمس، عصفور الشمس الفلسطيني','ref-portrait bird-portrait');
- return '<span class="ref-companion-portrait">'+refCrop('27-formative-identification-preview',[416,129,148,135],'الطفل المستكشف','ref-portrait ref-boy')+'<span class="ref-portrait ref-girl"><img src="assets/girl-welcome.webp" alt="الطفلة المستكشفة"></span></span>';
+ return '<span class="ref-companion-portrait">'+refCrop('27-formative-identification-preview',[416,129,148,135],'الطفل المستكشف','ref-portrait ref-boy')+'<span class="ref-portrait ref-girl"><img loading=lazy src="assets/girl-welcome.webp" alt="الطفلة المستكشفة"></span></span>';
 }
-function refScene(file,box,girlFile,alt){return '<div class="ref-character-scene">'+refCrop(file,box,alt,'ref-boy')+'<img class="ref-girl-scene" src="assets/'+girlFile+'" alt="الطفلة المستكشفة بالهوية الفلسطينية"></div>'}
+function refScene(file,box,girlFile,alt){return '<div class="ref-character-scene">'+refCrop(file,box,alt,'ref-boy')+'<img loading=lazy class="ref-girl-scene" src="assets/'+girlFile+'" alt="الطفلة المستكشفة بالهوية الفلسطينية"></div>'}
 function addPortrait(heading,kind='child'){
  if(!heading||heading.querySelector('.ref-portrait'))return;
  heading.classList.add('ref-heading');heading.insertAdjacentHTML('afterbegin',refPortrait(kind));
@@ -34,7 +34,7 @@ function applyApprovedDesign(){
  }
  if(stage==='explain')addPortrait(content.querySelector('h2,h3'),'teacher');
  if(stage==='experiment'){
-  const lab=content.querySelector('.ray-lab');if(lab){addPortrait(lab.querySelector('h2'),'teacher');const old=lab.querySelector('.ray-demo');const board=lab.querySelector('.ray-board');if(old&&board){const visual=document.createElement('div');visual.className='ref-ray-scene';old.before(visual);visual.insertAdjacentHTML('beforeend','<div class="experiment-companion"><span class="pointing-sprite ref-boy"><img src="assets/companions-pointing-v2.webp" alt="الطفل يشير إلى مؤشر الساعة"></span><span class="pointing-sprite ref-girl"><img src="assets/companions-pointing-v2.webp" alt="الطفلة تشير إلى مؤشر الساعة"></span></div>');visual.append(board);old.remove();lab.classList.add('ref-ray-lab')}}
+  const lab=content.querySelector('.ray-lab');if(lab){addPortrait(lab.querySelector('h2'),'teacher');const old=lab.querySelector('.ray-demo');const board=lab.querySelector('.ray-board');if(old&&board){const visual=document.createElement('div');visual.className='ref-ray-scene';old.before(visual);visual.insertAdjacentHTML('beforeend','<div class="experiment-companion"><span class="pointing-sprite ref-boy"><img loading=lazy src="assets/companions-pointing-v2.webp" alt="الطفل يشير إلى مؤشر الساعة"></span><span class="pointing-sprite ref-girl"><img loading=lazy src="assets/companions-pointing-v2.webp" alt="الطفلة تشير إلى مؤشر الساعة"></span></div>');visual.append(board);old.remove();lab.classList.add('ref-ray-lab')}}
  }
  if(stage==='application'){
   const panel=content.querySelector('.application-panel');if(panel){panel.classList.add('ref-application');addPortrait(panel.querySelector('#apply-title'),'teacher');const old=panel.querySelector('.apply-characters');old?.remove();const diagram=panel.querySelector('.apply-diagram');if(diagram&&!diagram.querySelector('.ref-companion-portrait'))diagram.insertAdjacentHTML('afterbegin',refPortrait('child'));}

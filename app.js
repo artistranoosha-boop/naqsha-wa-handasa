@@ -160,7 +160,7 @@ function worldsMap() {
       <div class="station-layout">
         <ol class="station-list">${world.lessons.map((title, i) => `
           <li><a href="#lesson/${id}/${i}"><span class="map-number">${number.format(i + 1)}</span><strong>${title}</strong></a></li>`).join("")}</ol>
-        <img class="map-scene" src="${worldScenes[id]}" alt="">
+        <img loading=lazy class="map-scene" src="${worldScenes[id]}" alt="">
       </div>
       <a class="button" href="#world/${id}">افتح هذا العالم</a>
     </section>`).join("");
@@ -180,7 +180,7 @@ function home() {
       <h1>مغامرات الرياضيات${listen("ui-10-cover-title","استمع إلى عنوان الغلاف")}<span>اكتشف، جرّب، وتحدَّ!</span></h1>
       <div class="spoken-text"><p>انطلق مع المعلمة رنا وأصدقائها في رحلة بين الأشكال والبيانات. اختر عالمك واكتشف محطاته خطوة بخطوة.</p>${listen("ui-01-welcome","استمع إلى الترحيب")}</div>
       <div class="actions"><a class="button" href="#worlds">ابدأ المغامرة ←</a>${listen("ui-11-cover-start","استمع إلى دعوة البدء")}</div>
-    </div><img class="hero-art" src="${poses.welcome}" alt="المعلمة رنا بثوب فلسطيني مطرّز تشير إلى أشكال ورسوم بيانية على لوحة، بجوار طفل وطفلة وطائر أزرق"></section>
+    </div><img loading=lazy class="hero-art" src="${poses.welcome}" alt="المعلمة رنا بثوب فلسطيني مطرّز تشير إلى أشكال ورسوم بيانية على لوحة، بجوار طفل وطفلة وطائر أزرق"></section>
     <section class="section" aria-labelledby="world-heading"><div class="section-head"><h2 id="world-heading">إلى أي عالم ستذهب؟</h2><p>يمكنك البدء بأيٍّ من العالمين.</p></div>${worldCards()}</section>
     <section class="section cards" aria-label="المساعدة"><details><summary>كيف أستخدم المنصة؟</summary>
       <div class="spoken-text"><p>افتح خريطة العوالم، ثم اختر عالمًا ومحطة.</p>${listen("ui-02-help","استمع إلى طريقة الاستخدام")}</div>
@@ -215,7 +215,7 @@ function worldPage(id, world) {
         <h1>${world.title} ${listen(isGeometry ? "ui-04-geometry" : "ui-05-data","استمع إلى ترحيب العالم")}</h1><p>${world.description}</p>
         <div class="actions"><a class="button" href="#lesson/${id}/0">ابدأ من المحطة الأولى</a></div>
       </div>
-      <img class="hero-art" src="${worldScenes[id]}" alt="${sceneDescription}">
+      <img loading=lazy class="hero-art" src="${worldScenes[id]}" alt="${sceneDescription}">
     </section>
     <section class="section"><h2>${stationHeading} ${listen(isGeometry ? "ui-17-geometry-stations" : "ui-18-data-stations","استمع إلى أسماء المحطّات")}</h2>
       <ol class="lesson-list world-stations">${world.lessons.map((title, i) => `
@@ -257,7 +257,7 @@ function lessonObjectives(world, lesson = 0) {
           <div><strong>${verb}</strong><div class="spoken-text"><p>${detail}</p>${angles ? "" : listen("l01-01-goals-" + ["distinguish","draw","name"][i],"استمع إلى الهدف")}</div></div></li>`).join("")}</ol>
         <a class="button" href="#lesson/geometry/${lesson}/warmup">ابدأ التهيئة</a>
       </div>
-      <img src="${angles ? worldScenes.geometry : "assets/lesson-objectives.webp"}" alt="${angles ? "المعلمة رنا تشير إلى زاوية على اللوحة والطفل يرتّب الأشكال" : "المعلمة رنا تفتح دفتر الرحلة والطفل يشير إلى إحدى صفحاته"}">
+      <img loading=lazy src="${angles ? worldScenes.geometry : "assets/lesson-objectives.webp"}" alt="${angles ? "المعلمة رنا تشير إلى زاوية على اللوحة والطفل يرتّب الأشكال" : "المعلمة رنا تفتح دفتر الرحلة والطفل يشير إلى إحدى صفحاته"}">
     </section>
   </article>`;
 }
@@ -274,10 +274,10 @@ function edgesWarmup(world) {
       <div class="warmup-intro">
         <div><span class="tag">التهيئة</span><h2 id="edges-question">أين تجد الحافّة؟</h2>
         <div class="spoken-text"><p>أشر إلى حافّة في كل صورة. من أين تبدأ الحافّة؟ وأين تنتهي؟</p>${listen("l01-02-warmup-prompt","استمع إلى سؤال التهيئة")}</div><button class="button secondary" type="button" data-action="play-clip" data-clip="l01-02-warmup-hint">استمع إلى تلميح العصفور</button></div>
-        <img class="warmup-characters" src="assets/lesson-characters.webp" alt="المعلمة رنا تطرح سؤالًا والطفل يفكّر">
+        <img loading=lazy class="warmup-characters" src="assets/lesson-characters.webp" alt="المعلمة رنا تطرح سؤالًا والطفل يفكّر">
       </div>
       <div class="warmup-objects">${objects.map(([name,src]) =>
-        `<figure><img src="${src}" alt=""><figcaption>${name}</figcaption></figure>`).join("")}</div>
+        `<figure><img loading=lazy src="${src}" alt=""><figcaption>${name}</figcaption></figure>`).join("")}</div>
       <a class="button" href="#lesson/geometry/0/explore">انتقل إلى الاستكشاف</a>
     </section>
   </article>`;
@@ -305,7 +305,7 @@ function edgesExplore(world) {
           <button type="button" class="button" data-action="explain" disabled>انتقل إلى الشرح</button>
         </div>
       </div>
-      <img class="explore-art" src="assets/lesson-phone.webp" alt="الطفل يلوّن الجزء بين نقطتين بإصبعه على شاشة الهاتف">
+      <img loading=lazy class="explore-art" src="assets/lesson-phone.webp" alt="الطفل يلوّن الجزء بين نقطتين بإصبعه على شاشة الهاتف">
     </section>
   </article>`;
 }
@@ -399,7 +399,7 @@ function edgesExplain(world) {
     </section>
     <section class="hands-lab" aria-label="نشاط فتح اليدين وقبضهما">
 <div class="figure">
-<img id="pose" alt="">
+<img loading=lazy id="pose" alt="">
 <div class="controls">
 <button type="button" id="left" aria-pressed="false">اليد على اليسار</button>
 <button type="button" id="right" aria-pressed="false">اليد على اليمين</button>
@@ -477,7 +477,7 @@ function edgesExperiment(world) {
           <button class="button" type="button" data-action="application" disabled>انتقل إلى التطبيق</button>
         </div>
       </div>
-      <img class="ray-demo" src="assets/lesson-ray-demo.webp" alt="الطفل يشير إلى مؤشر ساعة مثبت عند نقطة خضراء في مركزها">
+      <img loading=lazy class="ray-demo" src="assets/lesson-ray-demo.webp" alt="الطفل يشير إلى مؤشر ساعة مثبت عند نقطة خضراء في مركزها">
       <div class="ray-board">
         <svg viewBox="0 0 340 310" role="img" aria-label="شعاع أزرق يدور حول نقطة بدايته الخضراء">
           <circle cx="170" cy="155" r="132" fill="#f7faff" stroke="#b5c9ed" stroke-width="4"/>
@@ -535,7 +535,7 @@ function edgesDrawing(world, assessment = false, shortMode = "") {
     <section class="warmup-panel drawing-panel" data-mode="${mode}" ${shortMode ? "data-short" : ""} ${assessment ? "data-assessment" : ""} aria-labelledby="drawing-title">
       <div class="drawing-controls">
         <div class="drawing-heading">
-          <img src="assets/lesson-drawing.webp" alt="الطفل يرسم بقلم على دفتر مربّعات">
+          <img loading=lazy src="assets/lesson-drawing.webp" alt="الطفل يرسم بقلم على دفتر مربّعات">
           <div><h2 id="drawing-title">${assessment ? "مهمّة الرسم في التقويم" : "ارسم على الشبكة"}</h2></div>
         </div>
         <div class="actions drawing-modes" role="group" aria-label="مهمّتا الرسم" ${shortMode ? "hidden" : ""}>
@@ -731,8 +731,8 @@ function beginDrawing(board, start, pointerId) {
 
 function characterFeedback() {
   return `<div class="apply-feedback-card">
-          <span class="apply-avatar avatar-teacher"><img src="assets/lesson-characters.webp" alt="المعلمة رنا"></span>
-          <span class="apply-avatar avatar-bird"><img src="${worldScenes.data}" alt="شمس، عصفور الشمس الفلسطيني"></span>
+          <span class="apply-avatar avatar-teacher"><img loading=lazy src="assets/lesson-characters.webp" alt="المعلمة رنا"></span>
+          <span class="apply-avatar avatar-bird"><img loading=lazy src="${worldScenes.data}" alt="شمس، عصفور الشمس الفلسطيني"></span>
           <p class="apply-feedback" role="status" aria-atomic="true"></p>${replayButton()}
         </div>`;
 }
@@ -781,7 +781,7 @@ function applicationActivity(index) {
           `<button class="button secondary" type="button" data-action="apply-end" data-value="${value}" aria-pressed="false">${label}</button>`).join("")}
         </div>
       </fieldset>
-      <img class="apply-characters" src="assets/lesson-characters.webp" alt="">
+      <img loading=lazy class="apply-characters" src="assets/lesson-characters.webp" alt="">
       <div class="apply-result">
         <div class="actions">
           <button class="button" type="button" data-action="apply-check">تحقّق من إجابتي</button>
@@ -889,7 +889,7 @@ function formativeActivity(index) {
   const drawingMode = assessmentLog["draw:short"]?.latest?.drawing?.mode === "ray" ? "line" : "ray";
   return `<section class="warmup-panel formative-panel" data-question="${index}" aria-labelledby="quiz-title">
     <div class="formative-head">
-      <span class="formative-avatar"><img src="${handPoses[0]}" alt=""></span>
+      <span class="formative-avatar"><img loading=lazy src="${handPoses[0]}" alt=""></span>
       <div><span class="tag">السؤال ${number.format(index + 1)} من ${number.format(5)}</span>
       <h2 id="quiz-title" tabindex="-1">${question.prompt} ${listen(`l01-08-quiz-q0${index + 1}`,"استمع إلى سؤال التقويم")}</h2></div>
     </div>
@@ -974,12 +974,12 @@ function edgesSummary(world) {
   ];
   return `<article class="warmup">
     ${journeyHeader(world, 6)}
-    <div class="formative-head"><span class="formative-avatar"><img src="${handPoses[0]}" alt=""></span>
+    <div class="formative-head"><span class="formative-avatar"><img loading=lazy src="${handPoses[0]}" alt=""></span>
       <div><h2>ماذا تعلّمنا؟ ${listen("l01-10-summary-intro","استمع إلى تقديم الملخّص")}</h2><p>تذكّر عدد النقاط والأسهم في كل شكل.</p></div></div>
     <div class="summary-cards">
       ${cards.map(({key,title,text,color,src,alt}) => `
         <section class="summary-card ${key}">
-          <h3>${title}</h3><img src="${src}" alt="${alt}">
+          <h3>${title}</h3><img loading=lazy src="${src}" alt="${alt}">
           <svg viewBox="0 0 270 44" aria-hidden="true">
             <path d="M20 22H250 ${key === "line" ? "M33 12L20 22 33 32" : ""} ${key !== "segment" ? "M237 12L250 22 237 32" : ""}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
             ${key !== "line" ? '<circle cx="20" cy="22" r="7" fill="#08735c"/>' : ""}
@@ -1005,7 +1005,7 @@ function edgesNaming(world, assessment = false) {
     <section class="warmup-panel naming-panel" ${assessment ? "data-assessment" : ""} aria-labelledby="naming-title">
       <div>
         <div class="naming-heading">
-          <span class="apply-avatar avatar-teacher"><img src="assets/lesson-characters.webp" alt="المعلمة رنا"></span>
+          <span class="apply-avatar avatar-teacher"><img loading=lazy src="assets/lesson-characters.webp" alt="المعلمة رنا"></span>
           <h2 id="naming-title">سمِّ الشكل بحروف النقاط</h2>
         </div>
         <p>سمِّ أحد الأشعة التي تبدأ من أ.</p>
@@ -1062,7 +1062,7 @@ function edgesNamingLine(world, mode, assessment = false) {
     <section class="warmup-panel naming-panel" data-mode="${mode}" ${assessment ? "data-assessment" : ""} aria-labelledby="naming-title">
       <div>
         <div class="naming-heading">
-          <span class="formative-avatar"><img src="${handPoses[0]}" alt=""></span>
+          <span class="formative-avatar"><img loading=lazy src="${handPoses[0]}" alt=""></span>
           <h2 id="naming-title">${segment ? "سمِّ القطعة المستقيمة" : "سمِّ المستقيم"}</h2>
         </div>
         <ol class="example-progress" aria-label="مهمّتا التسمية">
@@ -1207,7 +1207,7 @@ function edgesReview(world) {
             return `<li data-star="${kind}">${achievementStar(kind, key)}<strong>${title}</strong><span>${status}</span></li>`;
           }).join("")}
         </ol>
-        <img src="assets/lesson-trophy.webp" alt="الطفل يحمل كأس الإنجاز">
+        <img loading=lazy src="assets/lesson-trophy.webp" alt="الطفل يحمل كأس الإنجاز">
       </div>
       <div class="actions review-actions">
         <a class="button review-answers" href="#lesson/geometry/0/review-answers">راجع إجاباتك</a>
