@@ -6,7 +6,7 @@ function refCrop(file,box,alt,extra=''){
 }
 function refPortrait(kind='child'){
  if(kind==='teacher')return '<span class="ref-portrait teacher-portrait"><img src="assets/rana-unified-v2.webp" alt="المعلمة رنا بالهوية المعتمدة"></span>';
- if(kind==='bird')return refCrop('22-draw-ray-preview',[1205,637,85,85],'العصفور الأزرق','ref-portrait bird-portrait');
+ if(kind==='bird')return refCrop('22-draw-ray-preview',[1205,637,85,85],'شمس، عصفور الشمس الفلسطيني','ref-portrait bird-portrait');
  return '<span class="ref-companion-portrait">'+refCrop('27-formative-identification-preview',[416,129,148,135],'الطفل المستكشف','ref-portrait ref-boy')+'<span class="ref-portrait ref-girl"><img src="assets/girl-welcome.webp" alt="الطفلة المستكشفة"></span></span>';
 }
 function refScene(file,box,girlFile,alt){return '<div class="ref-character-scene">'+refCrop(file,box,alt,'ref-boy')+'<img class="ref-girl-scene" src="assets/'+girlFile+'" alt="الطفلة المستكشفة بالهوية الفلسطينية"></div>'}
@@ -21,7 +21,7 @@ function applyApprovedDesign(){
  const primary=content.querySelector('.panel,.warmup-panel,.summary-cards');if(primary?.dataset.approved==='true')return;if(primary)primary.dataset.approved='true';
  const stage=hash.split('/')[3]||'';
  if(firstLesson&&!stage || hash==='#lesson/geometry/0'){
-  const art=content.querySelector('.art-side');if(art)art.outerHTML=refScene('08-first-lesson-objectives-preview',[0,153,810,590],'girl-explorers.webp','رنا والمستكشف مع دفتر الرحلة المعتمد');
+  const art=content.querySelector('.art-side');if(art)art.outerHTML=refScene('08-first-lesson-objectives-preview',[0,153,810,590],'girl-explorers-shams.webp','رنا والمستكشف مع دفتر الرحلة المعتمد');
  }
  if(stage==='warmup'){
   const toolBoxes=[[1260,340,355,120],[910,278,300,215],[520,282,300,215]];
@@ -29,7 +29,7 @@ function applyApprovedDesign(){
   const grid=content.querySelector('.trace-grid');if(grid){const layout=document.createElement('div');layout.className='ref-warmup-layout';grid.before(layout);layout.insertAdjacentHTML('beforeend',refScene('09-first-lesson-warmup-preview',[0,166,490,580],'girl-characters.webp','رنا والطفل يفكران في الحواف'));layout.append(grid)}
  }
  if(stage==='explore'){
-  const art=content.querySelector('.art-side');if(art)art.outerHTML=refScene('11b-exploration-hand-corrected',[0,174,520,555],'girl-explorers.webp','المستكشف يلون على لوح مع العصفور، من الاستكشاف المعتمد');
+  const art=content.querySelector('.art-side');if(art)art.outerHTML=refScene('11b-exploration-hand-corrected',[0,174,520,555],'girl-explorers-shams.webp','المستكشف يلون على لوح مع العصفور، من الاستكشاف المعتمد');
   addPortrait(content.querySelector('h2,h3'),'teacher');
  }
  if(stage==='explain')addPortrait(content.querySelector('h2,h3'),'teacher');
