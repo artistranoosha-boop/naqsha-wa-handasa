@@ -229,7 +229,7 @@ function setupNaming(mode){
    const correct=shape==="ray"?selected[0]==="أ":shape==="segment"?selected.includes("أ")&&selected.includes("ب"):true;
    const explanation=correct?"أحسنت! "+selected.join(" ")+" تسمية صحيحة. "+(shape==="ray"?"بدأت بحرف نقطة البداية.":shape==="segment"?"استخدمت حرفَي طرفَي القطعة كاملة.":"استخدمت حرفَي نقطتين مختلفتين على المستقيم.") :hint;
    recordAssessment("name","new-"+shape,"تسمية "+shape,correct,selected.join(" "),explanation);
-   showFeedback(correct?"إجابتك صحيحة":"لنحاول مرة أخرى",explanation,"teacher",correct?[{label:mode<2?"انتقل إلى التسمية التالية":"أختبر فهمي",run:()=>location.hash=mode<2?"#naming/"+(mode+1):"#test/0"}]:[]);
+   showFeedback(correct?"إجابتك صحيحة":"لنحاول مرة أخرى",explanation,"teacher",correct?[{label:mode<2?"انتقل إلى التسمية التالية":"انتقل إلى منارة الميناء",run:()=>location.hash=mode<2?"#naming/"+(mode+1):"#lighthouse/0"}]:[]);
  };
 }
 const firstQuiz=[

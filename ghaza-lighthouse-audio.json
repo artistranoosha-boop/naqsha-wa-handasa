@@ -1,0 +1,126 @@
+{
+  "status": "awaiting_recordings",
+  "activity": "منارة ميناء غزة — الدرس الأول، مرحلة التطبيق",
+  "clips": {
+    "r1-aim": {
+      "file": "assets/audio/l01-lighthouse-r1-aim-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسحب ضوء المنارة أ حتى يمرّ بالقارب ب."
+    },
+    "r1-name": {
+      "file": "assets/audio/l01-lighthouse-r1-name-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "سمِّ الشعاع: اختر الحرف الأول، ثم الحرف الثاني."
+    },
+    "r1-hint-aim": {
+      "file": "assets/audio/l01-lighthouse-r1-hint-aim-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "يبدأ الضوء من أعلى المنارة أ. اسحبه نحو القارب ب في البحر."
+    },
+    "r1-hint-name": {
+      "file": "assets/audio/l01-lighthouse-r1-hint-name-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "من أين انطلق الضوء أولًا؟ نبدأ اسم الشعاع بنقطة بدايته."
+    },
+    "r1-wrong": {
+      "file": "assets/audio/l01-lighthouse-r1-wrong-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "من أين بدأ الضوء؟ انظر إلى النقطة المضيئة عند المنارة، وحاول مرة أخرى."
+    },
+    "r1-correct": {
+      "file": "assets/audio/l01-lighthouse-r1-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! بدأت باسم نقطة البداية. الشعاع أ ب يبدأ من المنارة أ، ويمرّ بالقارب ب، ويمتدّ في اتجاه واحد."
+    },
+    "r2-aim": {
+      "file": "assets/audio/l01-lighthouse-r2-aim-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "وجّه ضوء المنارة أ ليمرّ بالقاربين ب و ج معًا."
+    },
+    "r2-name": {
+      "file": "assets/audio/l01-lighthouse-r2-name-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "لهذا الشعاع اسمان. سمِّه بالاسمين."
+    },
+    "r2-hint-aim": {
+      "file": "assets/audio/l01-lighthouse-r2-hint-aim-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "القاربان ب و ج على خط واحد مع المنارة. وجّه الضوء ليمرّ بهما معًا."
+    },
+    "r2-hint-name": {
+      "file": "assets/audio/l01-lighthouse-r2-hint-name-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "نقطة البداية أ لا تتغيّر. اختر بعدها أي نقطة أخرى يمرّ بها الشعاع."
+    },
+    "r2-wrong": {
+      "file": "assets/audio/l01-lighthouse-r2-wrong-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "من أين بدأ الضوء؟ نقطة البداية أ تبقى أولًا في الاسم."
+    },
+    "r2-again": {
+      "file": "assets/audio/l01-lighthouse-r2-again-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "وجدت هذا الاسم من قبل. ابحث عن الاسم الآخر."
+    },
+    "r2-first": {
+      "file": "assets/audio/l01-lighthouse-r2-first-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "اسم صحيح! ابحث الآن عن الاسم الآخر، وابدأ أيضًا بالنقطة أ."
+    },
+    "r2-correct": {
+      "file": "assets/audio/l01-lighthouse-r2-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! نقطة البداية أ ثابتة، والنقطة الثانية تتغيّر؛ لذلك للشعاع اسمان: أ ب، و أ ج."
+    },
+    "r3-explore": {
+      "file": "assets/audio/l01-lighthouse-r3-explore-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "جرّب الزرّين، ولاحظ امتداد الضوء في كل مرة."
+    },
+    "r3-quiz": {
+      "file": "assets/audio/l01-lighthouse-r3-quiz-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أيّ رسم يمثّل المستقيم؟"
+    },
+    "r3-hint": {
+      "file": "assets/audio/l01-lighthouse-r3-hint-bird.mp3",
+      "available": false,
+      "speaker": "bird",
+      "text": "انظر إلى رؤوس الأسهم فوق المشهد: كم جهة يمتدّ فيها الضوء؟"
+    },
+    "r3-wrong": {
+      "file": "assets/audio/l01-lighthouse-r3-wrong-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "انظر إلى رؤوس الأسهم: هل يمتدّ المستقيم من جهة واحدة أم من الجهتين؟"
+    },
+    "r3-correct": {
+      "file": "assets/audio/l01-lighthouse-r3-correct-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! المستقيم يمتدّ في اتجاهين متعاكسين، أمّا الشعاع فله نقطة بداية ويمتدّ في اتجاه واحد. ضوء المنارة نموذج يساعدنا على التخيّل، وليس شعاعًا لا نهائيًا في الواقع."
+    },
+    "end": {
+      "file": "assets/audio/l01-lighthouse-end-teacher.mp3",
+      "available": false,
+      "speaker": "teacher",
+      "text": "أحسنت! أضأت ميناء غزة. الشعاع يبدأ بنقطة بدايته ويمتدّ في اتجاه واحد، ويمكن تسميته بأكثر من اسم، والمستقيم يمتدّ في اتجاهين متعاكسين."
+    }
+  }
+}
