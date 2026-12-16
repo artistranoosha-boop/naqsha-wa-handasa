@@ -1,0 +1,57 @@
+/* Trial: reviewed core recordings for the shell, planet, station intros, preferences and achievements.
+   Only clips listed here play; every other audio position stays "قيد الإعداد". */
+(()=>{
+'use strict';
+const DIR='assets/audio/';
+const FILES=new Set(['heritage-choose-rana','heritage-common-hint','heritage-common-no-selection','heritage-help-hint','heritage-my-way-colors','heritage-my-way-device','heritage-my-way-intro','heritage-my-way-motion','heritage-my-way-read','heritage-review-intro','heritage-shams-intro','heritage-station-complete','station-geometry-02-angles','station-geometry-03-quadrilaterals','station-geometry-04-triangle','station-geometry-05-review','ui-01-welcome','ui-04-geometry','ui-08-progress','ui-09-about','ui-11-cover-start','ui-16-world-choice','ui-21-progress-review','heritage-achievement-boy','heritage-achievement-girl','heritage-choose-boy','heritage-choose-girl','ui-03-worlds','ui-03-worlds-girl','ui-10-cover-title','ui-10-cover-title-girl','ui-17-geometry-stations','ui-17-geometry-stations-girl']);
+// Clips voiced by the chosen companion: the boy file has no suffix or "-boy"; the girl file ends in "-girl".
+const COMPANION={'companion-achievement':['heritage-achievement-boy','heritage-achievement-girl'],'companion-choose':['heritage-choose-boy','heritage-choose-girl'],'ui-03-worlds':['ui-03-worlds','ui-03-worlds-girl'],'ui-10-cover-title':['ui-10-cover-title','ui-10-cover-title-girl'],'ui-17-geometry-stations':['ui-17-geometry-stations','ui-17-geometry-stations-girl']};
+const icon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/></svg>';
+function companion(){try{return JSON.parse(localStorage.getItem('math-adventure.v1.madar-preferences'))?.companion==='girl'?'girl':'boy'}catch{return 'boy'}}
+function resolve(key){const pair=COMPANION[key];const file=pair?pair[companion()==='girl'?1:0]:key;return FILES.has(file)?DIR+file+'.mp3':null}
+let player=null;
+function stop(){if(player){player.pause();player=null}}
+function play(key){const src=resolve(key);if(!src)return;stop();try{window.speechSynthesis?.cancel()}catch{}const a=new Audio(src);player=a;a.play().catch(()=>{if(player===a)player=null})}
+function button(key,label){const b=document.createElement('button');b.type='button';b.className='speaker-button core-speaker';b.dataset.coreClip=key;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=icon;return b}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-core-clip]');if(b){e.preventDefault();e.stopPropagation();play(b.dataset.coreClip)}},true);
+// Speaking the chosen companion's line is a direct answer to the learner's own tap.
+document.addEventListener('click',e=>{const c=e.target.closest?.('#choose [data-companion]');if(c){const pick=c.dataset.companion==='girl'?1:0;const src=DIR+COMPANION['companion-choose'][pick]+'.mp3';stop();const a=new Audio(src);player=a;a.play().catch(()=>{})}});
+function stationIndex(){const m=location.hash.match(/^#lesson\/geometry\/([0-4])(?:\/goals)?$/);return m?Number(m[1]):-1}
+const STATIONS=[null,'station-geometry-02-angles','station-geometry-03-quadrilaterals','station-geometry-04-triangle','station-geometry-05-review'];
+const RULES=[
+ // Main page (shell)
+ ['#choose .choose-intro p','heritage-choose-rana','استمع إلى المعلمة رنا'],
+ ['#welcome .h-hero-copy h1','ui-10-cover-title','استمع إلى رفيقك يقرأ العنوان'],
+ ['#welcome .h-hero-copy p','ui-01-welcome','استمع إلى ترحيب المعلمة رنا'],
+ ['#welcome .h-actions','ui-11-cover-start','استمع إلى شمس'],
+ ['#prefs-title,#preferences-title','heritage-my-way-intro','استمع إلى تعريف «تعلّمي بطريقتي»'],
+ ['fieldset legend',el=>({'القراءة':'heritage-my-way-read','ألوان تريحني':'heritage-my-way-colors','الصوت والحركة':'heritage-my-way-motion','طريقة العرض':'heritage-my-way-device'})[el.textContent.trim()],'استمع إلى شرح هذا الخيار'],
+ ['#shams-profile-title','heritage-shams-intro','استمع إلى شمس يعرّف بنفسه'],
+ // Planet
+ ['.h-world h1','ui-04-geometry','استمع إلى ترحيب كوكب الهندسة'],
+ ['.h-world h1 + p','ui-16-world-choice','استمع إلى طريقة اختيار المحطة'],
+ ['.h-world .world-progress','ui-17-geometry-stations','استمع إلى رفيقك يعدّد المحطات'],
+ // Station introductions (stations ٢–٥)
+ ['.h-goals .h-goals-station',()=>STATIONS[stationIndex()]||null,'استمع إلى تعريف المحطة'],
+ // Achievements, results and review
+ ['.achievements-collection .achievement-intro h2','ui-08-progress','استمع إلى شرح إنجازاتي'],
+ ['.h-achievement #h-achievement-title','companion-achievement','استمع إلى رفيقك'],
+ ['.h-achievement .h-achievement-key','ui-21-progress-review','استمع إلى معنى النجوم'],
+ ['.h-achievement .h-achievement-status',el=>el.closest('.h-achievement')?.querySelector('.h-achievement-boy')?'heritage-station-complete':null,'استمع إلى تهنئة المعلمة'],
+ ['.u-review h1.ref-heading','heritage-review-intro','استمع إلى شرح المراجعة'],
+ // Help, hints and about
+ ['.h-help .h-help-cards li:nth-child(2) h2','heritage-help-hint','استمع إلى شمس عن التلميح'],
+ ['.h-hint .h-hint-guide','heritage-common-hint','استمع إلى تلميح شمس'],
+ ['.h-about #h-about-title','ui-09-about','استمع إلى نبذة المشروع']
+];
+let queued=false;
+function apply(){queued=false;for(const [sel,key,label] of RULES){document.querySelectorAll(sel).forEach(el=>{const k=typeof key==='function'?key(el):key;const have=el.querySelector(':scope > [data-core-clip]');if(have&&have.dataset.coreClip===k)return;have?.remove();if(k&&resolve(k))el.append(button(k,label))})}}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(apply)}}
+new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true});
+addEventListener('hashchange',schedule);addEventListener('pagehide',stop);
+// Quiet a playing clip when the shell asks frames to stop audio.
+addEventListener('message',e=>{if(e.data?.madar&&e.data.type==='quiet')stop()});
+const style=document.createElement('style');style.textContent='.core-speaker{margin-inline-start:.35em;vertical-align:middle}';document.head.append(style);
+schedule();
+window.MadarCoreAudio={play,stop};
+})();
