@@ -153,12 +153,14 @@ const guideSteps=[
  {title:"المستقيم",state:0,text:"افتح اليدين ومدّ الذراعين. يمتد المستقيم في الاتجاهين دون نهاية، وليس له نقطتا طرف."}
 ];
 edgesExplain=function(world){
- return '<article>'+journeyHeader(world,2)+'<section class="panel"><h2>استمع وطبّق بيديك</h2><p>اضغط الدائرة فوق كل كف لفتحه أو قبضه. ننتقل تلقائيًا بعد التطبيق.</p><div class="pill-row" id="guide-pills"></div><div class="lesson-hero"><div><h2 id="guide-title"></h2><p id="guide-text"></p><div class="actions"><button class="speaker-button" data-m-action="guide-listen" aria-label="استمع إلى الشرح">'+speakerIcon+'</button><button class="button secondary" data-m-action="guide-pause">أتابع على مهل</button><button class="button secondary" data-m-action="guide-resume" hidden>تابع الشرح</button></div><p class="guide-status" id="guide-status" role="status"></p><button class="button secondary" data-m-action="guide-back">السابق</button><a class="button" id="guide-next" href="#lesson/geometry/0/experiment" hidden>انتقل إلى التجريب</a></div><div class="hands-lab"><div class="figure"><img loading=lazy id="m-pose" src="'+handPoses[0]+'" alt="وضعية يدي الطفل"><div class="controls"><button id="m-left" aria-label="اليد على يسار الشاشة، مفتوحة" aria-pressed="false"></button><button id="m-right" aria-label="اليد على يمين الشاشة، مفتوحة" aria-pressed="false"></button></div></div><div id="m-model"></div></div></div></section></article>';
+ return '<article>'+journeyHeader(world,2)+'<section class="panel"><h2>استمع وطبّق بيديك</h2><p>اضغط الدائرة فوق كل كف لفتحه أو قبضه. ننتقل تلقائيًا بعد التطبيق.</p><div class="pill-row" id="guide-pills"></div><div class="lesson-hero guide-hero"><div><div class="guide-speaker"><span class="ref-portrait teacher-portrait guide-rana"><img loading=lazy src="assets/rana-unified-v2-sm.webp" alt="المعلمة رنا"></span><h2 id="guide-title"></h2></div><p id="guide-text"></p><div class="actions"><button class="speaker-button" data-m-action="guide-listen" data-core-managed="1" aria-label="استمع إلى الشرح" title="استمع إلى الشرح">'+speakerIcon+'</button><button class="button secondary" data-m-action="guide-pause">أتابع على مهل</button><button class="button secondary" data-m-action="guide-resume" hidden>تابع الشرح</button></div><p class="guide-status" id="guide-status" role="status"></p><button class="button secondary" data-m-action="guide-back">السابق</button><a class="button" id="guide-next" href="#lesson/geometry/0/experiment" hidden>انتقل إلى التجريب</a></div><div class="hands-lab"><div class="figure"><img loading=lazy id="m-pose" src="'+handPoses[0]+'" alt="وضعية يدي الطفل"><div class="controls"><button id="m-left" aria-label="اليد على يسار الشاشة، مفتوحة" aria-pressed="false"></button><button id="m-right" aria-label="اليد على يمين الشاشة، مفتوحة" aria-pressed="false"></button></div></div><div id="m-model"></div><p class="hands-shape-name" id="m-shape-name" aria-live="polite"></p></div></div></section></article>';
 };
 setupHands=function(){setupGuidedHands()};
 function setupGuidedHands(){
  const model=document.querySelector("#m-model");if(!model)return;
- let step=0,state=0,acted=false,narrated=false,paused=false;const session=++guideSession;
+ let step=0,state=0,acted=false,narrated=false,paused=false,touched=false,listening=false;const session=++guideSession;
+ const clipKeys=["l01-hands-step-1-segment","l01-hands-step-2-ray","l01-hands-step-3-ray-switch","l01-hands-step-4-line"],core=()=>window.MadarCoreAudio;
+ function quiet(){core()?.stop()}
  function draw(){
    const pose=document.querySelector("#m-pose");pose.src="assets/hands-sprite.webp";
    const cells={3:[0,0],2:[1,0],1:[0,1],0:[1,1]},cell=cells[state];
@@ -167,28 +169,30 @@ function setupGuidedHands(){
    document.querySelector("#m-pose").alt=state===3?"الطفل يقبض يديه":state?"الطفل يقبض يدًا ويفتح الأخرى":"الطفل يفتح اليدين";
    const handTargets={3:[[20,75],[81,75]],2:[[18,69],[82,75]],1:[[20,75],[84,73]],0:[[17,73],[84,73]]}[state];
    for(const [id,bit] of [["m-left",1],["m-right",2]]){const b=document.querySelector("#"+id);const point=handTargets[bit===1?0:1];b.style.left=point[0]+"%";b.style.top=point[1]+"%";b.innerHTML='<span class="hand-tap-label">اضغط</span>';b.setAttribute("aria-pressed",String(!!(state&bit)));b.setAttribute("aria-label","اليد على "+(bit===1?"يسار":"يمين")+" الشاشة، "+(state&bit?"مقبوضة":"مفتوحة"))}
-   model.innerHTML=shapeDiagram(state===3?"segment":state?"ray":"line",state===1?"right":"left");
+   const shape=state===3?"segment":state?"ray":"line",name=document.querySelector("#m-shape-name");
+   if(step===0&&!touched){model.innerHTML='<p class="hands-shape-hint">اضغط على الكفّين لترى الشكل.</p>';name.textContent=""}
+   else{model.innerHTML=shapeDiagram(shape,state===1?"right":"left");name.textContent="ما تصنعه يداك الآن: "+{segment:"قطعة مستقيمة",ray:"شعاع",line:"مستقيم"}[shape]}
  }
  function ready(){
    if(acted&&narrated&&!paused&&!preferencesDialog.open&&session===guideSession){
      document.querySelector("#guide-status").textContent="أحسنت! ننتقل إلى الفكرة التالية.";
-     clearTimeout(handTimer);handTimer=setTimeout(()=>{if(session!==guideSession||preferencesDialog.open||document.hidden)return;if(step<3){step++;begin()}else{document.querySelector("#guide-next").hidden=false;document.querySelector("#guide-status").textContent="أكملت الشرح والتطبيق. انتقل إلى التجريب.";madarState.labs.hands=true;saveMadar()}},preferences.reduce?700:1600)
+     clearTimeout(handTimer);handTimer=setTimeout(()=>{if(session!==guideSession||preferencesDialog.open||document.hidden)return;if(step<3){step++;begin()}else{document.querySelector("#guide-next").hidden=false;document.querySelector("#guide-status").textContent="أكملت الشرح والتطبيق. انتقل إلى التجريب.";if(listening)core()?.play("l01-hands-done");madarState.labs.hands=true;saveMadar()}},preferences.reduce?700:1600)
    }
  }
- function narrate(){paused=false;document.querySelector("[data-m-action=guide-resume]").hidden=true;document.querySelector("[data-m-action=guide-pause]").hidden=false;if(preferences.reading==="listen"&&audioEnabled)mSpeak(guideSteps[step].text,()=>{narrated=true;ready()});else{narrated=true;ready()}}
+ function narrate(){paused=false;document.querySelector("[data-m-action=guide-resume]").hidden=true;document.querySelector("[data-m-action=guide-pause]").hidden=false;const at=step;if(listening&&core()?.has(clipKeys[at]))core().play(clipKeys[at],"",()=>{if(session===guideSession&&at===step&&!paused){narrated=true;ready()}});else{narrated=true;ready()}}
  function begin(){
-   clearTimeout(handTimer);acted=false;narrated=false;
+   clearTimeout(handTimer);acted=false;narrated=false;quiet();
    document.querySelector("#guide-title").textContent=guideSteps[step].title;
    document.querySelector("[data-m-action=guide-back]").disabled=step===0;
    document.querySelector("#guide-text").textContent=guideSteps[step].text;
    document.querySelector("#guide-pills").textContent="الخطوة "+number.format(step+1)+" من "+number.format(guideSteps.length);
    document.querySelector("#guide-status").textContent="";
-   if(step===0)state=0; // The learner must act, rather than inheriting a completed pose.
+   if(step===0){state=0;touched=false} // The learner must act, rather than inheriting a completed pose.
    draw();narrate();
  }
- for(const [id,bit] of [["m-left",1],["m-right",2]])document.querySelector("#"+id).onclick=()=>{clearTimeout(handTimer);state^=bit;acted=state===guideSteps[step].state;draw();document.querySelector("#guide-status").textContent=acted?"طبّقت الوضعية المطلوبة.":"جرّب حتى تصل للوضعية التي تصفها رنا.";ready()};
- document.querySelector("[data-m-action=guide-listen]").onclick=()=>{preferences.sound=true;preferences.reading="listen";applyPreferences();narrated=false;narrate()};
- document.querySelector("[data-m-action=guide-pause]").onclick=()=>{paused=true;clearTimeout(handTimer);stopAudio();document.querySelector("[data-m-action=guide-pause]").hidden=true;document.querySelector("[data-m-action=guide-resume]").hidden=false};
+ for(const [id,bit] of [["m-left",1],["m-right",2]])document.querySelector("#"+id).onclick=()=>{clearTimeout(handTimer);touched=true;state^=bit;acted=state===guideSteps[step].state;draw();document.querySelector("#guide-status").textContent=acted?"طبّقت الوضعية المطلوبة.":"جرّب حتى تصل للوضعية التي تصفها رنا.";ready()};
+ document.querySelector("[data-m-action=guide-listen]").onclick=()=>{listening=true;narrated=false;narrate()};
+ document.querySelector("[data-m-action=guide-pause]").onclick=()=>{paused=true;clearTimeout(handTimer);stopAudio();quiet();document.querySelector("[data-m-action=guide-pause]").hidden=true;document.querySelector("[data-m-action=guide-resume]").hidden=false};
  document.querySelector("[data-m-action=guide-resume]").onclick=narrate;
  document.querySelector("[data-m-action=guide-back]").onclick=()=>{if(step>0){step--;begin()}};
  begin();
