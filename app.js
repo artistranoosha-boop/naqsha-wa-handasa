@@ -866,7 +866,7 @@ function handleApplication(control) {
     feedback.textContent = retry + " " + hint;
   }
   const key = action === "apply-hint" ? example.shape + "-hint"
-    : !chosen ? "missing-shape" : !ends.length ? "missing-points"
+    : !chosen ? "missing-shape" : !ends.length ? example.shape + "-hint"
     : rightShape && rightEnds ? example.shape + "-correct" : rightShape ? "fix-points" : rightEnds ? "fix-shape" : "retry";
   speakFeedback(feedback, "l01-06-apply-" + key, feedback.textContent,
     chosen && ends.length && !(rightShape && rightEnds) && action !== "apply-hint" ? "l01-06-apply-" + example.shape + "-hint" : "");
