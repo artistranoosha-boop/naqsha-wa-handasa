@@ -25,7 +25,7 @@ def prepare(name):
  prefix='<script>'+safe(guards[name])+'</script><script>'+safe(boots[name])+'</script>'
  return t.replace('<head>','<head>'+policy,1).replace('<body>','<body>'+prefix,1).replace('</body>',''.join(scripts)+'<script>'+safe(ends[name])+'</script></body>')
 for key,n in [('const parentTemplate=','index.html'),('const childTemplate=','activity.html')]:
- start=old.index(key)+len(key);_,size=decoder.raw_decode(old[start:]);old=old[:start]+json.dumps(prepare(n),ensure_ascii=False)+old[start+size:]
+ start=old.index(key)+len(key);_,size=decoder.raw_decode(old[start:]);old=old[:start]+re.sub(r'</(script|style)',r'<\\/\1',json.dumps(prepare(n),ensure_ascii=False),flags=re.I)+old[start+size:]
 old=old.replace('مصدر النسخة: 401aa0d71ce6eef50e3f957e0eda0f7385b8bbe4.','تحديث رموز المحطات المعتمد، والترقيم في بطاقات الأسماء فقط؛ التصدير من المصدر الحالي.')
 old=old.replace('مدار الهندسة التراثي — معاينة بالصور دون صوتيات','نَقْشة وهندسة — معاينة بالصور دون صوتيات').replace('جارٍ فتح معاينة مدار الهندسة التراثي بالصور','جارٍ فتح معاينة نَقْشة وهندسة بالصور').replace('/* مدار الهندسة — نسخة HTML','/* نَقْشة وهندسة — نسخة HTML')
 dest.write_text(old)
@@ -42,6 +42,8 @@ def silent(x):
 for p in sorted(d.glob('*.json')):
  if p.name in {'download-manifest.json','madar-html-download.json'} or p.name.endswith('.tmp.json'):continue
  data=json.loads(p.read_text());silent(data);inline[p.name]='data:application/json;base64,'+base64.b64encode(json.dumps(data,ensure_ascii=False).encode()).decode()
-manifest={'version':99,'source_base_commit':'a46203e8657d0d37a26f236da8cbeb1ff4c7c74d','revision':'recordings-removed-pending-regeneration','template':'download-template.txt','placeholder':prior['placeholder'],'filename':'Naqsha-Wa-Handasa-Offline-No-Audio.html','assets':assets,'inline':inline,'totalBytes':sum(a['size'] for a in assets),'templateSha256':hashlib.sha256(old.encode()).hexdigest()}
+import subprocess
+ver=int(re.search(r'\?v=(\d+)',(d/'activity.html').read_text()).group(1));commit=subprocess.run(['git','-C',str(root),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
+manifest={'version':ver,'source_base_commit':commit,'revision':'images-only-no-audio','template':'download-template.txt','placeholder':prior['placeholder'],'filename':'Naqsha-Wa-Handasa-Offline-No-Audio.html','assets':assets,'inline':inline,'totalBytes':sum(a['size'] for a in assets),'templateSha256':hashlib.sha256(old.encode()).hexdigest()}
 (d/'download-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False));assert old.count(prior['placeholder'])==1
 print('Updated images-only browser export:',len(assets),'assets; latest source inlined; audio excluded.')
