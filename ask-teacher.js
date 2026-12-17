@@ -56,9 +56,9 @@ function context(){
 }
 
 const fab=document.createElement('button');fab.type='button';fab.className='ask-teacher-fab';fab.setAttribute('aria-haspopup','dialog');fab.setAttribute('aria-label','اسأل معلمتي');
-fab.innerHTML='<img src="assets/rana-unified-v2-sm.webp" alt="" aria-hidden="true"><span>اسأل معلمتي</span>';
+fab.innerHTML='<span class="ask-teacher-avatar" aria-hidden="true"><img src="assets/rana-unified-v2-sm.webp" alt=""></span><span>اسأل معلمتي</span>';
 const panel=document.createElement('dialog');panel.className='ask-teacher-panel';panel.setAttribute('aria-labelledby','ask-teacher-title');
-panel.innerHTML='<div class="ask-teacher-head"><img src="assets/rana-unified-v2-sm.webp" alt="المعلمة رنا"><div><h2 id="ask-teacher-title">اسأل معلمتي</h2><p class="ask-teacher-sub"></p></div><button type="button" class="ask-teacher-close" aria-label="إغلاق">×</button></div>'+
+panel.innerHTML='<div class="ask-teacher-head"><span class="ask-teacher-avatar"><img src="assets/rana-unified-v2-sm.webp" alt="المعلمة رنا"></span><div><h2 id="ask-teacher-title">اسأل معلمتي</h2><p class="ask-teacher-sub"></p></div><button type="button" class="ask-teacher-close" aria-label="إغلاق">×</button></div>'+
  '<div class="ask-teacher-log" aria-live="polite"></div>'+
  '<div class="ask-teacher-chips" role="group" aria-label="أسئلة جاهزة"></div>'+
  '<form class="ask-teacher-form"><label for="ask-teacher-input" class="ask-teacher-label">اكتب سؤالك</label><div class="ask-teacher-row"><input id="ask-teacher-input" type="text" autocomplete="off" maxlength="120" placeholder="مثلًا: ما الفرق بين الشعاع والمستقيم؟"><button type="submit" class="ask-teacher-send">اسأل</button></div></form>';
