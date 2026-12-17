@@ -131,21 +131,27 @@ function setupTrace(){
   }
 }
 edgesExplore=function(world){
-  return '<article>'+journeyHeader(world,1)+'<section class="panel lesson-hero"><div><h2>لوّن بين نقطتين</h2><div class="spoken-text"><p>اختر نقطتين مختلفتين، ثم اسحب لتلوّن بينهما.</p>'+listen("l01-03-explore-prompt")+'</div><svg id="free-explore" class="explore-svg" viewBox="0 0 640 230" aria-label="النقاط أ ب ج"><path id="free-stroke" fill="none" stroke="#195fd7" stroke-width="10" stroke-linecap="round"/>'+[["أ",520],["ب",320],["ج",120]].map(([n,x],i)=>'<g tabindex="0" role="button" class="diagram-point" data-e-point="'+i+'" aria-label="النقطة '+n+'"><circle cx="'+x+'" cy="105" r="16" fill="#183f85"/><text x="'+x+'" y="155" font-size="30" text-anchor="middle">'+n+'</text></g>').join("")+'</svg><p id="free-status" role="status">اختر نقطة البداية.</p><div class="actions"><button class="button secondary" data-m-action="reset-explore">أعد الاختيار</button><button class="button" id="explore-next" disabled data-m-action="go-explain">انتقل إلى الشرح</button><button class="button secondary" id="keyboard-color">لوّن بين اختياريّ بلوحة المفاتيح</button></div></div><img loading=lazy class="art-side" src="assets/explorers-shams-sm.webp" alt="الطفل المستكشف مستعد لتلوين الرسم"></section></article>';
+  return '<article>'+journeyHeader(world,1)+'<section class="panel lesson-hero"><div><h2>لوّن بين نقطتين</h2><div class="spoken-text"><p>اختر نقطتين مختلفتين، ثم اسحب لتلوّن بينهما.</p>'+listen("l01-03-explore-prompt")+'</div><svg id="free-explore" class="explore-svg" viewBox="0 0 640 230" aria-label="النقاط أ ب ج"><path id="free-stroke" fill="none" stroke="#195fd7" stroke-width="10" stroke-linecap="round"/>'+[["أ",520],["ب",320],["ج",120]].map(([n,x],i)=>'<g tabindex="0" role="button" class="diagram-point" data-e-point="'+i+'" aria-label="النقطة '+n+'"><circle cx="'+x+'" cy="105" r="16" fill="#183f85"/><text x="'+x+'" y="155" font-size="30" text-anchor="middle">'+n+'</text></g>').join("")+'</svg><div class="explore-status-row"><p id="free-status" role="status">اختر نقطة البداية.</p><button class="speaker-button" data-e-listen data-core-managed="1" aria-label="استمع إلى الرسالة" title="استمع إلى الرسالة">'+speakerIcon+'</button></div><div class="actions"><button class="button secondary" data-m-action="reset-explore">أعد الاختيار</button><button class="button" id="explore-next" disabled data-m-action="go-explain">انتقل إلى الشرح</button><button class="button secondary" id="keyboard-color">لوّن بين اختياريّ بلوحة المفاتيح</button></div></div><img loading=lazy class="art-side" src="assets/explorers-shams-sm.webp" alt="الطفل المستكشف مستعد لتلوين الرسم"></section></article>';
 };
 function setupExplore(){
  const svg=document.querySelector("#free-explore");if(!svg)return;
  const nodes=[...svg.querySelectorAll("[data-e-point]")];let selected=[],drawing=false,from=0;
  const xs=[520,320,120],names=["أ","ب","ج"],path=svg.querySelector("#free-stroke");
- function choose(i){if(selected.length===2)selected=[];if(selected.includes(i))return;selected.push(i);nodes.forEach((n,j)=>n.querySelector("circle").setAttribute("fill",j===selected[0]?"#18864f":j===selected[1]?"#e68b27":"#183f85"));path.setAttribute("d","");document.querySelector("#explore-next").disabled=true;document.querySelector("#free-status").textContent=selected.length===1?"بدأت من "+names[i]+". اختر نقطة أخرى.":"البداية "+names[selected[0]]+" والنهاية "+names[selected[1]]+". لوّن بينهما."}
- function complete(){path.setAttribute("d","M"+xs[selected[0]]+" 105H"+xs[selected[1]]);document.querySelector("#free-status").textContent="بدأت من "+names[selected[0]]+" وانتهيت عند "+names[selected[1]]+".";document.querySelector("#explore-next").disabled=false;madarState.labs.explore=true;saveMadar()}
+ const keys=["a","b","c"];let done=false;exploreListening=false;
+ function statusKey(){if(!selected.length)return "l01-explore-status-start";if(selected.length===1)return "l01-explore-start-"+keys[selected[0]];return "l01-explore-"+(done?"done-":"pair-")+keys[selected[0]]+"-"+keys[selected[1]]}
+ function say(){const c=window.MadarCoreAudio;if(exploreListening&&c&&c.has(statusKey()))c.play(statusKey())}
+ svg.closest("article").querySelector("[data-e-listen]").onclick=()=>{exploreListening=true;const c=window.MadarCoreAudio;if(c)c.play(statusKey())};
+ function choose(i){if(selected.length===2)selected=[];if(selected.includes(i))return;selected.push(i);nodes.forEach((n,j)=>n.querySelector("circle").setAttribute("fill",j===selected[0]?"#18864f":j===selected[1]?"#e68b27":"#183f85"));path.setAttribute("d","");document.querySelector("#explore-next").disabled=true;document.querySelector("#free-status").textContent=selected.length===1?"بدأت من "+names[i]+". اختر نقطة أخرى.":"البداية "+names[selected[0]]+" والنهاية "+names[selected[1]]+". لوّن بينهما.";done=false;say()}
+ function complete(){path.setAttribute("d","M"+xs[selected[0]]+" 105H"+xs[selected[1]]);document.querySelector("#free-status").textContent="بدأت من "+names[selected[0]]+" وانتهيت عند "+names[selected[1]]+".";done=true;say();document.querySelector("#explore-next").disabled=false;madarState.labs.explore=true;saveMadar()}
  nodes.forEach((n,i)=>{n.onclick=()=>choose(i);n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(i)}}});
  svg.onpointerdown=e=>{if(selected.length<2)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width;if(Math.abs(x-xs[selected[0]])<40){drawing=true;from=xs[selected[0]];svg.setPointerCapture(e.pointerId)}};
  svg.onpointermove=e=>{if(!drawing)return;const x=(e.clientX-svg.getBoundingClientRect().left)*640/svg.getBoundingClientRect().width;path.setAttribute("d","M"+from+" 105H"+x);if(Math.abs(x-xs[selected[1]])<35){drawing=false;complete()}};
  svg.onpointerup=()=>drawing=false;
  document.querySelector("#keyboard-color").onclick=()=>{if(selected.length===2)complete();else message("اختر نقطتين مختلفتين أولًا.")};
- content.querySelector("[data-m-action=reset-explore]").onclick=()=>{selected=[];nodes.forEach(n=>n.querySelector("circle").setAttribute("fill","#183f85"));path.setAttribute("d","");document.querySelector("#explore-next").disabled=true};
+ content.querySelector("[data-m-action=reset-explore]").onclick=()=>{selected=[];nodes.forEach(n=>n.querySelector("circle").setAttribute("fill","#183f85"));path.setAttribute("d","");document.querySelector("#explore-next").disabled=true;done=false;document.querySelector("#free-status").textContent="اختر نقطة البداية.";window.MadarCoreAudio?.stop();say()};
 }
+let exploreListening=false;
+window.addEventListener("click",e=>{if(e.target.closest?.('[data-core-clip="l01-03-explore-prompt"]'))exploreListening=true},true);
 const guideSteps=[
  {title:"القطعة المستقيمة",state:3,text:"اقبض يدي الشخصية، ثم جرّب بيديك. بين القبضتين قطعة مستقيمة لها طرفان."},
  {title:"الشعاع",state:2,text:"افتح اليد على يسار الشاشة. تبقى نقطة البداية عند اليد المقبوضة، ويمتد الشعاع باتجاه اليد المفتوحة دون نهاية."},
@@ -153,12 +159,14 @@ const guideSteps=[
  {title:"المستقيم",state:0,text:"افتح اليدين ومدّ الذراعين. يمتد المستقيم في الاتجاهين دون نهاية، وليس له نقطتا طرف."}
 ];
 edgesExplain=function(world){
- return '<article>'+journeyHeader(world,2)+'<section class="panel"><h2>استمع وطبّق بيديك</h2><p>اضغط الدائرة فوق كل كف لفتحه أو قبضه. ننتقل تلقائيًا بعد التطبيق.</p><div class="pill-row" id="guide-pills"></div><div class="lesson-hero"><div><h2 id="guide-title"></h2><p id="guide-text"></p><div class="actions"><button class="speaker-button" data-m-action="guide-listen" aria-label="استمع إلى الشرح">'+speakerIcon+'</button><button class="button secondary" data-m-action="guide-pause">أتابع على مهل</button><button class="button secondary" data-m-action="guide-resume" hidden>تابع الشرح</button></div><p class="guide-status" id="guide-status" role="status"></p><button class="button secondary" data-m-action="guide-back">السابق</button><a class="button" id="guide-next" href="#lesson/geometry/0/experiment" hidden>انتقل إلى التجريب</a></div><div class="hands-lab"><div class="figure"><img loading=lazy id="m-pose" src="'+handPoses[0]+'" alt="وضعية يدي الطفل"><div class="controls"><button id="m-left" aria-label="اليد على يسار الشاشة، مفتوحة" aria-pressed="false"></button><button id="m-right" aria-label="اليد على يمين الشاشة، مفتوحة" aria-pressed="false"></button></div></div><div id="m-model"></div></div></div></section></article>';
+ return '<article>'+journeyHeader(world,2)+'<section class="panel"><h2>استمع وطبّق بيديك</h2><p>اضغط الدائرة فوق كل كف لفتحه أو قبضه. ننتقل تلقائيًا بعد التطبيق.</p><div class="pill-row" id="guide-pills"></div><div class="lesson-hero guide-hero"><div><div class="guide-speaker"><span class="ref-portrait teacher-portrait guide-rana"><img loading=lazy src="assets/rana-unified-v2-sm.webp" alt="المعلمة رنا"></span><h2 id="guide-title"></h2></div><p id="guide-text"></p><div class="actions"><button class="speaker-button" data-m-action="guide-listen" data-core-managed="1" aria-label="استمع إلى الشرح" title="استمع إلى الشرح">'+speakerIcon+'</button><button class="button secondary" data-m-action="guide-pause">أتابع على مهل</button><button class="button secondary" data-m-action="guide-resume" hidden>تابع الشرح</button></div><p class="guide-status" id="guide-status" role="status"></p><button class="button secondary" data-m-action="guide-back">السابق</button><a class="button" id="guide-next" href="#lesson/geometry/0/experiment" hidden>انتقل إلى التجريب</a></div><div class="hands-lab"><div class="figure"><img loading=lazy id="m-pose" src="'+handPoses[0]+'" alt="وضعية يدي الطفل"><div class="controls"><button id="m-left" aria-label="اليد على يسار الشاشة، مفتوحة" aria-pressed="false"></button><button id="m-right" aria-label="اليد على يمين الشاشة، مفتوحة" aria-pressed="false"></button></div></div><div id="m-model"></div><p class="hands-shape-name" id="m-shape-name" aria-live="polite"></p></div></div></section></article>';
 };
 setupHands=function(){setupGuidedHands()};
 function setupGuidedHands(){
  const model=document.querySelector("#m-model");if(!model)return;
- let step=0,state=0,acted=false,narrated=false,paused=false;const session=++guideSession;
+ let step=0,state=0,acted=false,narrated=false,paused=false,touched=false,listening=false;const session=++guideSession;
+ const clipKeys=["l01-hands-step-1-segment","l01-hands-step-2-ray","l01-hands-step-3-ray-switch","l01-hands-step-4-line"],core=()=>window.MadarCoreAudio;
+ function quiet(){core()?.stop()}
  function draw(){
    const pose=document.querySelector("#m-pose");pose.src="assets/hands-sprite.webp";
    const cells={3:[0,0],2:[1,0],1:[0,1],0:[1,1]},cell=cells[state];
@@ -167,28 +175,30 @@ function setupGuidedHands(){
    document.querySelector("#m-pose").alt=state===3?"الطفل يقبض يديه":state?"الطفل يقبض يدًا ويفتح الأخرى":"الطفل يفتح اليدين";
    const handTargets={3:[[20,75],[81,75]],2:[[18,69],[82,75]],1:[[20,75],[84,73]],0:[[17,73],[84,73]]}[state];
    for(const [id,bit] of [["m-left",1],["m-right",2]]){const b=document.querySelector("#"+id);const point=handTargets[bit===1?0:1];b.style.left=point[0]+"%";b.style.top=point[1]+"%";b.innerHTML='<span class="hand-tap-label">اضغط</span>';b.setAttribute("aria-pressed",String(!!(state&bit)));b.setAttribute("aria-label","اليد على "+(bit===1?"يسار":"يمين")+" الشاشة، "+(state&bit?"مقبوضة":"مفتوحة"))}
-   model.innerHTML=shapeDiagram(state===3?"segment":state?"ray":"line",state===1?"right":"left");
+   const shape=state===3?"segment":state?"ray":"line",name=document.querySelector("#m-shape-name");
+   if(step===0&&!touched){model.innerHTML='<p class="hands-shape-hint">اضغط على الكفّين لترى الشكل.</p>';name.textContent=""}
+   else{model.innerHTML=shapeDiagram(shape,state===1?"right":"left");name.textContent="ما تصنعه يداك الآن: "+{segment:"قطعة مستقيمة",ray:"شعاع",line:"مستقيم"}[shape]}
  }
  function ready(){
    if(acted&&narrated&&!paused&&!preferencesDialog.open&&session===guideSession){
      document.querySelector("#guide-status").textContent="أحسنت! ننتقل إلى الفكرة التالية.";
-     clearTimeout(handTimer);handTimer=setTimeout(()=>{if(session!==guideSession||preferencesDialog.open||document.hidden)return;if(step<3){step++;begin()}else{document.querySelector("#guide-next").hidden=false;document.querySelector("#guide-status").textContent="أكملت الشرح والتطبيق. انتقل إلى التجريب.";madarState.labs.hands=true;saveMadar()}},preferences.reduce?700:1600)
+     clearTimeout(handTimer);handTimer=setTimeout(()=>{if(session!==guideSession||preferencesDialog.open||document.hidden)return;if(step<3){step++;begin()}else{document.querySelector("#guide-next").hidden=false;document.querySelector("#guide-status").textContent="أكملت الشرح والتطبيق. انتقل إلى التجريب.";if(listening)core()?.play("l01-hands-done");madarState.labs.hands=true;saveMadar()}},preferences.reduce?700:1600)
    }
  }
- function narrate(){paused=false;document.querySelector("[data-m-action=guide-resume]").hidden=true;document.querySelector("[data-m-action=guide-pause]").hidden=false;if(preferences.reading==="listen"&&audioEnabled)mSpeak(guideSteps[step].text,()=>{narrated=true;ready()});else{narrated=true;ready()}}
+ function narrate(){paused=false;document.querySelector("[data-m-action=guide-resume]").hidden=true;document.querySelector("[data-m-action=guide-pause]").hidden=false;const at=step;if(listening&&core()?.has(clipKeys[at]))core().play(clipKeys[at],"",()=>{if(session===guideSession&&at===step&&!paused){narrated=true;ready()}});else{narrated=true;ready()}}
  function begin(){
-   clearTimeout(handTimer);acted=false;narrated=false;
+   clearTimeout(handTimer);acted=false;narrated=false;quiet();
    document.querySelector("#guide-title").textContent=guideSteps[step].title;
    document.querySelector("[data-m-action=guide-back]").disabled=step===0;
    document.querySelector("#guide-text").textContent=guideSteps[step].text;
    document.querySelector("#guide-pills").textContent="الخطوة "+number.format(step+1)+" من "+number.format(guideSteps.length);
    document.querySelector("#guide-status").textContent="";
-   if(step===0)state=0; // The learner must act, rather than inheriting a completed pose.
+   if(step===0){state=0;touched=false} // The learner must act, rather than inheriting a completed pose.
    draw();narrate();
  }
- for(const [id,bit] of [["m-left",1],["m-right",2]])document.querySelector("#"+id).onclick=()=>{clearTimeout(handTimer);state^=bit;acted=state===guideSteps[step].state;draw();document.querySelector("#guide-status").textContent=acted?"طبّقت الوضعية المطلوبة.":"جرّب حتى تصل للوضعية التي تصفها رنا.";ready()};
- document.querySelector("[data-m-action=guide-listen]").onclick=()=>{preferences.sound=true;preferences.reading="listen";applyPreferences();narrated=false;narrate()};
- document.querySelector("[data-m-action=guide-pause]").onclick=()=>{paused=true;clearTimeout(handTimer);stopAudio();document.querySelector("[data-m-action=guide-pause]").hidden=true;document.querySelector("[data-m-action=guide-resume]").hidden=false};
+ for(const [id,bit] of [["m-left",1],["m-right",2]])document.querySelector("#"+id).onclick=()=>{clearTimeout(handTimer);touched=true;state^=bit;acted=state===guideSteps[step].state;draw();document.querySelector("#guide-status").textContent=acted?"طبّقت الوضعية المطلوبة.":"جرّب حتى تصل للوضعية التي تصفها رنا.";ready()};
+ document.querySelector("[data-m-action=guide-listen]").onclick=()=>{listening=true;narrated=false;narrate()};
+ document.querySelector("[data-m-action=guide-pause]").onclick=()=>{paused=true;clearTimeout(handTimer);stopAudio();quiet();document.querySelector("[data-m-action=guide-pause]").hidden=true;document.querySelector("[data-m-action=guide-resume]").hidden=false};
  document.querySelector("[data-m-action=guide-resume]").onclick=narrate;
  document.querySelector("[data-m-action=guide-back]").onclick=()=>{if(step>0){step--;begin()}};
  begin();
@@ -234,7 +244,7 @@ function setupNaming(mode){
 }
 const firstQuiz=[
  {prompt:"أي رسم يمثّل شعاعًا؟",choices:[["segment","قطعة مستقيمة"],["line","مستقيم"],["ray","شعاع"]],answer:"ray",diagramChoices:true,goal:"distinguish",explain:"للشعاع نقطة بداية ويمتد في اتجاه واحد دون نهاية.",hint:"عدّ نقاط الطرف ولاحظ الأسهم."},
- {prompt:"للمستقيم نقطتا طرف. صح أم خطأ؟",choices:[["true","صح"],["false","خطأ"]],answer:"false",shape:"line",goal:"distinguish",explain:"يمتد المستقيم في الاتجاهين دون نهاية، لذلك ليس له نقطتا طرف.",hint:"هل يدلان السهمان على توقف الخط أم استمراره؟"},
+ {prompt:"للمستقيم نقطتا طرف. صح أم خطأ؟",choices:[["true","صح"],["false","خطأ"]],answer:"false",shape:"line",goal:"distinguish",explain:"يمتد المستقيم في الاتجاهين دون نهاية، لذلك ليس له نقطتا طرف.",hint:"هل يدلّ السهمان على توقف الخط أم استمراره؟"},
  {prompt:"أكمل اسم القطعة كاملة: أ …",choices:[["أ","أ"],["ب","ب"],["ج","ج"]],answer:"ب",goal:"name",special:"segment-name",explain:"نسمّي القطعة كاملة بحرفَي طرفَيها أ وب. ج نقطة داخلية.",hint:"ابحث عن الطرف الآخر للقطعة المعروضة."},
  {prompt:"أي رسم اكتمل ليصبح مستقيمًا؟",choices:[["ray","أ"],["line","ب"],["segment","ج"]],answer:"line",diagramChoices:true,goal:"draw",explain:"نضيف سهمًا في كل اتجاه لندل على امتداد المستقيم. النقطتان تقعان عليه.",hint:"هل يوجد سهم في كل اتجاه؟"}
 ];
@@ -274,31 +284,37 @@ function testView(index){
  const session=madarState.quizzes[index]||{current:0,answers:[]};
  const qi=Math.min(session.current||0,quizData(index).length-1),q=effectiveQuestion(index,qi);
  const visual=q.special==="segment-name"?'<svg viewBox="0 0 380 170"><path d="M60 75H320" stroke="#195bcc" stroke-width="7"/>'+[["أ",320],["ج",190],["ب",60]].map(([n,x])=>'<circle cx="'+x+'" cy="75" r="10" fill="#173b85"/><text x="'+x+'" y="120" text-anchor="middle" font-size="26">'+n+'</text>').join("")+'</svg>':q.shape?shapeDiagram(q.shape):q.visual||"";
- return page("أختبر فهمي",'<section class="panel" data-test="'+index+'" data-question="'+qi+'"><span class="tag">السؤال '+number.format(qi+1)+' من '+number.format(quizData(index).length)+'</span><div class="mini-progress">'+quizData(index).map((_,i)=>'<span class="'+(i===qi?"active":"")+'">'+number.format(i+1)+'</span>').join("")+'</div><div class="spoken-text"><h2>'+q.prompt+'</h2>'+mListen(q.prompt)+'</div>'+visual+'<div class="quiz-options">'+q.choices.map(([v,label])=>'<button class="quiz-option" aria-pressed="false" data-m-action="test-choice" data-value="'+v+'">'+(q.diagramChoices?shapeDiagram(v):"")+'<span>'+label+'</span></button>').join("")+'</div><div class="actions"><button class="button" data-m-action="test-check">تحقّق من إجابتي</button><button class="button secondary" data-m-action="test-hint">أعطني تلميحًا</button><a class="button secondary" href="#lesson/geometry/'+index+'/explain">ارجع إلى الشرح</a></div></section>');
+ return page("أختبر فهمي",'<section class="panel" data-test="'+index+'" data-question="'+qi+'"><span class="tag">السؤال '+number.format(qi+1)+' من '+number.format(quizData(index).length)+'</span><div class="mini-progress">'+quizData(index).map((_,i)=>'<span class="'+(i===qi?"active":"")+'">'+number.format(i+1)+'</span>').join("")+'</div><div class="spoken-text"><h2>'+q.prompt+'</h2>'+(quizKey(index,qi)?'<button type="button" class="speaker-button" data-core-clip="'+quizKey(index,qi)+'-prompt" aria-label="استمع إلى السؤال" title="استمع إلى السؤال">'+speakerIcon+'</button>':mListen(q.prompt))+'</div>'+visual+'<div class="quiz-options">'+q.choices.map(([v,label])=>'<button class="quiz-option" aria-pressed="false" data-m-action="test-choice" data-value="'+v+'">'+(q.diagramChoices?shapeDiagram(v):"")+'<span>'+label+'</span></button>').join("")+'</div><div class="actions"><button class="button" data-m-action="test-check">تحقّق من إجابتي</button><button class="button secondary" data-m-action="test-hint">أعطني تلميحًا</button><a class="button secondary" href="#lesson/geometry/'+index+'/explain">ارجع إلى الشرح</a></div></section>');
 }
+document.addEventListener("core-play",e=>{if(e.target.closest?.("[data-test='0']")||(e.target.closest?.("#feedback-actions")&&document.querySelector("[data-test='0']")))quizListening=true});
 function handleTest(action,b){
  const panel=content.querySelector("[data-test]");if(!panel)return;
  const li=Number(panel.dataset.test),qi=Number(panel.dataset.question),q=effectiveQuestion(li,qi);
  if(action==="test-choice"){panel.querySelectorAll("[data-value]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
  const session=madarState.quizzes[li] ||= {current:0,answers:[]};const entry=session.answers[qi] ||= {attempts:0,solved:false,supported:false};
- if(action==="test-hint"){entry.supported=true;saveMadar();showFeedback("تلميح يساعدك",q.hint,"bird");return}
+ const qk=quizKey(li,qi);
+ if(action==="test-hint"){entry.supported=true;saveMadar();showFeedback("تلميح يساعدك",q.hint,"bird");quizDialog(qk&&qk+"-hint-bird");return}
  const selected=panel.querySelector('[aria-pressed=true][data-value]');
- if(!selected){message("اختر إجابة أولًا.");return}
- if(entry.solved){showFeedback("أجبت عن السؤال",entry.explanation,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);return}
+ if(!selected){message("اختر إجابة أولًا.");if(li===0)quizSay("l01-quiz-choose-first");return}
+ if(entry.solved){showFeedback("أجبت عن السؤال",entry.explanation,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);quizDialog(qk&&qk+"-explain");return}
  const correct=selected.dataset.value===q.answer;entry.attempts++;entry.history ||= [];entry.history.push({answer:selected.textContent.trim(),correct,phase:entry.phase||"original"});entry.last=selected.textContent.trim();entry.correct=q.choices.find(c=>c[0]===q.answer)[1];entry.solved=correct;entry.explanation=q.explain;entry.goal=q.goal;
  if(li===0)recordAssessment(q.goal,"m-quiz-"+qi,q.prompt,correct,entry.last,q.explain);
  saveMadar();
- if(correct)showFeedback("أحسنت! إجابتك صحيحة",q.explain,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);
+ if(correct){showFeedback("أحسنت! إجابتك صحيحة",q.explain,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);quizDialog(qk&&qk+"-explain")}
  else if(entry.attempts>=2){
    entry.supported=true;saveMadar();
-   showFeedback("نراجع الفكرة معًا",q.explain+" ثم جرّب سؤالًا مشابهًا.","teacher",[{label:"جرّب سؤالًا مشابهًا",run:()=>{entry.phase="alternate";saveMadar();render(true)}},{label:"أراجع الشرح",run:()=>location.hash="#lesson/geometry/"+li+"/explain"}]);
- }else showFeedback("لنحاول مرة أخرى",q.hint,"teacher");
+   showFeedback("نراجع الفكرة معًا",q.explain+" ثم جرّب سؤالًا مشابهًا.","teacher",[{label:"جرّب سؤالًا مشابهًا",run:()=>{entry.phase="alternate";saveMadar();render(true);quizSay(quizKey(li,qi)&&quizKey(li,qi)+"-prompt")}},{label:"أراجع الشرح",run:()=>location.hash="#lesson/geometry/"+li+"/explain"}]);quizDialog(qk&&qk+"-explain","l01-quiz-try-similar");
+ }else{showFeedback("لنحاول مرة أخرى",q.hint,"teacher");quizDialog(qk&&qk+"-hint-teacher")}
 }
 function advanceTest(li,qi){
  const session=madarState.quizzes[li];session.current=Math.min(qi+1,quizData(li).length-1);saveMadar();
  if(qi===quizData(li).length-1){saveMadar();location.hash="#results/"+li}
- else render(true);
+ else{render(true);quizSay(quizKey(li,qi+1)&&quizKey(li,qi+1)+"-prompt")}
 }
+let quizListening=false;
+function quizKey(li,qi){if(li!==0)return "";const e=madarState.quizzes[0]?.answers?.[qi];return "l01-quiz-"+(e?.phase==="alternate"?"alt":"q")+(qi+1)}
+function quizSay(key,next){const c=globalThis.MadarCoreAudio;if(quizListening&&key&&c?.has(key))c.play(key,next)}
+function quizDialog(key,next){const b=globalThis.document?.querySelector("#feedback-actions .speaker-button"),c=globalThis.MadarCoreAudio;if(b&&key&&c?.has(key)){b.dataset.coreClip=key;if(next)b.dataset.coreFollow=next;b.disabled=false;b.title="استمع إلى الرسالة"}quizSay(key,next)}
 function starKind(entries){if(!entries.length||entries.some(e=>!e.solved))return "pending";if(entries.some(e=>e.supported||e.attempts>2))return "support";return entries.every(e=>e.attempts===1)?"first":"retry"}
 function celebrationStar(kind='pending'){
  const color=kind==='retry'?'#21a46b':kind==='pending'?'#b7c5d5':kind==='support'?'#71a6d6':'#ffc526';
@@ -470,6 +486,20 @@ window.madarBeforeRender=()=>{
  if(feedbackDialog.open)feedbackDialog.close();
  content.classList.remove("transition-enter");
 };
+// After a correct drawing or application example, offer the next step rather than "try again".
+function legacyNextActions(fb){
+ const drawing=fb.closest(".drawing-panel"),apply=fb.closest(".application-panel");
+ if(drawing&&drawing.dataset.assessment===undefined&&drawing.dataset.short===undefined){
+  const rest=[...drawing.querySelectorAll('[data-action="drawing-mode"]')].find(b=>b.dataset.done!=="true");
+  if(rest)return [{label:rest.dataset.mode==="line"?"انتقل إلى رسم المستقيم":"انتقل إلى رسم الشعاع",primary:true,run:()=>rest.click()}];
+  return [{label:"انتقل إلى التسمية",primary:true,run:()=>location.hash="#naming/0"}];
+ }
+ if(apply){
+  const next=apply.querySelector('[data-action="apply-next"]')||apply.querySelector("[data-naming-link]");
+  if(next)return [{label:next.textContent.trim(),primary:true,run:()=>next.click()}];
+ }
+ return [];
+}
 window.madarAfterRender=()=>{
  document.body.classList.toggle("scene-mode",!!content.querySelector(".scene"));
  void content.offsetWidth;content.classList.add("transition-enter");
@@ -485,10 +515,11 @@ window.madarAfterRender=()=>{
     if(fb.classList.contains("drawing-feedback") && lastLegacyAction!=="drawing-check")continue;
     if(fb.dataset.modalText===fb.textContent)continue;fb.dataset.modalText=fb.textContent;
     const kind=fb.dataset.result==="bird"?"bird":"teacher";
-    showFeedback(kind==="bird"?"تلميح يساعدك":fb.dataset.result==="success"?"أحسنت!":"نراجع إجابتك",fb.textContent,kind);
+    showFeedback(kind==="bird"?"تلميح يساعدك":fb.dataset.result==="success"?"أحسنت!":"نراجع إجابتك",fb.textContent,kind,fb.dataset.result==="success"?legacyNextActions(fb):[]);
    }
  });
- content.querySelectorAll(".apply-feedback,.drawing-feedback").forEach(el=>observedFeedback.observe(el,{childList:true,subtree:true,characterData:true}));
+ // Watch the whole content: the next application example replaces its panel and feedback element.
+ observedFeedback.observe(content,{childList:true,subtree:true,characterData:true});
  if(route==="results"){
   const items=madarState.quizzes[id]?.answers||[];
   if(items.filter(x=>x.solved&&x.attempts===1&&!x.supported).length>=2){

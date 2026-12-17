@@ -40,3 +40,4 @@
 }
 body.large-type .gl-game .gl-instruction{font-size:clamp(1.25rem,2.6vw,1.55rem)}
 body.simple-font .gl-game .gl-instruction,body.simple-font .gl-game .gl-slot,body.simple-font .gl-end h2{font-family:inherit}
+.gl-game .gl-feedback-row{display:flex;align-items:center;justify-content:center;gap:10px}.gl-game .gl-feedback-row .gl-feedback{margin:6px 0 0}.gl-game .gl-feedback-row .speaker-button[hidden]{display:none}

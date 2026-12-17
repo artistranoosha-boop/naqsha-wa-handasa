@@ -627,6 +627,7 @@ function handleDrawing(control) {
   if (action === "drawing-arrow" || action === "drawing-check") {
     if (panel.dataset.drawn !== "true") {
       if (action === "drawing-check") {
+        feedback.dataset.result = "retry";
         feedback.textContent = "ارسم الخط أولًا، ثم أضف الأسهم.";
         speakFeedback(feedback, "l01-08-quiz-draw-empty");
       }
@@ -650,6 +651,7 @@ function handleDrawing(control) {
       mode.dataset.done = "true";
       panel.querySelector('[data-action="application"]').disabled = panel.dataset.short === undefined && modes.some(button => !button.dataset.done);
     }
+    if (action === "drawing-check") feedback.dataset.result = correct ? "success" : "retry";
     feedback.textContent = correct ? (isRay ? "أحسنت! يبدأ الشعاع عند أ ويمتدّ باتجاه السهم." : "أحسنت! يمرّ المستقيم بالنقطتين ويمتدّ في الاتجاهين.")
       : isRay ? "اترك نقطة أ من دون سهم وضع السهم عند الطرف الثاني." : "ضع سهمًا عند كل طرف.";
     if (action === "drawing-check") recordDrawing(panel, correct, JSON.parse(panel.dataset.stroke), actual, feedback.textContent);
@@ -864,7 +866,7 @@ function handleApplication(control) {
     feedback.textContent = retry + " " + hint;
   }
   const key = action === "apply-hint" ? example.shape + "-hint"
-    : !chosen ? "missing-shape" : !ends.length ? "missing-points"
+    : !chosen ? "missing-shape" : !ends.length ? example.shape + "-hint"
     : rightShape && rightEnds ? example.shape + "-correct" : rightShape ? "fix-points" : rightEnds ? "fix-shape" : "retry";
   speakFeedback(feedback, "l01-06-apply-" + key, feedback.textContent,
     chosen && ends.length && !(rightShape && rightEnds) && action !== "apply-hint" ? "l01-06-apply-" + example.shape + "-hint" : "");
