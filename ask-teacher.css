@@ -1,0 +1,33 @@
+/* «اسأل معلمتي» floating helper: bottom-left, identity colours, 64px touch target. */
+.ask-teacher-fab{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:64px;padding:6px 16px 6px 6px;border:2px solid var(--v-edge,#bfd6f1);border-radius:40px;background:#fff;color:var(--v-ink,#102960);box-shadow:0 4px 0 var(--v-edge,#bfd6f1),0 8px 22px #10296033;font:1rem/1.6 Kufi,Arial,sans-serif;cursor:pointer;direction:rtl}
+.ask-teacher-fab img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--v-accent,#f4bf43);background:#fff7e3}
+.ask-teacher-fab:hover{transform:translateY(-2px)}
+.ask-teacher-fab:focus-visible{outline:3px solid var(--v-accent,#f4bf43);outline-offset:4px}
+dialog.ask-teacher-panel{box-sizing:border-box;position:fixed;inset:auto auto 92px 16px;margin:0;width:min(430px,calc(100vw - 32px));max-height:min(78dvh,640px);padding:0;border:2px solid var(--v-edge,#bfd6f1);border-radius:24px;background:linear-gradient(160deg,#fff,var(--v-soft,#eef6ff));color:var(--v-ink,#102960);box-shadow:0 18px 40px #10296040;direction:rtl;text-align:start;display:none;flex-direction:column;overflow:hidden}
+dialog.ask-teacher-panel[open]{display:flex}
+.ask-teacher-panel::backdrop{background:#10296022}
+.ask-teacher-head{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;border-bottom:1px solid var(--v-edge,#bfd6f1)}
+.ask-teacher-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--v-accent,#f4bf43);background:#fff7e3}
+.ask-teacher-head h2{margin:0;font:1.2rem/1.6 Kufi,Arial,sans-serif}
+.ask-teacher-sub{margin:0;font:.95rem/1.6 Naskh,Arial,sans-serif;opacity:.85}
+.ask-teacher-close{margin-inline-start:auto;width:44px;height:44px;border:1px solid var(--v-edge,#bfd6f1);border-radius:50%;background:#fff;color:inherit;font-size:1.5rem;cursor:pointer}
+.ask-teacher-log{flex:1 1 auto;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.ask-teacher-msg{margin:0;padding:10px 14px;border-radius:18px;max-width:88%;font:1.1rem/1.9 Naskh,Arial,sans-serif}
+.ask-teacher-msg.is-teacher{align-self:flex-start;background:#fff;border:1px solid var(--v-edge,#bfd6f1)}
+.ask-teacher-msg.is-me{align-self:flex-end;background:var(--v-brand,#1764cf);color:#fff}
+.ask-teacher-chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 10px}
+.ask-teacher-chip{min-height:44px;padding:6px 14px;border:1px solid var(--v-edge,#bfd6f1);border-radius:22px;background:#fff;color:var(--v-ink,#102960);font:1rem/1.6 Naskh,Arial,sans-serif;cursor:pointer;text-align:start}
+.ask-teacher-chip:hover{background:var(--v-soft,#eef6ff)}
+.ask-teacher-form{padding:10px 16px 14px;border-top:1px solid var(--v-edge,#bfd6f1)}
+.ask-teacher-label{display:block;font:.95rem/1.6 Kufi,Arial,sans-serif;margin-bottom:4px}
+.ask-teacher-row{display:flex;gap:8px}
+.ask-teacher-row input{flex:1;min-width:0;min-height:44px;padding:6px 12px;border:1px solid var(--v-edge,#bfd6f1);border-radius:16px;font:1.05rem/1.6 Naskh,Arial,sans-serif;color:inherit;background:#fff}
+.ask-teacher-send{min-height:44px;padding:6px 18px;border:0;border-radius:16px;background:var(--v-brand,#1764cf);color:#fff;font:1rem/1.6 Kufi,Arial,sans-serif;cursor:pointer}
+.ask-teacher-panel :is(button,input):focus-visible{outline:3px solid var(--v-accent,#f4bf43);outline-offset:2px}
+body[data-font=simple] :is(.ask-teacher-fab,.ask-teacher-panel) :is(h2,p,button,input,label,span){font-family:Arial,Tahoma,sans-serif}
+@media(max-width:480px){.ask-teacher-fab span{display:none}.ask-teacher-fab{padding:6px}dialog.ask-teacher-panel{inset:auto 8px 88px 8px;width:auto;max-height:76dvh}}
+@media print{.ask-teacher-fab{display:none}}
+.ask-teacher-head,.ask-teacher-form{flex:0 0 auto}
+.ask-teacher-log{min-height:90px}
+.ask-teacher-chips{flex:0 0 auto;max-height:136px;overflow:auto}
+@media(max-width:480px){.ask-teacher-chips{max-height:120px}.ask-teacher-msg{font-size:1rem}}
