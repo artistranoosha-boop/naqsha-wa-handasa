@@ -31,3 +31,5 @@ body[data-font=simple] :is(.ask-teacher-fab,.ask-teacher-panel) :is(h2,p,button,
 .ask-teacher-log{min-height:90px}
 .ask-teacher-chips{flex:0 0 auto;max-height:136px;overflow:auto}
 @media(max-width:480px){.ask-teacher-chips{max-height:120px}.ask-teacher-msg{font-size:1rem}}
+/* Show the whole portrait inside the circle: the bust's flat lower edge sits above the curve, so nothing is cut. */
+:is(.ask-teacher-fab,.ask-teacher-head) img{box-sizing:border-box;object-fit:contain;object-position:50% 50%;flex:0 0 auto}.ask-teacher-fab img{padding:6px 5px}.ask-teacher-head img{padding:7px 6px}
