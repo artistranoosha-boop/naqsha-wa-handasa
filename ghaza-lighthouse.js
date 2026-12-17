@@ -178,7 +178,7 @@ function mount(root){
   showFeedback('إجابتك صحيحة',T[key],'teacher',[{label:last?'أكمل المهمة':'الجولة التالية',primary:true,run:()=>{if(last){state.round=3;state.done=true;state.names=[];save(state);end()}else{state.round++;save(state);startRound(state.round)}}}]);
   dialogAudio(key);
  }
- function dialogAudio(key){const b=document.querySelector('#feedback-actions .speaker-button');if(b&&window.MadarCoreAudio?.has(coreKey(key))){b.dataset.coreClip=coreKey(key);b.disabled=false;b.title='استمع إلى الرسالة';b.addEventListener('click',()=>{listening=true},{capture:true,once:true})}say(key)}
+ function dialogAudio(key){const b=document.querySelector('#feedback-actions .speaker-button');if(b&&window.MadarCoreAudio?.has(coreKey(key))){b.dataset.coreClip=coreKey(key);b.disabled=false;b.title='استمع إلى الرسالة';b.addEventListener('core-play',()=>{listening=true},{once:true})}say(key)}
  function hint(){const r=state.round+1;const key=r===3?'r3-hint':'r'+r+(phase==='name'?'-hint-name':'-hint-aim');showFeedback('تلميح يساعدك',T[key],'bird');dialogAudio(key)}
  function end(){
   scene=null;activeScene=null;taskKey='end';const c=companion();

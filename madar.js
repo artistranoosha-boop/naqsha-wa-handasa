@@ -244,7 +244,7 @@ function setupNaming(mode){
 }
 const firstQuiz=[
  {prompt:"أي رسم يمثّل شعاعًا؟",choices:[["segment","قطعة مستقيمة"],["line","مستقيم"],["ray","شعاع"]],answer:"ray",diagramChoices:true,goal:"distinguish",explain:"للشعاع نقطة بداية ويمتد في اتجاه واحد دون نهاية.",hint:"عدّ نقاط الطرف ولاحظ الأسهم."},
- {prompt:"للمستقيم نقطتا طرف. صح أم خطأ؟",choices:[["true","صح"],["false","خطأ"]],answer:"false",shape:"line",goal:"distinguish",explain:"يمتد المستقيم في الاتجاهين دون نهاية، لذلك ليس له نقطتا طرف.",hint:"هل يدلان السهمان على توقف الخط أم استمراره؟"},
+ {prompt:"للمستقيم نقطتا طرف. صح أم خطأ؟",choices:[["true","صح"],["false","خطأ"]],answer:"false",shape:"line",goal:"distinguish",explain:"يمتد المستقيم في الاتجاهين دون نهاية، لذلك ليس له نقطتا طرف.",hint:"هل يدلّ السهمان على توقف الخط أم استمراره؟"},
  {prompt:"أكمل اسم القطعة كاملة: أ …",choices:[["أ","أ"],["ب","ب"],["ج","ج"]],answer:"ب",goal:"name",special:"segment-name",explain:"نسمّي القطعة كاملة بحرفَي طرفَيها أ وب. ج نقطة داخلية.",hint:"ابحث عن الطرف الآخر للقطعة المعروضة."},
  {prompt:"أي رسم اكتمل ليصبح مستقيمًا؟",choices:[["ray","أ"],["line","ب"],["segment","ج"]],answer:"line",diagramChoices:true,goal:"draw",explain:"نضيف سهمًا في كل اتجاه لندل على امتداد المستقيم. النقطتان تقعان عليه.",hint:"هل يوجد سهم في كل اتجاه؟"}
 ];
@@ -284,31 +284,37 @@ function testView(index){
  const session=madarState.quizzes[index]||{current:0,answers:[]};
  const qi=Math.min(session.current||0,quizData(index).length-1),q=effectiveQuestion(index,qi);
  const visual=q.special==="segment-name"?'<svg viewBox="0 0 380 170"><path d="M60 75H320" stroke="#195bcc" stroke-width="7"/>'+[["أ",320],["ج",190],["ب",60]].map(([n,x])=>'<circle cx="'+x+'" cy="75" r="10" fill="#173b85"/><text x="'+x+'" y="120" text-anchor="middle" font-size="26">'+n+'</text>').join("")+'</svg>':q.shape?shapeDiagram(q.shape):q.visual||"";
- return page("أختبر فهمي",'<section class="panel" data-test="'+index+'" data-question="'+qi+'"><span class="tag">السؤال '+number.format(qi+1)+' من '+number.format(quizData(index).length)+'</span><div class="mini-progress">'+quizData(index).map((_,i)=>'<span class="'+(i===qi?"active":"")+'">'+number.format(i+1)+'</span>').join("")+'</div><div class="spoken-text"><h2>'+q.prompt+'</h2>'+mListen(q.prompt)+'</div>'+visual+'<div class="quiz-options">'+q.choices.map(([v,label])=>'<button class="quiz-option" aria-pressed="false" data-m-action="test-choice" data-value="'+v+'">'+(q.diagramChoices?shapeDiagram(v):"")+'<span>'+label+'</span></button>').join("")+'</div><div class="actions"><button class="button" data-m-action="test-check">تحقّق من إجابتي</button><button class="button secondary" data-m-action="test-hint">أعطني تلميحًا</button><a class="button secondary" href="#lesson/geometry/'+index+'/explain">ارجع إلى الشرح</a></div></section>');
+ return page("أختبر فهمي",'<section class="panel" data-test="'+index+'" data-question="'+qi+'"><span class="tag">السؤال '+number.format(qi+1)+' من '+number.format(quizData(index).length)+'</span><div class="mini-progress">'+quizData(index).map((_,i)=>'<span class="'+(i===qi?"active":"")+'">'+number.format(i+1)+'</span>').join("")+'</div><div class="spoken-text"><h2>'+q.prompt+'</h2>'+(quizKey(index,qi)?'<button type="button" class="speaker-button" data-core-clip="'+quizKey(index,qi)+'-prompt" aria-label="استمع إلى السؤال" title="استمع إلى السؤال">'+speakerIcon+'</button>':mListen(q.prompt))+'</div>'+visual+'<div class="quiz-options">'+q.choices.map(([v,label])=>'<button class="quiz-option" aria-pressed="false" data-m-action="test-choice" data-value="'+v+'">'+(q.diagramChoices?shapeDiagram(v):"")+'<span>'+label+'</span></button>').join("")+'</div><div class="actions"><button class="button" data-m-action="test-check">تحقّق من إجابتي</button><button class="button secondary" data-m-action="test-hint">أعطني تلميحًا</button><a class="button secondary" href="#lesson/geometry/'+index+'/explain">ارجع إلى الشرح</a></div></section>');
 }
+document.addEventListener("core-play",e=>{if(e.target.closest?.("[data-test='0']")||(e.target.closest?.("#feedback-actions")&&document.querySelector("[data-test='0']")))quizListening=true});
 function handleTest(action,b){
  const panel=content.querySelector("[data-test]");if(!panel)return;
  const li=Number(panel.dataset.test),qi=Number(panel.dataset.question),q=effectiveQuestion(li,qi);
  if(action==="test-choice"){panel.querySelectorAll("[data-value]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
  const session=madarState.quizzes[li] ||= {current:0,answers:[]};const entry=session.answers[qi] ||= {attempts:0,solved:false,supported:false};
- if(action==="test-hint"){entry.supported=true;saveMadar();showFeedback("تلميح يساعدك",q.hint,"bird");return}
+ const qk=quizKey(li,qi);
+ if(action==="test-hint"){entry.supported=true;saveMadar();showFeedback("تلميح يساعدك",q.hint,"bird");quizDialog(qk&&qk+"-hint-bird");return}
  const selected=panel.querySelector('[aria-pressed=true][data-value]');
- if(!selected){message("اختر إجابة أولًا.");return}
- if(entry.solved){showFeedback("أجبت عن السؤال",entry.explanation,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);return}
+ if(!selected){message("اختر إجابة أولًا.");if(li===0)quizSay("l01-quiz-choose-first");return}
+ if(entry.solved){showFeedback("أجبت عن السؤال",entry.explanation,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);quizDialog(qk&&qk+"-explain");return}
  const correct=selected.dataset.value===q.answer;entry.attempts++;entry.history ||= [];entry.history.push({answer:selected.textContent.trim(),correct,phase:entry.phase||"original"});entry.last=selected.textContent.trim();entry.correct=q.choices.find(c=>c[0]===q.answer)[1];entry.solved=correct;entry.explanation=q.explain;entry.goal=q.goal;
  if(li===0)recordAssessment(q.goal,"m-quiz-"+qi,q.prompt,correct,entry.last,q.explain);
  saveMadar();
- if(correct)showFeedback("أحسنت! إجابتك صحيحة",q.explain,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);
+ if(correct){showFeedback("أحسنت! إجابتك صحيحة",q.explain,"teacher",[{label:qi<quizData(li).length-1?"السؤال التالي":"شاهد إنجازك",run:()=>advanceTest(li,qi)}]);quizDialog(qk&&qk+"-explain")}
  else if(entry.attempts>=2){
    entry.supported=true;saveMadar();
-   showFeedback("نراجع الفكرة معًا",q.explain+" ثم جرّب سؤالًا مشابهًا.","teacher",[{label:"جرّب سؤالًا مشابهًا",run:()=>{entry.phase="alternate";saveMadar();render(true)}},{label:"أراجع الشرح",run:()=>location.hash="#lesson/geometry/"+li+"/explain"}]);
- }else showFeedback("لنحاول مرة أخرى",q.hint,"teacher");
+   showFeedback("نراجع الفكرة معًا",q.explain+" ثم جرّب سؤالًا مشابهًا.","teacher",[{label:"جرّب سؤالًا مشابهًا",run:()=>{entry.phase="alternate";saveMadar();render(true);quizSay(quizKey(li,qi)&&quizKey(li,qi)+"-prompt")}},{label:"أراجع الشرح",run:()=>location.hash="#lesson/geometry/"+li+"/explain"}]);quizDialog(qk&&qk+"-explain","l01-quiz-try-similar");
+ }else{showFeedback("لنحاول مرة أخرى",q.hint,"teacher");quizDialog(qk&&qk+"-hint-teacher")}
 }
 function advanceTest(li,qi){
  const session=madarState.quizzes[li];session.current=Math.min(qi+1,quizData(li).length-1);saveMadar();
  if(qi===quizData(li).length-1){saveMadar();location.hash="#results/"+li}
- else render(true);
+ else{render(true);quizSay(quizKey(li,qi+1)&&quizKey(li,qi+1)+"-prompt")}
 }
+let quizListening=false;
+function quizKey(li,qi){if(li!==0)return "";const e=madarState.quizzes[0]?.answers?.[qi];return "l01-quiz-"+(e?.phase==="alternate"?"alt":"q")+(qi+1)}
+function quizSay(key,next){const c=globalThis.MadarCoreAudio;if(quizListening&&key&&c?.has(key))c.play(key,next)}
+function quizDialog(key,next){const b=globalThis.document?.querySelector("#feedback-actions .speaker-button"),c=globalThis.MadarCoreAudio;if(b&&key&&c?.has(key)){b.dataset.coreClip=key;if(next)b.dataset.coreFollow=next;b.disabled=false;b.title="استمع إلى الرسالة"}quizSay(key,next)}
 function starKind(entries){if(!entries.length||entries.some(e=>!e.solved))return "pending";if(entries.some(e=>e.supported||e.attempts>2))return "support";return entries.every(e=>e.attempts===1)?"first":"retry"}
 function celebrationStar(kind='pending'){
  const color=kind==='retry'?'#21a46b':kind==='pending'?'#b7c5d5':kind==='support'?'#71a6d6':'#ffc526';
