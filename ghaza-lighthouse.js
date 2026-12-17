@@ -109,7 +109,11 @@ function saved(){const s=madarState.labs?.[KEY];return {round:Math.max(0,Math.mi
 function save(state){madarState.labs=madarState.labs||{};madarState.labs[KEY]={round:state.round,names:state.names,done:state.done};saveMadar()}
 
 let clips={};fetch(AUDIO).then(r=>r.ok?r.json():{}).then(d=>{clips=d.clips||{}}).catch(()=>{});
-function listen(key){const c=clips[key];if(!(c?.available===true&&/^assets\/audio\/[\w-]+\.mp3$/.test(c.file)&&preferences.sound))return;stopAudio();const a=new Audio(c.file);a.play().catch(()=>{})}
+const coreKey=k=>'l01-lighthouse-'+k+(/hint/.test(k)?'-bird':'-teacher');
+let listening=false;
+function corePlay(key){const c=window.MadarCoreAudio,f=coreKey(key);if(!c?.has(f))return false;c.play(f);return true}
+function say(key){if(listening&&key)corePlay(key)}
+function listen(key){if(corePlay(key)){listening=true;return}const c=clips[key];if(!(c?.available===true&&/^assets\/audio\/[\w-]+\.mp3$/.test(c.file)&&preferences.sound))return;stopAudio();const a=new Audio(c.file);a.play().catch(()=>{})}
 
 /* ---------- الواجهة ---------- */
 const trophyLabel=c=>c==='girl'?'المستكشفة تحمل كأس الإنجاز':'المستكشف يحمل كأس الإنجاز';
@@ -117,23 +121,24 @@ let refresh=()=>{},activeScene=null;
 const prevMotion=window.madarSceneMotion;window.madarSceneMotion=v=>{prevMotion?.(v);activeScene?.setVisible(v)};
 function mount(root){
  let state=saved();if(state.done)state.round=3;
- let phase='aim',letters=[],scene=null,taskKey='';
+ let phase='aim',letters=[],scene=null,taskKey='',fbKey='';listening=false;
  const companion=()=>preferences.companion==='girl'?'girl':'boy';
  function shell(){
   root.innerHTML='<article class="angle-picture-story gl-game"><div class="story-heading"><div><span class="story-kicker">التطبيق · محاكاة الميناء</span><h2 tabindex="-1">منارة ميناء غزة</h2></div><span class="story-counter" data-gl-round></span></div>'+
-  '<div class="gl-task"><p class="gl-instruction" data-gl-instruction></p><button type="button" class="button secondary gl-listen" data-gl-listen>استمع</button></div>'+
+  '<div class="gl-task"><p class="gl-instruction" data-gl-instruction></p><button type="button" class="button secondary gl-listen" data-gl-listen data-core-managed="1">استمع</button></div>'+
   '<div class="gl-stage"><canvas tabindex="0" aria-label="مشهد ميناء غزة: منارة يخرج منها ضوء، وقوارب في البحر"></canvas></div>'+
-  '<div class="gl-controls" data-gl-controls></div><p class="gl-feedback" data-gl-feedback aria-live="polite"></p>'+
+  '<div class="gl-controls" data-gl-controls></div><div class="gl-feedback-row"><p class="gl-feedback" data-gl-feedback aria-live="polite"></p><button type="button" class="speaker-button" data-gl-fb-listen data-core-managed="1" aria-label="استمع إلى الرسالة" title="استمع إلى الرسالة" hidden>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button></div>'+
   '<div class="actions gl-actions"><button type="button" class="button secondary" data-gl-hint>أعطني تلميحًا</button></div></article>';
   scene=new Scene(root.querySelector('canvas'),onAim);
   root.querySelector('[data-gl-hint]').onclick=hint;
   root.querySelector('[data-gl-listen]').onclick=()=>listen(taskKey);
+  root.querySelector('[data-gl-fb-listen]').onclick=()=>listen(fbKey);
   activeScene=scene;
   scene.loop();
  }
  const $=s=>root.querySelector(s);
- function task(key){taskKey=key;$('[data-gl-instruction]').textContent=T[key]}
- function feedback(text,kind='warn'){const f=$('[data-gl-feedback]');f.textContent=text;f.className='gl-feedback '+(text?kind:'')}
+ function task(key){taskKey=key;$('[data-gl-instruction]').textContent=T[key];say(key)}
+ function feedback(key,kind='warn'){const f=$('[data-gl-feedback]'),b=$('[data-gl-fb-listen]');fbKey=key;f.textContent=key?T[key]:'';f.className='gl-feedback '+(key?kind:'');if(b)b.hidden=!(key&&window.MadarCoreAudio?.has(coreKey(key)));say(key)}
  function startRound(i){
   if(!$('.gl-stage'))shell();
   state.round=i;phase=i===2?'explore':'aim';letters=[];if(i!==1)state.names=[];feedback('');
@@ -154,12 +159,12 @@ function mount(root){
  }
  function check(){
   const r=state.round+1,name=letters.join(' ');letters=[];
-  if(r===1){if(name==='أ ب'){feedback('');success('r1-correct')}else{scene.glow();feedback(T['r1-wrong']);naming()}return}
+  if(r===1){if(name==='أ ب'){feedback('');success('r1-correct')}else{scene.glow();feedback('r1-wrong');naming()}return}
   if(name==='أ ب'||name==='أ ج'){
-   if(state.names.includes(name)){feedback(T['r2-again'],'info');naming();return}
+   if(state.names.includes(name)){feedback('r2-again','info');naming();return}
    state.names.push(name);save(state);
-   if(state.names.length===2){feedback('');naming();success('r2-correct')}else{feedback(T['r2-first'],'info');naming()}
-  }else{scene.glow();feedback(T['r2-wrong']);naming()}
+   if(state.names.length===2){feedback('');naming();success('r2-correct')}else{feedback('r2-first','info');naming()}
+  }else{scene.glow();feedback('r2-wrong');naming()}
  }
  function round3(){
   task(phase==='quiz'?'r3-quiz':'r3-explore');
@@ -167,19 +172,21 @@ function mount(root){
   $('[data-gl-controls]').innerHTML='<div class="gl-modes" role="group" aria-label="امتداد الضوء"><button type="button" class="button secondary gl-mode" data-gl-mode="ray" aria-pressed="'+(m==='ray')+'">أضئ في اتجاه واحد</button><button type="button" class="button secondary gl-mode" data-gl-mode="line" aria-pressed="'+(m==='line')+'">أضئ في اتجاهين</button></div>'+
    (phase==='quiz'?'<div class="gl-quiz" role="group" aria-label="'+T['r3-quiz']+'"><button type="button" class="button secondary gl-choice" data-gl-choice="one"><span class="gl-glyph" aria-hidden="true">●⟵</span> نقطة بداية وسهم واحد</button><button type="button" class="button secondary gl-choice" data-gl-choice="two"><span class="gl-glyph" aria-hidden="true">⟵⟶</span> سهمان متعاكسان</button></div>':'');
   root.querySelectorAll('[data-gl-mode]').forEach(b=>b.onclick=()=>{scene.setMode(b.dataset.glMode);if(b.dataset.glMode==='line')phase='quiz';feedback('');round3()});
-  root.querySelectorAll('[data-gl-choice]').forEach(b=>b.onclick=()=>{if(b.dataset.glChoice==='two'){feedback('');success('r3-correct',true)}else feedback(T['r3-wrong'])});
+  root.querySelectorAll('[data-gl-choice]').forEach(b=>b.onclick=()=>{if(b.dataset.glChoice==='two'){feedback('');success('r3-correct',true)}else feedback('r3-wrong')});
  }
  function success(key,last=false){
   showFeedback('إجابتك صحيحة',T[key],'teacher',[{label:last?'أكمل المهمة':'الجولة التالية',primary:true,run:()=>{if(last){state.round=3;state.done=true;state.names=[];save(state);end()}else{state.round++;save(state);startRound(state.round)}}}]);
+  dialogAudio(key);
  }
- function hint(){const r=state.round+1;const key=r===3?'r3-hint':'r'+r+(phase==='name'?'-hint-name':'-hint-aim');showFeedback('تلميح يساعدك',T[key],'bird')}
+ function dialogAudio(key){const b=document.querySelector('#feedback-actions .speaker-button');if(b&&window.MadarCoreAudio?.has(coreKey(key))){b.dataset.coreClip=coreKey(key);b.disabled=false;b.title='استمع إلى الرسالة';b.addEventListener('click',()=>{listening=true},{capture:true,once:true})}say(key)}
+ function hint(){const r=state.round+1;const key=r===3?'r3-hint':'r'+r+(phase==='name'?'-hint-name':'-hint-aim');showFeedback('تلميح يساعدك',T[key],'bird');dialogAudio(key)}
  function end(){
   scene=null;activeScene=null;taskKey='end';const c=companion();
   root.innerHTML='<article class="angle-picture-story gl-game gl-end"><div class="gl-end-art gl-trophy-'+c+'" role="img" aria-label="'+trophyLabel(c)+'"></div>'+
-   '<div class="gl-end-text"><h2 tabindex="-1">أحسنت! أضأت ميناء غزة</h2><p>'+esc(T.end.replace(/^أحسنت! أضأت ميناء غزة\. /,''))+'</p><div class="actions"><button type="button" class="button" data-gl-test>انتقل إلى أختبر فهمي</button><button type="button" class="button secondary" data-gl-replay>ألعب مرة أخرى</button><button type="button" class="button secondary gl-listen" data-gl-listen>استمع</button></div></div></article>';
+   '<div class="gl-end-text"><h2 tabindex="-1">أحسنت! أضأت ميناء غزة</h2><p>'+esc(T.end.replace(/^أحسنت! أضأت ميناء غزة\. /,''))+'</p><div class="actions"><button type="button" class="button" data-gl-test>انتقل إلى أختبر فهمي</button><button type="button" class="button secondary" data-gl-replay>ألعب مرة أخرى</button><button type="button" class="button secondary gl-listen" data-gl-listen data-core-managed="1">استمع</button></div></div></article>';
   $('[data-gl-test]').onclick=()=>{location.hash='#test/0'};
   $('[data-gl-replay]').onclick=()=>{state={round:0,names:[],done:true};startRound(0)};
-  $('[data-gl-listen]').onclick=()=>listen('end');
+  $('[data-gl-listen]').onclick=()=>listen('end');say('end');
  }
  refresh=()=>{const art=root.querySelector('.gl-end-art');if(art){const c=companion();art.className='gl-end-art gl-trophy-'+c;art.setAttribute('aria-label',trophyLabel(c))}scene?.draw()};
  if(state.done&&state.round===3)end();else startRound(state.round);
