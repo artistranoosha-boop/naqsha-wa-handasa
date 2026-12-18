@@ -126,7 +126,7 @@
       "file": "assets/audio/mastery-l3-v1-q1-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "للنافذة المستطيلة ضلع علوي طوله ٦ وحدات. ما طول السفلي المقابل؟ ١: ٣ وحدات. ٢: ٦ وحدات. ٣: ١٢ وحدة"
+      "text": "للنافذة المستطيلة ضلع علوي طوله ٦ وحدات. ما طول الضلع السفلي المقابل؟ ١: ٣ وحدات. ٢: ٦ وحدات. ٣: ١٢ وحدة"
     },
     "mastery-l3-v1-q2": {
       "file": "assets/audio/mastery-l3-v1-q2-teacher.mp3",
@@ -252,13 +252,13 @@
       "file": "assets/audio/mastery-l5-v1-q2-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "فتحة الباب أوسع من القائمة وأقل من المستقيمة. ما نوعها؟ ١: حادّة. ٢: منفرجة. ٣: قائمة"
+      "text": "فتحة الباب أوسع من القائمة وأصغر من المستقيمة. ما نوعها؟ ١: حادّة. ٢: منفرجة. ٣: قائمة"
     },
     "mastery-l5-v1-q3": {
       "file": "assets/audio/mastery-l5-v1-q3-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "زخرفة مربّعة، طول ضلع منها ٥ وحدات. طول ضلعها الآخر؟ ١: ١٠ وحدات. ٢: ٥ وحدات. ٣: ٣ وحدات"
+      "text": "زخرفة مربّعة، طول ضلع منها ٥ وحدات. ما طول ضلع آخر منها؟ ١: ١٠ وحدات. ٢: ٥ وحدات. ٣: ٣ وحدات"
     },
     "mastery-l5-v1-q4": {
       "file": "assets/audio/mastery-l5-v1-q4-teacher.mp3",
@@ -270,7 +270,7 @@
       "file": "assets/audio/mastery-l5-v1-q5-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "قائمتا نافذة مستطيلة متقابلتان. إحداهما ٤ وحدات. ما طول الأخرى؟ ١: ٤ وحدات. ٢: ٨ وحدات. ٣: وحدتان"
+      "text": "ضلعان متقابلان في نافذة مستطيلة؛ طول أحدهما ٤ وحدات. ما طول الأخرى؟ ١: ٤ وحدات. ٢: ٨ وحدات. ٣: وحدتان"
     },
     "mastery-l5-v2-q1": {
       "file": "assets/audio/mastery-l5-v2-q1-teacher.mp3",
