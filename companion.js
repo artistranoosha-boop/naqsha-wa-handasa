@@ -2,13 +2,13 @@
 // One shared learning engine; only visual companion assets vary.
 const companionImageMap={
  "madar-welcome.webp":"girl-home.webp","madar-planet.webp":"girl-planet.webp","madar-planet-done.webp":"girl-planet.webp",
- "madar-help.webp":"girl-help.webp","explorers.webp":"girl-explorers.webp",
- "welcome.webp":"girl-explorers.webp","geometry-scene.webp":"girl-explorers.webp","lesson-objectives.webp":"girl-explorers.webp","lesson-phone.webp":"girl-explorers.webp",
+ "madar-help.webp":"girl-help.webp","explorers.webp":"girl-explorers-shams-sm.webp","explorers-shams-sm.webp":"girl-explorers-shams-sm.webp",
+ "welcome.webp":"girl-explorers-shams-sm.webp","welcome-shams-sm.webp":"girl-explorers-shams-sm.webp","geometry-scene.webp":"girl-explorers-shams-sm.webp","lesson-objectives.webp":"girl-explorers-shams-sm.webp","lesson-phone.webp":"girl-explorers-shams-sm.webp",
  "lesson-characters.webp":"girl-characters.webp","hands-sprite.webp":"girl-hands.webp",
  "lesson-ray-demo.webp":"girl-clock.webp","lesson-drawing.webp":"girl-drawing.webp","lesson-trophy.webp":"girl-trophy.webp"
 };
 const boyIdentityImageMap={
- "welcome.webp":"explorers.webp","geometry-scene.webp":"explorers.webp","lesson-objectives.webp":"explorers.webp","lesson-phone.webp":"explorers.webp",
+ "welcome.webp":"explorers-shams-sm.webp","welcome-shams-sm.webp":"explorers-shams-sm.webp","geometry-scene.webp":"explorers-shams-sm.webp","lesson-objectives.webp":"explorers-shams-sm.webp","lesson-phone.webp":"explorers-shams-sm.webp",
  "lesson-characters.webp":"boy-characters.webp",
  "lesson-ray-demo.webp":"boy-clock.webp",
  "lesson-drawing.webp":"boy-drawing.webp",
@@ -69,7 +69,7 @@ window.madarAfterRender=()=>{
  beforeCompanionRender?.();
  if(/^#(?:results|progress)/.test(location.hash)){
   const panel=content.querySelector("section.panel");
-  if(panel&&!panel.querySelector(".companion-trophy")){const art=document.createElement("img");art.className="companion-trophy";art.src="assets/lesson-trophy.webp";art.alt="رفيق المغامرة يحمل كأس الإنجاز";panel.prepend(art)}
+  if(panel&&!panel.querySelector(".companion-trophy")){const art=document.createElement("img");art.loading="lazy";art.className="companion-trophy";art.src="assets/lesson-trophy.webp";art.alt="رفيق المغامرة يحمل كأس الإنجاز";panel.prepend(art)}
  }
  syncCompanionAssets();
 };

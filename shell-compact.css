@@ -1,0 +1,41 @@
+/* Compact sticky bars on phones (narrow screens, or «هاتف» in تعلّمي بطريقتي).
+   Same brand, links, colours and buttons, arranged in two short rows so the
+   activity keeps most of the screen. Loaded last; edits no earlier rule. */
+html{scroll-padding-top:calc(var(--header-height,96px) + 12px)}
+@media (max-width:700px){
+ body.experience-v3>header{flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 10px 4px;max-width:none;margin:0}
+ body.experience-v3>header .brand{flex:1 1 auto;min-width:0;gap:8px;font-size:1rem;line-height:1.35}
+ body.experience-v3>header .brand small{font-size:.72rem;line-height:1.4;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.experience-v3>header .h-brand-orb.orb{width:42px;height:42px}
+ body.experience-v3>header #preferences-open{order:2;margin-inline-start:auto;min-height:44px;padding:6px 14px;font-size:.9rem}
+ body.experience-v3>header nav{order:3;width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 2px}
+ body.experience-v3>header nav::-webkit-scrollbar{display:none}
+ body.experience-v3>header nav a{flex:none;min-height:44px;padding:4px 9px;font-size:.88rem}
+ body.experience-v3>header nav .h-shams-profile-open{flex:none;min-height:44px;padding:2px 9px;font-size:.88rem}
+ body.experience-v3 .stage-nav{padding:5px 6px;gap:4px;border-radius:16px}
+ body.experience-v3 .stage-nav a{min-height:44px;display:inline-flex;align-items:center;padding:4px 11px}
+}
+body.experience-v3[data-device=phone]>header{flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 10px 4px}
+body.experience-v3[data-device=phone]>header .brand{flex:1 1 auto;min-width:0;gap:8px;font-size:1rem;line-height:1.35}
+body.experience-v3[data-device=phone]>header .brand small{font-size:.72rem;line-height:1.4;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.experience-v3[data-device=phone]>header .h-brand-orb.orb{width:42px;height:42px}
+body.experience-v3[data-device=phone]>header #preferences-open{order:2;margin-inline-start:auto;min-height:44px;padding:6px 14px;font-size:.9rem}
+body.experience-v3[data-device=phone]>header nav{order:3;width:100%;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 2px}
+body.experience-v3[data-device=phone]>header nav::-webkit-scrollbar{display:none}
+body.experience-v3[data-device=phone]>header nav a{flex:none;min-height:44px;padding:4px 9px;font-size:.88rem}
+body.experience-v3[data-device=phone]>header nav .h-shams-profile-open{flex:none;min-height:44px;padding:2px 9px;font-size:.88rem}
+body.experience-v3[data-device=phone] .stage-nav{padding:5px 6px;gap:4px;border-radius:16px}
+body.experience-v3[data-device=phone] .stage-nav a{min-height:44px;display:inline-flex;align-items:center;padding:4px 11px}
+/* Sideways bars: fade the end that still hides links (set by scroll-shell.js). */
+body.experience-v3>header nav.has-more,body.experience-v3 .stage-nav.has-more{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 40px);mask-image:linear-gradient(to right,transparent 0,#000 40px)}
+@media (max-width:700px){
+ body.experience-v3>header .brand{flex:1 1 0}
+ body.experience-v3>header .brand>span:last-child{min-width:0;overflow:hidden}
+}
+@media (max-width:360px){
+ body.experience-v3>header .brand small{display:none}
+ body.experience-v3>header #preferences-open{padding:6px 10px;font-size:.82rem}
+ body.experience-v3>header .h-brand-orb.orb{width:36px;height:36px}
+}
+body.experience-v3[data-device=phone]>header .brand{flex:1 1 0}
+body.experience-v3[data-device=phone]>header .brand>span:last-child{min-width:0;overflow:hidden}

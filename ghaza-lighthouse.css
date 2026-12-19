@@ -1,0 +1,43 @@
+/* منارة ميناء غزة — كل القواعد تحت .gl-game حتى لا تمس بقية الموقع. */
+.gl-game{display:block;color:var(--v-ink)}
+.gl-game .gl-task{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.gl-game .gl-instruction{margin:0;font:700 clamp(1.1rem,2.2vw,1.35rem)/1.7 Kufi;color:var(--v-ink)}
+.gl-game .gl-listen{flex:none}
+.gl-game .gl-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:62vh;min-height:220px;border-radius:22px;overflow:hidden;border:3px solid var(--v-edge,#e4d8c5);background:#cbe3ee;box-shadow:0 8px 22px #143a5218}
+.gl-game .gl-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.gl-game .gl-stage canvas:active{cursor:grabbing}
+.gl-game .gl-stage canvas:focus-visible{outline:4px solid var(--v-accent);outline-offset:-6px}
+.gl-game .gl-controls{display:flex;flex-direction:column;align-items:center;gap:12px;margin:16px 0 4px}
+.gl-game .gl-controls:empty{display:none}
+.gl-game .gl-builder,.gl-game .gl-letters,.gl-game .gl-name-actions,.gl-game .gl-modes,.gl-game .gl-quiz,.gl-game .gl-found{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.gl-game .gl-builder{gap:16px}
+.gl-game .gl-slots{display:flex;gap:8px;padding:6px 10px;border-radius:16px;background:var(--v-soft);border:2px solid var(--v-edge,#e4d8c5)}
+.gl-game .gl-slot{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;border:2px dashed var(--v-brand);background:#fff;font:700 1.5rem Kufi;color:var(--v-brand)}
+.gl-game .gl-slot.filled{border-style:solid;color:var(--v-ink)}
+.gl-game .gl-letter{min-width:64px;min-height:56px;font-size:1.5rem}
+.gl-game .gl-name{padding:6px 14px;border-radius:12px;border:2px solid var(--v-edge,#e4d8c5);background:#fff;font:700 1.05rem Kufi;color:var(--v-ink)}
+.gl-game .gl-name.got{border-color:#8bc39b;background:#e6f4ea;color:#1f5d33}
+.gl-game .gl-mode[aria-pressed=true]{background:var(--v-brand);color:#fff;border-color:var(--v-brand)}
+.gl-game .gl-glyph{display:inline-block;direction:ltr;font-size:1.2em;margin-inline-end:6px}
+.gl-game .gl-feedback{min-height:1.8em;margin:6px 0 0;text-align:center;font:700 1.05rem/1.7 Kufi}
+.gl-game .gl-feedback.warn{color:#b5302a}
+.gl-game .gl-feedback.info{color:#2f6b45}
+.gl-game .gl-actions{justify-content:center;margin-top:6px}
+.gl-end{display:grid!important;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.gl-end .gl-end-art{width:100%;max-width:300px;justify-self:center;aspect-ratio:1;background:url(assets/heritage/help-trophy-front-v2.webp) 100% 0/200% 100% no-repeat}
+.gl-end .gl-end-art.gl-trophy-girl{background-position:0 0}
+.gl-end h2{font:700 clamp(1.7rem,3vw,2.4rem)/1.6 Kufi;margin:0 0 8px;color:var(--v-ink)}
+.gl-end p{font-size:1.15rem;line-height:1.9;margin:0 0 18px}
+@media(max-width:700px){
+ .gl-game .story-heading{flex-direction:column;align-items:flex-start;gap:8px}
+ .gl-game .story-heading .story-counter{white-space:normal}
+ .gl-game .gl-stage{aspect-ratio:4/3}
+ .gl-game .gl-task{align-items:flex-start}
+ .gl-game .gl-slot{width:50px;height:50px}
+ .gl-end{grid-template-columns:1fr;text-align:center}
+ .gl-end .gl-end-art{max-width:230px}
+ .gl-end .actions{justify-content:center}
+}
+body.large-type .gl-game .gl-instruction{font-size:clamp(1.25rem,2.6vw,1.55rem)}
+body.simple-font .gl-game .gl-instruction,body.simple-font .gl-game .gl-slot,body.simple-font .gl-end h2{font-family:inherit}
+.gl-game .gl-feedback-row{display:flex;align-items:center;justify-content:center;gap:10px}.gl-game .gl-feedback-row .gl-feedback{margin:6px 0 0}.gl-game .gl-feedback-row .speaker-button[hidden]{display:none}
