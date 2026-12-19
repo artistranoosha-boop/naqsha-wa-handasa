@@ -1,0 +1,233 @@
+{
+ "game": "اكتشف خطأ شمس",
+ "route": "#lesson/geometry/1/experiment",
+ "note": "نصوص الحوار ومعرّفاتها جاهزة للتسجيل لاحقًا؛ لم يُولَّد أي صوت. يظهر زر الاستماع تلقائيًا حين يُضاف الملف assets/audio/<id>.mp3 إلى core-audio.js.",
+ "clips": [
+  {
+   "id": "l02-shams-task-m",
+   "speaker": "الرفيق/الرفيقة",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "حرّك ركن الدفتر وتحقّق",
+   "available": false
+  },
+  {
+   "id": "l02-shams-task-f",
+   "speaker": "الرفيق/الرفيقة",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "حرّكي ركن الدفتر وتحقّقي",
+   "available": false
+  },
+  {
+   "id": "l02-shams-claim-right",
+   "speaker": "شمس",
+   "text": "هذه الزاوية قائمة!",
+   "available": false
+  },
+  {
+   "id": "l02-shams-claim-obtuse",
+   "speaker": "شمس",
+   "text": "هذه الزاوية منفرجة!",
+   "available": false
+  },
+  {
+   "id": "l02-shams-claim-long",
+   "speaker": "شمس",
+   "text": "الزاوية ذات الضلعين الأطول منفرجة!",
+   "available": false
+  },
+  {
+   "id": "l02-shams-claim-differ",
+   "speaker": "شمس",
+   "text": "هاتان الزاويتان مختلفتان في النوع!",
+   "available": false
+  },
+  {
+   "id": "l02-shams-caught-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "انتبهتَ لخطئي! ساعدني أصحّحه.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-caught-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "انتبهتِ لخطئي! ساعديني أصحّحه.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ask-type",
+   "speaker": "الرفيق/الرفيقة",
+   "text": "ما نوع هذه الزاوية؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ask-why",
+   "speaker": "الرفيق/الرفيقة",
+   "text": "لماذا أخطأ شمس؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ask-same-m",
+   "speaker": "الرفيق/الرفيقة",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "ماذا تلاحظ في الزاويتين؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ask-same-f",
+   "speaker": "الرفيق/الرفيقة",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "ماذا تلاحظين في الزاويتين؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-edges-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "ضع رأس الركن على رأس الزاوية، ثم انظر إلى الضلعين.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-edges-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "ضعي رأس الركن على رأس الزاوية، ثم انظري إلى الضلعين.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-compare-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "قارن الفتحة بركن الدفتر: أهي أوسع منه أم أضيق؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-compare-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "قارني الفتحة بركن الدفتر: أهي أوسع منه أم أضيق؟",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-side-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "طابق ضلعًا مع حافة الركن، وانظر أين يقع الضلع الآخر.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-side-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "طابقي ضلعًا مع حافة الركن، وانظري أين يقع الضلع الآخر.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-each-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "قارن كل زاوية بركن الدفتر، وانظر إلى الفتحة لا إلى الطول.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-each-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "قارني كل زاوية بركن الدفتر، وانظري إلى الفتحة لا إلى الطول.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-gap-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "لاحظ الفتحة بين الضلعين في كل زاوية.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-gap-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "لاحظي الفتحة بين الضلعين في كل زاوية.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-two-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "طابق ركن الدفتر مع كل زاوية، وقارن الفتحتين.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-two-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "طابقي ركن الدفتر مع كل زاوية، وقارني الفتحتين.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-open-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "انظر إلى الفتحة بين الضلعين، لا إلى طولهما.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-hint-open-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "انظري إلى الفتحة بين الضلعين، لا إلى طولهما.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ok-1",
+   "speaker": "شمس",
+   "text": "أحسنت! الضلعان يطابقان حافتي ركن الدفتر، فالزاوية قائمة.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ok-2",
+   "speaker": "شمس",
+   "text": "أحسنت! فتحتها أضيق من ركن الدفتر، فهي زاوية حادة.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ok-3",
+   "speaker": "شمس",
+   "text": "أحسنت! فتحة المقص أوسع من ركن الدفتر، فهي زاوية منفرجة.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ok-4",
+   "speaker": "شمس",
+   "text": "أحسنت! (أ) حادة رغم طول ضلعيها، و(ب) منفرجة رغم قصرهما. النوع تحدده الفتحة.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-ok-5",
+   "speaker": "شمس",
+   "text": "أحسنت! الفتحة نفسها، فالزاويتان حادتان مهما طال الضلعان.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-end-say-m",
+   "speaker": "شمس",
+   "for": "الرفيق (مخاطبة المذكر)",
+   "text": "رائع! صرتَ تعرف نوع الزاوية من فتحتها.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-end-say-f",
+   "speaker": "شمس",
+   "for": "الرفيقة (مخاطبة المؤنث)",
+   "text": "رائع! صرتِ تعرفين نوع الزاوية من فتحتها.",
+   "available": false
+  },
+  {
+   "id": "l02-shams-end-done",
+   "speaker": "الرفيق/الرفيقة",
+   "text": "أكملت الجولات الخمس بنجاح",
+   "available": false
+  }
+ ]
+}
