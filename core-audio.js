@@ -10,8 +10,10 @@ const icon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" f
 function companion(){try{return JSON.parse(localStorage.getItem('math-adventure.v1.madar-preferences'))?.companion==='girl'?'girl':'boy'}catch{return 'boy'}}
 function resolve(key){const pair=COMPANION[key];const file=pair?pair[companion()==='girl'?1:0]:key;return FILES.has(file)?DIR+file+'.mp3':null}
 let player=null;
-function stop(){if(player){player.pause();player=null}}
-function play(key,next,done){const src=resolve(key);if(!src){done?.();return}stop();quietOthers();try{window.speechSynthesis?.cancel()}catch{}const a=new Audio(src);player=a;let over=false;const finish=()=>{if(over)return;over=true;done?.()};if(next&&resolve(next))a.addEventListener('ended',()=>{if(player===a)play(next,'',done)},{once:true});else a.addEventListener('ended',finish,{once:true});a.addEventListener('error',finish,{once:true});a.play().catch(()=>{if(player===a)player=null;finish()})}
+// The key being spoken is announced so a page can light the line it belongs to.
+function speaking(key){document.dispatchEvent(new CustomEvent('core-speaking',{detail:key||''}))}
+function stop(){if(player){player.pause();player=null;speaking('')}}
+function play(key,next,done){const src=resolve(key);if(!src){done?.();return}stop();quietOthers();try{window.speechSynthesis?.cancel()}catch{}const a=new Audio(src);player=a;a.addEventListener('playing',()=>{if(player===a)speaking(key)});a.addEventListener('ended',()=>{if(player===a)speaking('')});let over=false;const finish=()=>{if(over)return;over=true;done?.()};if(next&&resolve(next))a.addEventListener('ended',()=>{if(player===a)play(next,'',done)},{once:true});else a.addEventListener('ended',finish,{once:true});a.addEventListener('error',finish,{once:true});a.play().catch(()=>{if(player===a)player=null;finish()})}
 function button(key,label){const b=document.createElement('button');b.type='button';b.className='speaker-button core-speaker';b.dataset.coreClip=key;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=icon;return b}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-core-clip]');if(b){e.preventDefault();e.stopPropagation();b.dispatchEvent(new CustomEvent('core-play',{bubbles:true}));play(b.dataset.coreClip,b.dataset.coreFollow||(b.dataset.coreLegacy?b.dataset.followUp:''))}},true);
 // Speaking the chosen companion's line is a direct answer to the learner's own tap.

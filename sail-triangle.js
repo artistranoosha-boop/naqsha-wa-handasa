@@ -30,6 +30,7 @@ const TX={
  end:{who:'comp',t:'هيّا نُبحر نحو اكتشاف جديد!'}
 };
 /* سطور الرفيق بصوت الطفل أو الطفلة (أزواج في core-audio.js)، وسطور شمس الموجّهة للمتعلّم بصيغتين */
+const NARRATION=new Set(['intro','guide','again','tryline','ask']);
 const clipOf=k=>'l04-sail-'+k+(typeof TX[k].t==='string'?'':(girl()?'-f':'-m'));
 
 /* ---------- الهندسة: إحداثيات داخل طبقة القارب (نفس وحدات المشهد 1672×941 قبل الإبحار) ---------- */
@@ -186,7 +187,8 @@ function mount(){
  const clearLater=()=>{timers.forEach(clearTimeout);timers=[]};
 
  /* تُشغَّل الردود على أفعال المتعلّم مرة واحدة لكل سطر؛ ويعيد سماعها بزر «استمع» */
- function say(k,done){const c=clipOf(k);const ok=root.isConnected&&onRoute()&&preferences.sound&&has(c)&&!played.has(k);if(ok){played.add(k);window.MadarCoreAudio.play(c,'',done);return true}done?.();return false}
+ /* إرشادات شمس تُقرأ تلقائيًا في «أستمع وأتابع النص» أو بعد أن يطلب الطفل الاستماع؛ ردود الفعل على أفعاله تُسمع ما دام الصوت مفعّلًا */
+ function say(k,done){const c=clipOf(k);const ok=root.isConnected&&onRoute()&&preferences.sound&&has(c)&&!played.has(k)&&(!NARRATION.has(k)||listening||preferences.reading==='listen'||window.QuietSpeakers?.listening());if(ok){played.add(k);window.MadarCoreAudio.play(c,'',done);return true}done?.();return false}
  function speaker(k){const c=clipOf(k);return '<button type="button" class="speaker-button" data-core-clip="'+c+'" data-core-managed="1" aria-label="استمع" title="استمع"'+(has(c)?'':' hidden')+'>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button>'}
  function setMood(m){$('.sl-shams').dataset.mood=m}
  function act(a){const c=$('[data-comp]');c.dataset.act='';void c.offsetWidth;c.dataset.act=a;later(()=>{if(c.dataset.act===a&&a!=='trophy')c.dataset.act=''},1900)}
@@ -395,7 +397,7 @@ function mount(){
  else if(st.seenTriangle){ui={phase:'explore',bubble:st.seenDifferent?'tryline':'again'};C=st.last?{...st.last}:{...st.first};full=isTriangle(C)?1:0}
  else ui={phase:'intro',bubble:'intro'};
  paint();setMood(ui.phase==='end'?'happy':'say');later(()=>{if($('.sl-shams').dataset.mood==='say')setMood('idle')},1800);
- if(preferences.reading==='listen'&&ui.phase==='intro')say('intro');
+ if(ui.phase==='intro')say('intro');
 }
 
 /* ---------- المسار والربط بالموقع ---------- */

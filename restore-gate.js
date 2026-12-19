@@ -219,7 +219,7 @@ function mount(){
 
  function startTask(){selected=null;tried=new Set();order=st.step<4?shuffle(TASKS[st.step].options):[];ui={phase:st.step>=4?(st.opened?'end':'ready'):'task',bubble:st.step>=4?(st.opened?'end':'open'):'task-'+TASKS[st.step].id}}
  /* تُشغَّل الردود على فعل المتعلّم تلقائيًا إن كان الصوت مفعّلًا؛ وتُقرأ المهام تلقائيًا بعد فعله أو عند اختيار «أستمع» */
- function say(k,reply,done){const c=clipOf(k);if(root.isConnected&&onRoute()&&(reply?preferences.sound:(listening||preferences.reading==='listen'))&&has(c)){window.MadarCoreAudio.play(c,'',done);return true}done?.();return false}
+ function say(k,reply,done){const c=clipOf(k);if(root.isConnected&&onRoute()&&(reply?preferences.sound:(listening||preferences.reading==='listen'||(preferences.sound&&window.QuietSpeakers?.listening())))&&has(c)){window.MadarCoreAudio.play(c,'',done);return true}done?.();return false}
  function speaker(k){const c=clipOf(k);return '<button type="button" class="speaker-button" data-core-clip="'+c+'" data-core-managed="1" aria-label="استمع" title="استمع"'+(has(c)?'':' hidden')+'>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button>'}
  function setMood(m){$('.rg-shams').dataset.mood=m}
  function act(a){const c=$('[data-comp]');c.dataset.act='';void c.offsetWidth;c.dataset.act=a;later(()=>{if(c.dataset.act===a&&a!=='trophy')c.dataset.act=''},1900)}
