@@ -1,0 +1,182 @@
+/* «رمّم بوابة التراث»: نشاط التطبيق في الدرس الخامس. كل المحددات تحت .rg */
+.rg{--rg-ink:var(--v-ink,#142e54);--rg-brand:var(--v-brand,#1764cf);--rg-accent:var(--v-accent,#d9731c);--rg-edge:var(--v-edge,#bfd6f1);direction:rtl;color:var(--rg-ink);max-width:1400px;margin:0 auto;padding:6px 4px 14px}
+.rg *{box-sizing:border-box}
+.rg [hidden]{display:none!important}
+.rg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px 8px}
+.rg-head h2{margin:0;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.3}
+.rg-kicker{display:block;font-size:.9rem;font-weight:700;color:var(--rg-brand)}
+.rg-stars{display:flex;gap:4px}
+.rg-star{width:clamp(30px,3.4vw,44px);height:clamp(30px,3.4vw,44px);display:block}
+.rg-star path{fill:#fff6d6;stroke:#c48a0d;stroke-width:2.2;stroke-linejoin:round;transition:fill .4s}
+.rg-star.lit path{fill:#ffc832;stroke:#c08000}
+.rg-star.lit{filter:drop-shadow(0 0 5px #ffd54a)}
+.rg-star.glow{animation:rg-star 1.1s ease-out}
+@keyframes rg-star{0%{transform:scale(.6) rotate(-25deg)}55%{transform:scale(1.25) rotate(6deg);filter:drop-shadow(0 0 14px #ffe27a)}100%{transform:none}}
+
+/* المشهد: SVG واحد بإحداثيات الخلفية 1672×941 */
+.rg-stage{position:relative;container-type:inline-size;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px #5b3a1530;background:#ecd9b8}
+.rg-scene{position:relative}
+.rg-svg{display:block;width:100%;height:auto;aspect-ratio:1672/941;user-select:none;-webkit-user-select:none}
+.rg-stage[data-phone] .rg-svg{aspect-ratio:900/690}
+
+/* الباب الخشبي: درفتان تنفتحان على فناء البيت */
+.rg-leaf{transform-box:view-box;transition:transform 2.4s cubic-bezier(.45,.05,.25,1)}
+.rg-leaf-l{transform-origin:657px 450px}
+.rg-leaf-r{transform-origin:978px 450px}
+.rg-leaf-shade{opacity:0;transition:opacity 2.4s}
+.rg-sunlight{opacity:0;transition:opacity 2s 1s}
+.rg-open .rg-leaf-l{transform:scaleX(.14) skewY(-7deg)}
+.rg-open .rg-leaf-r{transform:scaleX(.14) skewY(7deg)}
+.rg-open .rg-leaf-shade,.rg-open .rg-sunlight{opacity:1}
+
+/* العلم: يرتفع على السارية فوق البوابة */
+.rg-flag{opacity:0;transition:opacity .6s .9s}
+.rg-pole{stroke:#7a5a26;stroke-width:5;stroke-linecap:round}
+.rg-cloth{transform:translateY(134px);transition:transform 2.2s cubic-bezier(.3,.6,.25,1) 1.1s}
+.rg-cloth image{transform-box:fill-box;transform-origin:0 50%}
+.rg-open .rg-flag{opacity:1}
+.rg-open .rg-cloth{transform:none}
+.rg-open .rg-cloth image{animation:rg-wave 2.6s ease-in-out 3.2s 3}
+@keyframes rg-wave{50%{transform:skewY(-3deg) scaleX(.96)}}
+
+/* المواضع والقطع المثبّتة */
+.rg-slot{outline:none;cursor:pointer}
+.rg-slot:not(.current){pointer-events:none}
+.rg-slot-hit{fill:transparent;stroke:transparent;stroke-width:40}
+.rg-slot-glow{fill:none;stroke:transparent;stroke-width:5;stroke-linejoin:round}
+.rg-slot.current .rg-slot-glow{stroke:#ffe27a;stroke-dasharray:14 9;filter:drop-shadow(0 0 6px #fff3b0);animation:rg-pulse 1.8s ease-in-out infinite}
+.rg-slot.current.armed .rg-slot-glow,.rg-slot.current.hover .rg-slot-glow{stroke:#fff;stroke-width:7;stroke-dasharray:none;filter:drop-shadow(0 0 10px #ffd84a)}
+.rg-slot.current.hover .rg-slot-glow{fill:#fff8d633}
+.rg-slot:focus-visible .rg-slot-glow{stroke:#f2a800;stroke-width:8;stroke-dasharray:none}
+@keyframes rg-pulse{50%{stroke-opacity:.35;stroke-dashoffset:23}}
+.rg-placed{opacity:0;pointer-events:none}
+.rg-placed.on{opacity:1}
+.rg-placed image{filter:drop-shadow(0 2px 2px #3b22084d)}
+.rg-placed.settle{transform-box:fill-box;transform-origin:50% 50%;animation:rg-settle .55s cubic-bezier(.2,1.5,.5,1)}
+@keyframes rg-settle{0%{transform:scale(1.07)}45%{transform:scale(.97)}100%{transform:none}}
+.rg-scene-note{animation:rg-fade .5s ease-out both}
+.rg-open .rg-scene-note{opacity:0;transition:opacity .6s}
+
+/* رسوم التوضيح على القطع وفي المشهد */
+.rg svg .rg-rm{fill:none;stroke:var(--rg-brand);stroke-width:3;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.rg svg .rg-tick{stroke:#b3261e;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #fff)}
+.rg svg .rg-arc{fill:none;stroke:#b3261e;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #fff)}
+.rg svg .rg-long{stroke:var(--rg-accent);stroke-width:5;stroke-linecap:round;opacity:.9}
+.rg svg .rg-side{stroke:var(--rg-accent);stroke-width:4;stroke-linecap:round;opacity:.85}
+.rg svg .rg-dot{fill:var(--rg-brand);stroke:#fff;stroke-width:1.5}
+.rg svg .rg-num circle{fill:#fff;stroke:var(--rg-brand);stroke-width:1.6}
+.rg svg .rg-num text{fill:var(--rg-ink);font-weight:900;font-family:inherit}
+.rg svg .rg-paper-sheet{fill:#fffdf3;fill-opacity:.42;stroke:none}
+.rg svg .rg-paper-edge{fill:none;stroke:#1f3f8f;stroke-width:2.6;stroke-dasharray:6 4}
+.rg svg .rg-paper-rule{stroke:#7fb0da;stroke-width:1.4;opacity:.8}
+.rg-note .rg-rm,.rg-note .rg-tick,.rg-note .rg-arc{stroke-width:7}
+.rg-note .rg-long{stroke-width:11}.rg-note .rg-side{stroke-width:9}
+.rg-note .rg-paper-edge{stroke-width:5;stroke-dasharray:12 8}
+.rg-note .rg-num circle{stroke-width:3}
+.rg-note{overflow:visible;animation:rg-fade .4s ease-out both}
+@keyframes rg-fade{from{opacity:0}to{opacity:1}}
+
+/* الشخصيات وفقاعة الحوار */
+.rg-cast{position:absolute;inset:0;pointer-events:none}
+.rg-shams-wrap{position:absolute;left:1.2%;top:2.4%;width:24%}
+.rg-bubble{position:relative;padding:.6em .8em;background:#fffaf0;border:2px solid #cbb9e4;border-radius:1.6em;box-shadow:0 6px 16px #5a3c1a2e;font-size:clamp(14px,1.45cqw,24px);font-weight:900;line-height:1.55;text-align:center;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.35em}
+.rg-bubble:after{content:"";position:absolute;bottom:-17px;left:22%;width:24px;height:20px;background:#fffaf0;border-left:2px solid #cbb9e4;border-bottom:2px solid #cbb9e4;transform:skewX(32deg);border-bottom-left-radius:4px}
+.rg-bubble p,.rg-comp-say p{margin:0}
+.rg-bubble.say,.rg-comp-say.say{animation:rg-say .45s ease-out}
+@keyframes rg-say{from{opacity:.2;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.rg-bubble .speaker-button,.rg-comp-say .speaker-button{flex:0 0 auto;width:1.9em;height:1.9em;min-height:0;padding:0;font-size:.7em}
+.rg-shams{width:52%;aspect-ratio:1;margin:.6em 0 0 4%;background:url(assets/heritage/shams-wings.webp) 100% 0/300% 100% no-repeat;filter:drop-shadow(0 6px 5px #2f22463a);transform-origin:50% 70%;animation:rg-hover 4.5s ease-in-out infinite}
+.rg-shams[data-mood=think]{animation:rg-think 2.2s ease-in-out infinite}
+.rg-shams[data-mood=say]{animation:rg-flap .26s steps(1) 4,rg-hover 4.5s ease-in-out infinite}
+.rg-shams[data-mood=happy]{animation:rg-flap .24s steps(1) 8,rg-hop .9s ease-out 2}
+.rg-shams[data-mood=fly]{animation:rg-flap .2s steps(1) 14,rg-fly 2.8s ease-in-out 1}
+.rg-thought{position:absolute;left:46%;bottom:44%;display:none;gap:6px}
+.rg-shams[data-mood=think]+.rg-thought{display:flex}
+.rg-thought i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;animation:rg-dots 1.2s ease-in-out infinite}
+.rg-thought i:nth-child(2){animation-delay:.2s}.rg-thought i:nth-child(3){animation-delay:.4s}
+@keyframes rg-hover{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes rg-think{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
+@keyframes rg-flap{0%{background-position:0 0}50%{background-position:50% 0}100%{background-position:0 0}}
+@keyframes rg-hop{40%{transform:translateY(-16%) scale(1.06)}75%{transform:translateY(2%) scale(1,.97)}100%{transform:none}}
+@keyframes rg-dots{50%{transform:translateY(-5px);opacity:.6}}
+/* طيران شمس فوق البوابة نحو العلم ثم العودة */
+@keyframes rg-fly{0%{transform:none}30%{transform:translate(30cqw,-7cqw) scale(.8) rotate(-6deg)}55%{transform:translate(50cqw,-11cqw) scale(.72)}80%{transform:translate(24cqw,-3cqw) scale(.85) rotate(4deg)}100%{transform:none}}
+
+.rg-comp-wrap{position:absolute;left:83.2%;top:24%;width:16.6%}
+.rg-comp{position:relative;width:100%;aspect-ratio:2/3}
+.rg-comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #45280b40)}
+.rg-comp .rg-l-arm{transform-origin:var(--ax) var(--ay)}
+.rg-comp .rg-l-head{transform-origin:var(--hx) var(--hy)}
+.rg-comp[data-act=present] .rg-l-arm{animation:rg-present 1.5s ease-in-out}
+.rg-comp[data-act=present] .rg-l-head{animation:rg-look 1.5s ease-in-out}
+.rg-comp[data-act=ponder] .rg-l-head{animation:rg-ponder 1.6s ease-in-out}
+.rg-comp[data-act=ponder] .rg-l-arm{animation:rg-lower 1.6s ease-in-out}
+.rg-comp[data-act=cheer]{animation:rg-jump .8s ease-out 2;transform-origin:50% 100%}
+.rg-comp[data-act=cheer] .rg-l-arm{animation:rg-wave-arm .8s ease-in-out 2}
+.rg-comp[data-act=cheer] .rg-l-head{animation:rg-nod .8s ease-in-out 2}
+.rg-comp[data-act=trophy]{animation:rg-jump .85s ease-out 3;transform-origin:50% 100%}
+@keyframes rg-present{35%,65%{transform:rotate(6deg)}}
+@keyframes rg-look{35%,65%{transform:rotate(-2deg)}}
+@keyframes rg-ponder{30%,70%{transform:rotate(2.2deg)}}
+@keyframes rg-lower{30%,70%{transform:rotate(-3deg)}}
+@keyframes rg-wave-arm{30%{transform:rotate(5.5deg)}65%{transform:rotate(-2deg)}}
+@keyframes rg-nod{40%{transform:rotate(-1.6deg)}75%{transform:rotate(1deg)}}
+@keyframes rg-jump{0%{transform:none}25%{transform:scale(1.01,.98)}50%{transform:translateY(-5%)}80%{transform:translateY(.4%) scale(1.01,.99)}100%{transform:none}}
+.rg-comp-say{position:absolute;right:8%;bottom:100%;width:118%;margin-bottom:.3em;padding:.5em .7em;background:#fff;border:2px solid var(--rg-edge);border-radius:1.2em;box-shadow:0 5px 14px #5a3c1a26;font-size:clamp(13px,1.25cqw,21px);font-weight:900;line-height:1.5;text-align:center;pointer-events:auto;display:flex;align-items:center;gap:.35em;justify-content:center}
+.rg-badge{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);width:120%;display:flex;flex-direction:column;align-items:center;animation:rg-badge 1.1s cubic-bezier(.2,1.25,.5,1) .3s both}
+.rg-badge svg{width:64%;height:auto;filter:drop-shadow(0 4px 6px #4a2c1040)}
+.rg-badge span{margin-top:-.2em;padding:.15em .8em;border-radius:1em;background:#b3261e;color:#fff8e6;font-weight:900;font-size:clamp(13px,1.3cqw,22px);white-space:nowrap;box-shadow:0 3px 8px #5a1a0f40}
+@keyframes rg-badge{from{opacity:0;transform:translateX(-50%) scale(.4) rotate(-14deg)}to{opacity:1;transform:translateX(-50%)}}
+
+.rg-sparks{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.rg-sparks i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0 18%,#ffd84a 32%,transparent 64%);border-radius:50%;animation:rg-spark 1.05s ease-out forwards}
+.rg-sparks i.st{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:0;background:#ffd84a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes rg-spark{from{transform:scale(.2);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.25);opacity:0}}
+
+/* صندوق الأدوات: على الأرضية أمام البوابة */
+.rg-tray{position:absolute;left:25%;right:25%;bottom:1.8%;padding:.55em .8em;background:linear-gradient(#a66a35f2,#7d4a20f2);border:3px solid #5c3412;border-radius:22px;box-shadow:inset 0 2px 0 #e0a46a,0 10px 22px #4a2a0c55;font-size:clamp(14px,1.25cqw,21px)}
+.rg-tray[data-phase=task]{padding:.5em .6em}
+.rg-tray[data-phase=opening]{visibility:hidden}
+.rg-tray.nudge{animation:rg-nudge .5s ease-in-out}
+.rg-cards{display:flex;justify-content:center;gap:4%}
+.rg-card{position:relative;flex:0 1 27%;aspect-ratio:1;margin:0;padding:3%;border:2px solid #e9c99c;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff6e4,#efd8b4);box-shadow:0 4px 0 #5c3412,0 6px 10px #0004;cursor:grab;touch-action:none;transition:transform .18s,box-shadow .18s}
+.rg-card img,.rg-card .rg-note{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none;-webkit-user-drag:none}
+.rg-card:hover{transform:translateY(-3px)}
+.rg-card[aria-pressed=true]{transform:translateY(-6px);border-color:#fff;box-shadow:0 0 0 4px #ffd84a,0 8px 0 #5c3412,0 12px 16px #0005}
+.rg-card.lifted{opacity:.35}
+.rg-card.gone{visibility:hidden}
+.rg-card.tried{background:radial-gradient(circle at 50% 40%,#fff8ee,#ead8c0)}
+.rg-card.shake{animation:rg-nudge .5s ease-in-out}
+.rg-card:focus-visible{outline:4px solid #f2a800;outline-offset:3px}
+@keyframes rg-nudge{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}100%{transform:none}}
+.rg-row{display:flex;justify-content:center;gap:.6em;flex-wrap:wrap}
+.rg-tray .button{min-height:48px;margin:0;font-size:1.05em;padding:.4em 1.3em}
+.rg-tray .button.secondary{background:#fffaf0}
+.rg-open-btn{animation:rg-call 1.6s ease-in-out 3}
+@keyframes rg-call{50%{transform:scale(1.06);box-shadow:0 0 0 6px #ffd84a88}}
+.rg-tray .button:focus-visible{outline:3px solid #f2a800;outline-offset:3px}
+.rg-flyer{position:fixed;z-index:60;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0 8px 8px #3b220866);will-change:transform}
+.rg-flyer.held{filter:drop-shadow(0 14px 12px #3b220877)}
+
+/* الأجهزة اللوحية والهاتف: الرفيق وشمس والفقاعة في صف فوق المشهد، والصندوق تحته؛ ويُقتطع المشهد حول البوابة على الهاتف */
+.rg-stage[data-stack]{overflow:visible;background:none;box-shadow:none;border-radius:0}
+.rg-stage[data-stack] .rg-scene{display:flex;flex-direction:column}
+.rg-stage[data-stack] .rg-svg{border-radius:20px;box-shadow:0 8px 22px #5b3a1530}
+.rg-stage[data-stack] .rg-cast{order:-1;position:relative;display:grid;grid-template-columns:min(20%,150px) 1fr min(17%,124px);align-items:end;gap:4px;margin-bottom:6px}
+.rg-stage[data-stack] .rg-shams-wrap{position:static;width:auto;display:contents}
+.rg-stage[data-stack] .rg-bubble{grid-column:2;grid-row:1;margin:0 0 8px;font-size:15px;padding:.5em .65em;border-radius:1.1em}
+.rg-stage[data-stack] .rg-bubble:after{left:-13px;bottom:16px;width:18px;height:16px;transform:skewY(-30deg)}
+.rg-stage[data-stack] .rg-shams{grid-column:3;grid-row:1;width:100%;margin:0 0 6px}
+.rg-stage[data-stack] .rg-thought{display:none!important}
+.rg-stage[data-stack] .rg-comp-wrap{position:relative;left:auto;top:auto;width:100%;grid-column:1;grid-row:1}
+.rg-stage[data-stack] .rg-comp-say{position:absolute;right:auto;left:0;bottom:100%;width:min(72vw,260px);font-size:14px;z-index:2}
+.rg-stage[data-stack] .rg-badge span{font-size:12px}
+.rg-stage[data-stack] .rg-tray{position:static;margin:8px 0 0;font-size:15px;border-radius:18px}
+.rg-stage[data-stack] .rg-card{flex-basis:30%;max-width:170px;border-radius:14px}
+.rg-stage[data-stack] .rg-shams[data-mood=fly]{animation:rg-flap .2s steps(1) 14,rg-hop .9s ease-out 3}
+
+/* الحركة من «تعلّمي بطريقتي» */
+body[data-motion=off] .rg *,body[data-motion=off] .rg,body.h-motion-off .rg *{animation:none!important;transition:none!important}
+body[data-motion=reduced] .rg *,body.reduce-motion .rg *{animation-iteration-count:1!important}
+body[data-motion=reduced] .rg-shams,body.reduce-motion .rg-shams,body[data-motion=reduced] .rg-thought i,body.reduce-motion .rg-thought i,body[data-motion=reduced] .rg-slot-glow,body.reduce-motion .rg-slot-glow{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rg *,.rg{animation:none!important;transition:none!important}}
