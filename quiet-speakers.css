@@ -1,17 +1,17 @@
-/* أزرار «استمع» الهادئة في الأنشطة التفاعلية الأربعة: أبحر بمثلثك، رمّم بوابة التراث، اكتشف خطأ شمس، مفاتيح البلدة القديمة.
-   «أقرأ بنفسي»: رمز سمّاعة صغير بلا إطار، ومساحة اللمس تبقى ٤٦ بكسل.
-   لمس الفقاعة نفسها يقرأ جملتها في الوضعين.
-   وضع الاستماع («أستمع وأتابع النص» أو بعد أول طلب استماع في النشاط): يختفي الرمز داخل فقاعات الكلام، وتصير الفقاعة نفسها زر الإعادة، وتتوهّج أثناء القراءة. */
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed]{position:relative;flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:5px!important;margin:0 .15em;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:var(--v-brand,#175ac5)!important;opacity:.62;transition:opacity .2s,transform .2s,background-color .2s}
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed]::after{content:"";position:absolute;inset:-8px;border-radius:50%}
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed] svg{width:19px!important;height:19px!important}
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed]:is(:hover,:focus-visible,.qs-speaking){opacity:1;transform:scale(1.15);background:color-mix(in srgb,var(--v-brand,#175ac5) 10%,transparent)!important}
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed]:focus-visible{outline:3px solid var(--v-brand,#175ac5);outline-offset:3px}
-:is(.sl,.rg,.sse,.ock-game) .speaker-button[data-core-managed][hidden]{display:none!important}
+/* أزرار «استمع» الهادئة ووضع «أستمع وأتابع النص» في الموقع كله (انظري quiet-speakers.js).
+   «أقرأ بنفسي»: رمز سمّاعة صغير بلا إطار، ومساحة اللمس تبقى ٤٦ بكسل، ولمس الجملة نفسها يقرؤها.
+   وضع الاستماع: يندمج الرمز في الجملة، وتتوهّج الجملة التي تُقرأ الآن مع موجة صوت صغيرة.
+   أزرار الاستماع التي لا تسجيل لها بعد تُخفى بدل أن تظهر معطّلة. */
+html body .speaker-button.qs-speaker{position:relative;flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:5px!important;margin:0 .15em;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:var(--v-brand,#175ac5)!important;opacity:.62;transition:opacity .2s,transform .2s,background-color .2s}
+html body .speaker-button.qs-speaker::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+html body .speaker-button.qs-speaker svg{width:19px!important;height:19px!important}
+html body .speaker-button.qs-speaker:is(:hover,:focus-visible,.qs-speaking){opacity:1;transform:scale(1.15);background:color-mix(in srgb,var(--v-brand,#175ac5) 10%,transparent)!important}
+html body .speaker-button.qs-speaker:focus-visible{outline:3px solid var(--v-brand,#175ac5);outline-offset:3px}
+html body .speaker-button.qs-speaker[hidden]{display:none!important}
 
 /* «أستمع وأتابع النص»: الفقاعة هي الزر */
 .qs-bubble{cursor:pointer}
-html[data-qs-listen] .qs-bubble > .speaker-button[data-core-managed]{position:absolute!important;inset-inline-end:4px;top:4px;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;flex:none!important;padding:0!important;margin:0;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
+html[data-qs-listen] .qs-bubble > .speaker-button.qs-speaker{position:absolute!important;inset-inline-end:4px;top:4px;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;flex:none!important;padding:0!important;margin:0;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
 html[data-qs-listen] .qs-bubble:has(> .speaker-button:focus-visible){outline:3px solid var(--v-brand,#175ac5);outline-offset:3px}
 html[data-qs-listen] .qs-bubble:hover{filter:brightness(1.02)}
 .qs-rel{position:relative}
@@ -26,3 +26,6 @@ html[data-qs-listen] .qs-bubble:hover{filter:brightness(1.02)}
 @keyframes qs-bar{0%,100%{height:4px}50%{height:11px}}
 body:is(.reduce-motion,.h-motion-off,[data-motion=off],[data-motion=reduced]) :is(.qs-bubble.qs-speaking,.qs-wave i){animation:none}
 @media (prefers-reduced-motion:reduce){.qs-bubble.qs-speaking,.qs-wave i{animation:none}}
+
+/* لا أزرار معطّلة «قيد الإعداد»: النص يبقى مقروءًا بصمت */
+button.speaker-button:disabled:not([data-core-clip]),button[disabled][title="التسجيلات قيد الإعداد"]{display:none!important}

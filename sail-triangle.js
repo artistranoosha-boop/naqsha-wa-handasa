@@ -397,7 +397,7 @@ function mount(){
  else if(st.seenTriangle){ui={phase:'explore',bubble:st.seenDifferent?'tryline':'again'};C=st.last?{...st.last}:{...st.first};full=isTriangle(C)?1:0}
  else ui={phase:'intro',bubble:'intro'};
  paint();setMood(ui.phase==='end'?'happy':'say');later(()=>{if($('.sl-shams').dataset.mood==='say')setMood('idle')},1800);
- if(ui.phase==='intro')say('intro');
+ if(ui.phase==='intro')(window.QuietSpeakers?.whenInView||((e,f)=>f()))(root,()=>{if(ui.phase==='intro')say('intro')});
 }
 
 /* ---------- المسار والربط بالموقع ---------- */

@@ -431,7 +431,7 @@ function mount(){
  startTask();
  if(st.step===0&&!st.attempts[0]&&!st.opened){ui.phase='intro';ui.bubble='intro'}
  paint();
- if(ui.phase==='intro'){setMood('say');say('intro',false)}else if(ui.phase==='task')taskIntro(false);
+ (window.QuietSpeakers?.whenInView||((e,f)=>f()))(root,()=>{if(ui.phase==='intro'){setMood('say');say('intro',false)}else if(ui.phase==='task')taskIntro(false)});
  later(preload,400);
 }
 
