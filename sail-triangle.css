@@ -1,0 +1,162 @@
+/* «أبحر بمثلثك»: مرحلة الاستكشاف في الدرس الرابع. كل المحددات تحت .sl */
+.sl{--sl-ink:var(--v-ink,#142e54);--sl-brand:var(--v-brand,#1764cf);--sl-accent:var(--v-accent,#d9731c);--sl-edge:var(--v-edge,#bfd6f1);direction:rtl;color:var(--sl-ink);max-width:1400px;margin:0 auto;padding:6px 4px 14px}
+.sl *{box-sizing:border-box}
+.sl [hidden]{display:none!important}
+.sl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px 8px}
+.sl-head h2{margin:0;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.3}
+.sl-kicker{display:block;font-size:.9rem;font-weight:700;color:var(--sl-brand)}
+.sl-stars{display:flex;gap:4px}
+.sl-star{width:clamp(30px,3.4vw,44px);height:clamp(30px,3.4vw,44px);display:block}
+.sl-star path{fill:#fff6d6;stroke:#c48a0d;stroke-width:2.2;stroke-linejoin:round;transition:fill .4s}
+.sl-star.lit path{fill:#ffc832;stroke:#c08000}
+.sl-star.lit{filter:drop-shadow(0 0 5px #ffd54a)}
+.sl-star.glow{animation:sl-star 1.1s ease-out}
+@keyframes sl-star{0%{transform:scale(.6) rotate(-25deg)}55%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+
+.sl-stage{position:relative;container-type:inline-size;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px #0d3b5a30;background:#bfe6f5}
+.sl-scene{position:relative}
+.sl-svg{display:block;width:100%;height:auto;aspect-ratio:1672/941;user-select:none;-webkit-user-select:none}
+.sl-stage[data-phone] .sl-svg{aspect-ratio:720/690}
+
+/* البحر: لمعان أمواج يتحرك ببطء، والقارب يتأرجح قبل الإبحار */
+.sl-wave{transform-box:view-box}
+.sl-wave-a{animation:sl-drift 9s linear infinite}
+.sl-wave-b{animation:sl-drift 13s linear infinite reverse}
+@keyframes sl-drift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.sl-bob{transform-box:view-box;transform-origin:790px 720px;animation:sl-bob 4.2s ease-in-out infinite}
+@keyframes sl-bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-.7deg)}70%{transform:translateY(3px) rotate(.6deg)}}
+.sl-dragging .sl-bob{animation-play-state:paused}
+.sl-sailing .sl-bob{animation-duration:2.2s}
+.sl-wake ellipse{fill:#fff;opacity:0;transition:opacity .6s}
+.sl-sailing .sl-wake ellipse{opacity:.5;animation:sl-foam 1s ease-in-out infinite}
+.sl-sailing .sl-wake ellipse:nth-child(2){animation-delay:.2s}.sl-sailing .sl-wake ellipse:nth-child(3){animation-delay:.4s}
+@keyframes sl-foam{50%{transform:scaleX(1.25);opacity:.25}}
+.sl-wake{transform-box:fill-box}
+
+/* العلم: يتحرك بخفة في السكون، ويرفرف حين يمتلئ الشراع بالريح */
+.sl-flag{transform-origin:10px 30px;animation:sl-flag 3.2s ease-in-out infinite}
+.sl-full .sl-flag{animation:sl-flag-wind .7s ease-in-out infinite}
+@keyframes sl-flag{50%{transform:skewY(2.5deg) scaleX(.97)}}
+@keyframes sl-flag-wind{0%,100%{transform:skewY(-3deg) scaleX(1.02)}50%{transform:skewY(4deg) scaleX(.94)}}
+
+/* الشراع: قماش فاتح بحاشية تطريز خفيفة، وأضلاع مستقيمة واضحة فوقه */
+.sl-cloth-g{transition:opacity .2s}
+.sl-seams{stroke:#cbb085;stroke-width:1.6;fill:none;opacity:.55}
+.sl-hem{fill:none;stroke:url(#sl-tatreez);stroke-width:26;opacity:.8}
+.sl-limp{fill:#f3e3c3;stroke:#b9955f;stroke-width:1.5;transition:opacity .3s}
+.sl-sides line{stroke:var(--sl-brand);stroke-width:5;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
+.sl-sides line[data-side="0"]{stroke-width:4;stroke-dasharray:2 0}
+.sl-collinear .sl-sides line{stroke:var(--sl-accent)}
+.sl-line{stroke:var(--sl-accent);stroke-width:4;stroke-dasharray:12 9;fill:none;opacity:0;transition:opacity .3s}
+.sl-collinear .sl-line{opacity:.9}
+.sl-remind .sl-line{opacity:1;stroke-width:7;animation:sl-blink .5s ease-in-out 4}
+@keyframes sl-blink{50%{opacity:.2}}
+.sl-sides line.lit{stroke:#f2a800;stroke-width:9;filter:drop-shadow(0 0 6px #ffe27a)}
+
+/* الحبل */
+.sl-rope{fill:none;stroke:url(#sl-rope);stroke-width:6;stroke-linecap:round}
+.sl-rope-twist{fill:none;stroke:#f3d7a4;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round;opacity:.9}
+.sl-rope-shadow{fill:none;stroke:#0a2d43;stroke-width:6;opacity:.14}
+.sl-cleat{fill:#6b3d18;stroke:#f3d7a4;stroke-width:2}
+
+/* الرؤوس: الثابتان على الصارية، والثالث ذهبي يتبع طرف الحبل */
+.sl-touch{fill:transparent;cursor:crosshair}
+.sl-locked .sl-touch{pointer-events:none}
+.sl-v circle{fill:#fff;stroke:var(--sl-brand);stroke-width:4}
+.sl-v text,.sl-num{font-weight:900;font-size:17px;fill:var(--sl-ink);pointer-events:none}
+.sl-v.lit circle{fill:#ffd84a;stroke:#b07800;r:17;filter:drop-shadow(0 0 8px #ffe27a)}
+.sl-v circle{transition:r .3s,fill .3s}
+.sl-handle{cursor:grab;outline:none}
+.sl-dragging .sl-handle{cursor:grabbing}
+.sl-locked .sl-handle{pointer-events:none;cursor:default}
+.sl-halo{animation:sl-halo 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sl-ring{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:6 6;opacity:.85}
+.sl-knot{fill:#ffcf4a;stroke:#7a4a12;stroke-width:4}
+.sl-handle.lit .sl-knot{r:17}
+.sl-handle:focus-visible .sl-ring{stroke:#f2a800;stroke-width:6;stroke-dasharray:none}
+@keyframes sl-halo{50%{transform:scale(1.25);opacity:.55}}
+.sl-locked .sl-halo{animation:none;opacity:.5}
+
+/* الشخصيات وفقاعة الحوار */
+.sl-cast{position:absolute;inset:0;pointer-events:none}
+.sl-shams-wrap{position:absolute;left:1.4%;top:2.6%;width:24%}
+.sl-bubble{position:relative;padding:.6em .8em;background:#fffdf3;border:2px solid #9fc0dc;border-radius:1.6em;box-shadow:0 6px 16px #0d3b5a26;font-size:clamp(14px,1.45cqw,24px);font-weight:900;line-height:1.55;text-align:center;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.35em}
+.sl-bubble:after{content:"";position:absolute;bottom:-17px;left:22%;width:24px;height:20px;background:#fffdf3;border-left:2px solid #9fc0dc;border-bottom:2px solid #9fc0dc;transform:skewX(32deg);border-bottom-left-radius:4px}
+.sl-bubble p,.sl-comp-say p{margin:0}
+.sl-bubble.say,.sl-comp-say.say{animation:sl-say .45s ease-out}
+@keyframes sl-say{from{opacity:.2;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.sl-bubble .speaker-button,.sl-comp-say .speaker-button{flex:0 0 auto;width:1.9em;height:1.9em;min-height:0;padding:0;font-size:.7em}
+.sl-shams{width:48%;aspect-ratio:1;margin:.6em 0 0 6%;background:url(assets/heritage/shams-wings.webp) 100% 0/300% 100% no-repeat;filter:drop-shadow(0 6px 5px #0d3b5a3a);transform-origin:50% 70%;animation:sl-hover 4.5s ease-in-out infinite}
+.sl-shams[data-mood=think]{animation:sl-think 2.2s ease-in-out infinite}
+.sl-shams[data-mood=say]{animation:sl-flap .26s steps(1) 4,sl-hover 4.5s ease-in-out infinite}
+.sl-shams[data-mood=happy]{animation:sl-flap .24s steps(1) 8,sl-hop .9s ease-out 2}
+.sl-shams[data-mood=fly]{animation:sl-flap .2s steps(1) 13,sl-fly 2.6s ease-in-out 1}
+@keyframes sl-hover{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes sl-think{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
+@keyframes sl-flap{0%{background-position:0 0}50%{background-position:50% 0}100%{background-position:0 0}}
+@keyframes sl-hop{40%{transform:translateY(-16%) scale(1.06)}75%{transform:translateY(2%) scale(1,.97)}100%{transform:none}}
+/* تحليق قصير نحو أعلى الصارية ثم العودة */
+@keyframes sl-fly{0%{transform:none}35%{transform:translate(24cqw,-9cqw) scale(.8) rotate(-8deg)}60%{transform:translate(33cqw,-12cqw) scale(.74)}85%{transform:translate(12cqw,-4cqw) scale(.9) rotate(4deg)}100%{transform:none}}
+
+.sl-comp-wrap{position:absolute;left:79.5%;top:26%;width:17.5%}
+.sl-comp{position:relative;width:100%;aspect-ratio:2/3}
+.sl-comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #0b2a3d40)}
+.sl-comp .sl-l-arm{transform-origin:var(--ax) var(--ay)}
+.sl-comp .sl-l-head{transform-origin:var(--hx) var(--hy)}
+.sl-comp[data-act=present] .sl-l-arm{animation:sl-present 1.5s ease-in-out}
+.sl-comp[data-act=present] .sl-l-head{animation:sl-look 1.5s ease-in-out}
+.sl-comp[data-act=ponder] .sl-l-head{animation:sl-ponder 1.6s ease-in-out}
+.sl-comp[data-act=ponder] .sl-l-arm{animation:sl-lower 1.6s ease-in-out}
+.sl-comp[data-act=cheer]{animation:sl-jump .8s ease-out 2;transform-origin:50% 100%}
+.sl-comp[data-act=cheer] .sl-l-arm{animation:sl-wave-arm .8s ease-in-out 2}
+.sl-comp[data-act=cheer] .sl-l-head{animation:sl-nod .8s ease-in-out 2}
+.sl-comp[data-act=trophy]{animation:sl-jump .85s ease-out 3;transform-origin:50% 100%}
+@keyframes sl-present{35%,65%{transform:rotate(6deg)}}
+@keyframes sl-look{35%,65%{transform:rotate(-2deg)}}
+@keyframes sl-ponder{30%,70%{transform:rotate(2.2deg)}}
+@keyframes sl-lower{30%,70%{transform:rotate(-3deg)}}
+@keyframes sl-wave-arm{30%{transform:rotate(5.5deg)}65%{transform:rotate(-2deg)}}
+@keyframes sl-nod{40%{transform:rotate(-1.6deg)}75%{transform:rotate(1deg)}}
+@keyframes sl-jump{0%{transform:none}25%{transform:scale(1.01,.98)}50%{transform:translateY(-5%)}80%{transform:translateY(.4%) scale(1.01,.99)}100%{transform:none}}
+.sl-comp-say{position:absolute;right:6%;bottom:100%;width:125%;margin-bottom:.3em;padding:.5em .7em;background:#fff;border:2px solid var(--sl-edge);border-radius:1.2em;box-shadow:0 5px 14px #0d3b5a26;font-size:clamp(13px,1.25cqw,21px);font-weight:900;line-height:1.5;text-align:center;pointer-events:auto;display:flex;align-items:center;gap:.35em;justify-content:center}
+
+.sl-sparks{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sl-sparks i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0 18%,#ffd84a 32%,transparent 64%);border-radius:50%;animation:sl-spark 1.05s ease-out forwards}
+.sl-sparks i.st{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:0;background:#ffd84a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes sl-spark{from{transform:scale(.2);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.25);opacity:0}}
+
+/* شريط التحكم والاستنتاج: منطقة واحدة أسفل المشهد فوق الماء */
+.sl-tray{position:absolute;left:16%;right:27%;bottom:2%;padding:.5em .8em;background:#fffdf3f0;border:2px solid #9fc0dc;border-radius:22px;box-shadow:0 8px 20px #0d3b5a33;font-size:clamp(14px,1.25cqw,21px);text-align:center}
+.sl-tray:empty,.sl-tray[data-phase=summary]:not(:has(p)){display:none}
+.sl-row{display:flex;justify-content:center;gap:.6em;flex-wrap:wrap}
+.sl-tray .button{min-height:48px;margin:0;font-size:1.05em;padding:.4em 1.3em}
+.sl-tray .button.sl-small{min-height:42px;font-size:.92em}
+.sl-tray[data-phase=explore]{left:auto;right:28%;padding:.35em}
+.sl-sentence{margin:0 0 .45em;font-weight:900;font-size:1.1em;line-height:1.6}
+.sl-sentence b{color:var(--sl-brand);background:#fff3c4;border-radius:.4em;padding:0 .3em}
+.sl-sentence.done{margin:0 0 .3em}
+.sl-gap{display:inline-block;min-width:4em;border-bottom:3px dashed var(--sl-brand);color:var(--sl-brand)}
+.sl-tray .button.sl-wrong{animation:sl-nudge .45s ease-in-out}
+@keyframes sl-nudge{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+.sl-tray .button:focus-visible{outline:3px solid #f2a800;outline-offset:3px}
+
+/* الأجهزة اللوحية والهاتف: الشخصيات والفقاعة في صف فوق المشهد، والشريط تحته؛ ويُقتطع المشهد حول القارب على الهاتف */
+.sl-stage[data-stack]{overflow:visible;background:none;box-shadow:none;border-radius:0}
+.sl-stage[data-stack] .sl-scene{display:flex;flex-direction:column}
+.sl-stage[data-stack] .sl-svg{border-radius:20px;box-shadow:0 8px 22px #0d3b5a30}
+.sl-stage[data-stack] .sl-cast{order:-1;position:relative;display:grid;grid-template-columns:min(20%,150px) 1fr min(17%,124px);align-items:end;gap:4px;margin-bottom:6px}
+.sl-stage[data-stack] .sl-shams-wrap{position:static;width:auto;display:contents}
+.sl-stage[data-stack] .sl-bubble{grid-column:2;grid-row:1;margin:0 0 8px;font-size:15px;padding:.5em .65em;border-radius:1.1em}
+.sl-stage[data-stack] .sl-bubble:after{left:-13px;bottom:16px;width:18px;height:16px;transform:skewY(-30deg)}
+.sl-stage[data-stack] .sl-shams{grid-column:3;grid-row:1;width:100%;margin:0 0 6px}
+.sl-stage[data-stack] .sl-shams[data-mood=fly]{animation:sl-flap .2s steps(1) 13,sl-hop .9s ease-out 3}
+.sl-stage[data-stack] .sl-comp-wrap{position:relative;left:auto;top:auto;width:100%;grid-column:1;grid-row:1}
+.sl-stage[data-stack] .sl-comp-say{position:absolute;right:calc(100% + 6px);left:auto;top:auto;bottom:10px;width:min(56vw,430px);font-size:14px;z-index:3}
+.sl-stage[data-stack] .sl-comp-say:after{display:none}
+.sl-stage[data-stack] .sl-tray{position:static;margin:8px 0 0;font-size:15px;border-radius:18px}
+
+/* الحركة من «تعلّمي بطريقتي»: تتوقف أو تخفّ، ويبقى النشاط كاملًا */
+body[data-motion=off] .sl *,body[data-motion=off] .sl,body.h-motion-off .sl *{animation:none!important;transition:none!important}
+body[data-motion=reduced] .sl *,body.reduce-motion .sl *{animation-iteration-count:1!important}
+body[data-motion=reduced] .sl-shams,body.reduce-motion .sl-shams,body[data-motion=reduced] .sl-bob,body.reduce-motion .sl-bob,body[data-motion=reduced] .sl-wave,body.reduce-motion .sl-wave,body[data-motion=reduced] .sl-halo,body.reduce-motion .sl-halo{animation:none!important}
+@media (prefers-reduced-motion:reduce){.sl *,.sl{animation:none!important;transition:none!important}}

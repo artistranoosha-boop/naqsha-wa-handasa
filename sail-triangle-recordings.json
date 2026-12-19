@@ -1,0 +1,185 @@
+{
+  "status": "recorded",
+  "game": "أبحر بمثلثك",
+  "route": "#lesson/geometry/3/explore",
+  "model": "eleven_v4",
+  "loudness": "two-pass loudnorm I=-16 TP=-1.5 LRA=11, mp3 128k 44.1kHz",
+  "clips": {
+    "l04-sail-again-f": {
+      "file": "assets/audio/l04-sail-again-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.25,
+      "text": "هَلْ نَسْتَطيعُ تَكْوينَ مُثَلَّثٍ آخَر؟ غَيِّري مَوْضِعَ الرَّأْسِ الثّالِث."
+    },
+    "l04-sail-again-m": {
+      "file": "assets/audio/l04-sail-again-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.15,
+      "text": "هَلْ نَسْتَطيعُ تَكْوينَ مُثَلَّثٍ آخَر؟ غَيِّرْ مَوْضِعَ الرَّأْسِ الثّالِث."
+    },
+    "l04-sail-ask-f": {
+      "file": "assets/audio/l04-sail-ask-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.83,
+      "text": "مَتى يَتَكَوَّنُ المُثَلَّث؟ اخْتاري ما يُكْمِلُ الجُمْلَة."
+    },
+    "l04-sail-ask-m": {
+      "file": "assets/audio/l04-sail-ask-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.75,
+      "text": "مَتى يَتَكَوَّنُ المُثَلَّث؟ اخْتَرْ ما يُكْمِلُ الجُمْلَة."
+    },
+    "l04-sail-discover-boy": {
+      "file": "assets/audio/l04-sail-discover-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 4.91,
+      "text": "تَغَيَّرَ شَكْلُ المُثَلَّث، لٰكِنْ بَقِيَ لَهُ ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس!"
+    },
+    "l04-sail-discover-girl": {
+      "file": "assets/audio/l04-sail-discover-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 5.33,
+      "text": "تَغَيَّرَ شَكْلُ المُثَلَّث، لٰكِنْ بَقِيَ لَهُ ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس!"
+    },
+    "l04-sail-end-boy": {
+      "file": "assets/audio/l04-sail-end-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 2.59,
+      "text": "هَيّا نُبْحِرُ نَحْوَ اكْتِشافٍ جَديد!"
+    },
+    "l04-sail-end-girl": {
+      "file": "assets/audio/l04-sail-end-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 2.43,
+      "text": "هَيّا نُبْحِرُ نَحْوَ اكْتِشافٍ جَديد!"
+    },
+    "l04-sail-far-f": {
+      "file": "assets/audio/l04-sail-far-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.21,
+      "text": "جَرِّبي مَوْضِعًا أَبْعَد، لِيَتَغَيَّرَ شَكْلُ الشِّراع."
+    },
+    "l04-sail-far-m": {
+      "file": "assets/audio/l04-sail-far-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.21,
+      "text": "جَرِّبْ مَوْضِعًا أَبْعَد، لِيَتَغَيَّرَ شَكْلُ الشِّراع."
+    },
+    "l04-sail-guide-f": {
+      "file": "assets/audio/l04-sail-guide-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.75,
+      "text": "أَمْسِكي طَرَفَ الحَبْلِ الذَّهَبِيّ، وَحَرِّكيهِ بَعيدًا عَنِ الصّارِيَة."
+    },
+    "l04-sail-guide-m": {
+      "file": "assets/audio/l04-sail-guide-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 4.52,
+      "text": "أَمْسِكْ طَرَفَ الحَبْلِ الذَّهَبِيّ، وَحَرِّكْهُ بَعيدًا عَنِ الصّارِيَة."
+    },
+    "l04-sail-intro": {
+      "file": "assets/audio/l04-sail-intro.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.67,
+      "text": "هٰذا قارِبُ صَيْدٍ في ميناءِ غَزَّة. يُريدُ الصَّيّادُ أَنْ يُبْحِر، لٰكِنَّ شِراعَهُ يَحْتاجُ إِلى مُساعَدَتِنا!"
+    },
+    "l04-sail-line-f": {
+      "file": "assets/audio/l04-sail-line-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.96,
+      "text": "تَأَمَّلي النِّقاطَ الثَّلاث؛ إِنَّها عَلى خَطٍّ واحِد. هَلْ تُكَوِّنُ مُثَلَّثًا؟"
+    },
+    "l04-sail-line-m": {
+      "file": "assets/audio/l04-sail-line-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.96,
+      "text": "تَأَمَّلِ النِّقاطَ الثَّلاث؛ إِنَّها عَلى خَطٍّ واحِد. هَلْ تُكَوِّنُ مُثَلَّثًا؟"
+    },
+    "l04-sail-no-f": {
+      "file": "assets/audio/l04-sail-no-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.43,
+      "text": "تَذَكَّري: حينَ وَقَعَتِ النِّقاطُ عَلى خَطٍّ واحِد، بَقِيَ الشِّراعُ بِلا مُثَلَّث."
+    },
+    "l04-sail-no-m": {
+      "file": "assets/audio/l04-sail-no-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.35,
+      "text": "تَذَكَّرْ: حينَ وَقَعَتِ النِّقاطُ عَلى خَطٍّ واحِد، بَقِيَ الشِّراعُ بِلا مُثَلَّث."
+    },
+    "l04-sail-start-boy": {
+      "file": "assets/audio/l04-sail-start-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 2.93,
+      "text": "بِالتَّأْكيد! هَيّا نُجَرِّبُ تَحْريكَ الحَبْل."
+    },
+    "l04-sail-start-girl": {
+      "file": "assets/audio/l04-sail-start-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 2.93,
+      "text": "بِالتَّأْكيد! هَيّا نُجَرِّبُ تَحْريكَ الحَبْل."
+    },
+    "l04-sail-summary-f": {
+      "file": "assets/audio/l04-sail-summary-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.55,
+      "text": "أَحْسَنْتِ! نُكَوِّنُ مُثَلَّثًا عِنْدَما نَصِلُ ثَلاثَ نِقاطٍ لا تَقَعُ عَلى اسْتِقامَةٍ واحِدَة."
+    },
+    "l04-sail-summary-m": {
+      "file": "assets/audio/l04-sail-summary-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.31,
+      "text": "أَحْسَنْتَ! نُكَوِّنُ مُثَلَّثًا عِنْدَما نَصِلُ ثَلاثَ نِقاطٍ لا تَقَعُ عَلى اسْتِقامَةٍ واحِدَة."
+    },
+    "l04-sail-triangle-boy": {
+      "file": "assets/audio/l04-sail-triangle-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 5.72,
+      "text": "رائِع! تَكَوَّنَ مُثَلَّث، وَأَصْبَحَ لِلشِّراعِ ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس!"
+    },
+    "l04-sail-triangle-girl": {
+      "file": "assets/audio/l04-sail-triangle-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 5.88,
+      "text": "رائِع! تَكَوَّنَ مُثَلَّث، وَأَصْبَحَ لِلشِّراعِ ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس!"
+    },
+    "l04-sail-tryline-f": {
+      "file": "assets/audio/l04-sail-tryline-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.31,
+      "text": "وَالآن، هَلْ تَسْتَطيعينَ أَنْ تَضَعي النِّقاطَ الثَّلاثَ عَلى خَطٍّ واحِد؟ ماذا يَحْدُثُ لِلشِّراع؟"
+    },
+    "l04-sail-tryline-m": {
+      "file": "assets/audio/l04-sail-tryline-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.39,
+      "text": "وَالآن، هَلْ تَسْتَطيعُ أَنْ تَضَعَ النِّقاطَ الثَّلاثَ عَلى خَطٍّ واحِد؟ ماذا يَحْدُثُ لِلشِّراع؟"
+    }
+  },
+  "note": "سطور شمس الموجّهة للمتعلّم بصيغتين (-m للمذكّر، -f للمؤنث)، وسطور الرفيق بصوت سلامة أو ميمي حسب الرفيق المختار. ولّد كل تسجيل مرة واحدة. التكلفة نحو 1083 رصيدًا."
+}
