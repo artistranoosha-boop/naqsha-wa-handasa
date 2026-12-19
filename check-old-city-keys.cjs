@@ -33,7 +33,7 @@ const pending=[...clips].filter(c=>!files.has(c)).sort();
 assert.deepEqual(pending,[],'every message has a recording: '+pending);
 assert(files.has(box.OldCityKeys.end.clip),'end message is recorded');
 // أصوات الأزرار مولّدة في المتصفح وتتبع إعداد الصوت، ولا تتكرر مع نقرة الموقع العامة.
-assert(/if\(!notes\|\|!soundOn\(\)\)return/.test(game)&&game.includes('window.MADAR_AUDIO_READY===false||Boolean(preferences.sound)')&&(game.match(/data-own-sound/g)||[]).length===2&&read('scroll-bridge.js').includes("!e.target.closest('[data-own-sound]')"),'button sounds follow the sound setting without doubling');
+assert(/if\(!notes\|\|!soundOn\(\)\)return/.test(game)&&game.includes('const soundOn=()=>Boolean(preferences.sound)')&&game.includes('data-core-managed="1"')&&game.includes('say(msg.clip,true)')&&(game.match(/data-own-sound/g)||[]).length===2&&read('scroll-bridge.js').includes("!e.target.closest('[data-own-sound]')"),'button sounds follow the sound setting without doubling');
 // أرقام عربية فقط في النصوص الظاهرة.
 for(const t of [box.OldCityKeys.end.title,box.OldCityKeys.end.text,...D.flatMap(d=>[d.task.text,d.hint.text,d.wrong.text])])assert(!/[0-9]/.test(t),'Arabic numerals only: '+t);
 // لا تغيير على النجوم أو الإتقان: التقدم في labs، والمحاولات في سجل التقويم كما كانت شاشات التسمية.

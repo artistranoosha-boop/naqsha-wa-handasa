@@ -74,7 +74,7 @@ const SOUNDS={
  end:[['triangle',523,0,.15,.08],['triangle',659,.13,.15,.08],['triangle',784,.26,.15,.08],['triangle',1046,.39,.5,.08],['triangle',1318,.55,.6,.06]]
 };
 // ما دام مفتاح الصوت العام مقفلًا في audio-status.js تعمل هذه النغمات القصيرة؛ وبعد فتحه تتبع إعداد «الصوت مفعّل».
-const soundOn=()=>window.MADAR_AUDIO_READY===false||Boolean(preferences.sound);
+const soundOn=()=>Boolean(preferences.sound);
 let ac=null;
 function tone(kind){
  const notes=SOUNDS[kind];if(!notes||!soundOn())return;
@@ -90,8 +90,8 @@ let refresh=()=>{};
 function mount(root){
  let state=saved(),picked=[],busy=false,listening=false,fbClip='',taskClip='',solved=false;
  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
- function say(clip){if(listening&&has(clip))window.MadarCoreAudio.play(clip)}
- function speaker(clip,label,attr){return '<button type="button" class="speaker-button ock-speaker" '+attr+' data-core-clip="'+clip+'" aria-label="'+label+'" title="'+label+'"'+(has(clip)?'':' hidden')+'>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button>'}
+ function say(clip,reply){if((listening||(reply&&soundOn()))&&has(clip))window.MadarCoreAudio.play(clip)}
+ function speaker(clip,label,attr){return '<button type="button" class="speaker-button ock-speaker" '+attr+' data-core-clip="'+clip+'" data-core-managed="1" aria-label="'+label+'" title="'+label+'"'+(has(clip)?'':' hidden')+'>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button>'}
  function doorHTML(i){
   const a=ART[i+1],[ll,lt,lw,lh]=a.leaf,[pl,pt,pw,ph]=a.plaque,[rx,ry,rw]=a.ring;
   return '<div class="ock-door" data-door="'+i+'"><div class="ock-door-art" style="aspect-ratio:'+a.ratio+'">'+
@@ -127,14 +127,14 @@ function mount(root){
   $('[data-ock-hint]').onclick=()=>{if(busy||solved)return;tone('hint');const d=DOORS[state.door];signal(d.signal);feedback(d.hint,'bird')};
   $('[data-ock-next]').onclick=next;
  }
- function setSpeaker(b,clip){if(!b)return;b.dataset.coreClip=clip||'';b.hidden=!has(clip)}
+ function setSpeaker(b,clip){if(!b)return;b.dataset.coreClip=clip||'';b.hidden=!has(clip);b.disabled=false}
  function feedback(msg,kind='teacher',showNext=false){
   const box=$('[data-ock-feedback]');
   if(!msg){box.hidden=true;fbClip='';return}
   box.hidden=false;box.dataset.kind=kind;$('[data-ock-fb-text]').textContent=msg.text;fbClip=msg.clip;setSpeaker($('[data-ock-fb-listen]'),msg.clip);
   const n=$('[data-ock-next]');n.hidden=!showNext;n.textContent=state.door>=2?'أكمل إلى الإنجاز':'الباب التالي';
   if(kind==='bird'){const s=$('.ock-shams');s.classList.remove('ock-flap');void s.offsetWidth;s.classList.add('ock-flap')}
-  say(msg.clip);
+  say(msg.clip,true);
  }
  function signal(kind){
   $$('.ock-glow').forEach(e=>e.classList.remove('ock-glow'));
@@ -222,12 +222,33 @@ function mount(root){
   $('[data-ock-replay]').onclick=()=>{tone('next');state={door:0,done:true};save(state);shell();startDoor(false);$('#ock-title')?.focus()};
   $('#ock-end-title')?.focus({preventScroll:true});say(END.clip);
  }
- refresh=()=>{root.querySelectorAll('.ock-speaker').forEach(b=>{b.hidden=!has(b.dataset.coreClip)})};
+ refresh=()=>{root.querySelectorAll('.ock-speaker').forEach(b=>{b.hidden=!has(b.dataset.coreClip);b.disabled=false})};
  if(!window.MadarCoreAudio)addEventListener('load',()=>refresh(),{once:true});
+ watchVoice(root);
  if(state.door>=3){end();return}
  shell();startDoor(false);
 }
-window.OldCityKeys={mount,doors:DOORS,end:END,figure,refresh:()=>refresh()};
+
+/* ---------- مخاطبة المتعلّمة: النص المعروض يتبع رفيق المغامرة (التسجيلات كما هي) ---------- */
+const FEM=[['سمِّ الشعاع','سمّي الشعاع'],['جرّب المفتاح','جرّبي المفتاح'],['ابحث عن','ابحثي عن'],['ابدأ بحرف','ابدئي بحرف'],['ثم اختر','ثم اختاري'],['اختر أي','اختاري أي'],['اختر طرفَي','اختاري طرفَي'],['اضغط لإرجاعه','اضغطي لإرجاعه'],['انتقل إلى','انتقلي إلى'],['أكمل إلى','أكملي إلى'],['الرفيق يحمل','الرفيقة تحمل']];
+const girl=()=>document.body.dataset.companion==='girl';
+const femify=t=>FEM.reduce((a,[m,f])=>a.split(m).join(f),t);
+const masc=t=>FEM.reduce((a,[m,f])=>a.split(f).join(m),t);
+const ATTRS=['aria-label','title','alt'];
+function voice(host){
+ const scope=host.querySelector?.('.ock-game,.ock-end')?host:null;if(!scope)return;
+ const fix=t=>{const m=masc(t),v=girl()?femify(m):m;return v};
+ const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let n;
+ while((n=walker.nextNode())){const v=fix(n.data);if(v!==n.data)n.data=v}
+ scope.querySelectorAll('[aria-label],[title],[alt]').forEach(el=>ATTRS.forEach(a=>{const o=el.getAttribute(a);if(o){const v=fix(o);if(v!==o)el.setAttribute(a,v)}}));
+}
+const voiced=new WeakSet();
+function watchVoice(host){
+ voice(host);if(voiced.has(host))return;voiced.add(host);
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;queueMicrotask(()=>{q=false;voice(host)})}).observe(host,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+ new MutationObserver(()=>voice(host)).observe(document.body,{attributes:true,attributeFilter:['data-companion']});
+}
+window.OldCityKeys={mount,doors:DOORS,end:END,figure,refresh:()=>refresh(),femify};
 
 /* ---------- المسار ---------- */
 const isGame=()=>/^#naming\/[0-2]?$/.test(location.hash);
