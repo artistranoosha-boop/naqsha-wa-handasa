@@ -11,7 +11,7 @@ function companion(){try{return JSON.parse(localStorage.getItem('math-adventure.
 function resolve(key){const pair=COMPANION[key];const file=pair?pair[companion()==='girl'?1:0]:key;return FILES.has(file)?DIR+file+'.mp3':null}
 let player=null;
 function stop(){if(player){player.pause();player=null}}
-function play(key,next,done){const src=resolve(key);if(!src){done?.();return}stop();try{window.speechSynthesis?.cancel()}catch{}const a=new Audio(src);player=a;let over=false;const finish=()=>{if(over)return;over=true;done?.()};if(next&&resolve(next))a.addEventListener('ended',()=>{if(player===a)play(next,'',done)},{once:true});else a.addEventListener('ended',finish,{once:true});a.addEventListener('error',finish,{once:true});a.play().catch(()=>{if(player===a)player=null;finish()})}
+function play(key,next,done){const src=resolve(key);if(!src){done?.();return}stop();quietOthers();try{window.speechSynthesis?.cancel()}catch{}const a=new Audio(src);player=a;let over=false;const finish=()=>{if(over)return;over=true;done?.()};if(next&&resolve(next))a.addEventListener('ended',()=>{if(player===a)play(next,'',done)},{once:true});else a.addEventListener('ended',finish,{once:true});a.addEventListener('error',finish,{once:true});a.play().catch(()=>{if(player===a)player=null;finish()})}
 function button(key,label){const b=document.createElement('button');b.type='button';b.className='speaker-button core-speaker';b.dataset.coreClip=key;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=icon;return b}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-core-clip]');if(b){e.preventDefault();e.stopPropagation();b.dispatchEvent(new CustomEvent('core-play',{bubbles:true}));play(b.dataset.coreClip,b.dataset.coreFollow||(b.dataset.coreLegacy?b.dataset.followUp:''))}},true);
 // Speaking the chosen companion's line is a direct answer to the learner's own tap.
@@ -57,6 +57,14 @@ new MutationObserver(schedule).observe(document.documentElement,{subtree:true,ch
 addEventListener('hashchange',schedule);addEventListener('pagehide',stop);
 // Quiet a playing clip when the shell asks frames to stop audio.
 addEventListener('message',e=>{if(e.data?.madar&&e.data.type==='quiet')stop()});
+// Any other action by the learner stops the clip that is still playing, here and in every other frame of the page.
+const framed=window.parent!==window;
+function frameWindows(except){return [...document.querySelectorAll('iframe')].map(f=>f.contentWindow).filter(w=>w&&w!==except)}
+function quietOthers(source){if(framed){try{parent.postMessage({madar:true,type:'core-quiet-others'},location.origin)}catch{}}else frameWindows(source).forEach(w=>{try{w.postMessage({madar:true,type:'quiet'},location.origin)}catch{}})}
+addEventListener('message',e=>{if(framed||e.origin!==location.origin||e.data?.madar!==true||e.data.type!=='core-quiet-others')return;if(!frameWindows().includes(e.source))return;stop();quietOthers(e.source)});
+const ACTION='button,a[href],input,select,textarea,summary,label,[role=button],[role=tab],[role=slider],[tabindex]:not([tabindex="-1"])';
+function onAction(e){const t=e.target;if(!t?.closest||t.closest('[data-core-clip]'))return;if(e.type==='click'&&!t.closest(ACTION))return;stop();quietOthers()}
+document.addEventListener('click',onAction,true);document.addEventListener('change',onAction,true);
 const style=document.createElement('style');style.textContent='.core-speaker{margin-inline-start:.35em;vertical-align:middle}';document.head.append(style);
 schedule();
 window.MadarCoreAudio={play,stop,has:k=>!!resolve(k)};

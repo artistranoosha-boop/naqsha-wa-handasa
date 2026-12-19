@@ -1,0 +1,150 @@
+/* «اكتشف خطأ شمس»: مرحلة التجريب في الدرس الثاني. كل المحددات تحت .sse */
+.sse{--sse-cream:#fff9ec;--sse-ink:var(--v-ink,#142e54);--sse-brand:var(--v-brand,#1764cf);--sse-edge:var(--v-edge,#bfd6f1);--sse-gold:#f2b51e;--sse-line:var(--v-brand,#1764cf);direction:rtl;color:var(--sse-ink);max-width:1400px;margin:0 auto;padding:6px 4px 14px}
+.sse *{box-sizing:border-box}
+.sse [hidden]{display:none!important}
+.sse-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px 8px}
+.sse-head h2{margin:0;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.3}
+.sse-kicker{display:block;font-size:.9rem;font-weight:700;color:var(--sse-brand);opacity:.9}
+.sse-stars{display:flex;gap:4px;direction:rtl}
+.sse-star{width:clamp(30px,3.4vw,44px);height:clamp(30px,3.4vw,44px);display:block}
+.sse-star path{fill:#fff6d6;stroke:#c48a0d;stroke-width:2.2;stroke-linejoin:round;transition:fill .4s}
+.sse-star.lit path{fill:#ffc832;stroke:#c08000}
+.sse-star.lit{filter:drop-shadow(0 0 5px #ffd54a)}
+.sse-star.glow{animation:sse-star 1.1s ease-out}
+@keyframes sse-star{0%{transform:scale(.6) rotate(-25deg)}55%{transform:scale(1.25) rotate(6deg);filter:drop-shadow(0 0 14px #ffe27a)}100%{transform:none}}
+
+/* المشهد: SVG واحد بإحداثيات التصميم 1672×941 للخلفية والعنصر والأداة */
+.sse-scene{position:relative}
+.sse-stage{position:relative;container-type:inline-size;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px #5b3a1530;background:#e9d3ae}
+.sse-svg{display:block;width:100%;height:auto;aspect-ratio:1672/941;touch-action:none;user-select:none;-webkit-user-select:none}
+.sse-stage[data-phone] .sse-svg{aspect-ratio:880/600}
+.sse-svg .sse-ray{fill:none;stroke:var(--sse-line);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.sse-svg .sse-ray-glow{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sse-svg .sse-vertex{fill:var(--sse-line);stroke:#fff;stroke-width:2.5}
+.sse-svg .sse-label{font-size:46px;font-weight:900;fill:var(--sse-ink);paint-order:stroke;stroke:#fff6e3;stroke-width:6px}
+.sse-svg .sse-signal .sse-ray-glow{stroke:#ffd84a;opacity:1;animation:sse-signal 1.6s ease-in-out 2}
+@keyframes sse-signal{50%{stroke:#fff2a8}}
+.sse-item{transform-box:fill-box;transform-origin:50% 50%}
+.sse-item.in{animation:sse-pop .55s cubic-bezier(.2,1.3,.5,1) both}
+@keyframes sse-pop{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+
+/* ركن الدفتر */
+.sse-tool{cursor:grab;outline:none}
+.sse-tool.dragging{cursor:grabbing}
+.sse-tool .sse-paper{fill:#fffdf3;fill-opacity:.72;stroke:#8c7a62;stroke-width:2.5;filter:drop-shadow(0 4px 6px #3b26114d)}
+.sse-tool .sse-rule{stroke:#7fb0da;stroke-width:1.6;opacity:.7;pointer-events:none}
+.sse-tool .sse-margin{stroke:#e4566a;stroke-width:1.8;opacity:.75;pointer-events:none}
+.sse-tool .sse-square{fill:none;stroke:#1f3f8f;stroke-width:2.4;pointer-events:none}
+.sse-tool .sse-pin{fill:#e3383c;stroke:#fff;stroke-width:3}
+.sse-tool .sse-grip{cursor:alias}
+.sse-tool .sse-grip circle{fill:#fff;stroke:#8c7a62;stroke-width:2}
+.sse-tool .sse-grip path{fill:none;stroke:var(--sse-brand);stroke-width:3;stroke-linecap:round}
+.sse-tool:focus-visible .sse-paper{stroke:#f2a800;stroke-width:6}
+.sse-tool.snap .sse-pin{animation:sse-snap .45s ease-out}
+@keyframes sse-snap{50%{r:12}}
+
+/* الشخصيات وفقاعة الحوار فوق المشهد */
+.sse-cast{position:absolute;inset:0;pointer-events:none}
+.sse-shams-wrap{position:absolute;left:13.6%;top:12.6%;width:19.5%}
+.sse-bubble{position:relative;margin:0 6% 0 0;min-height:4.2em;padding:.7em .9em;background:#fffaf0;border:2px solid #cbb9e4;border-radius:2.2em;box-shadow:0 6px 16px #5a3c1a2e;font-size:clamp(14px,1.75cqw,28px);font-weight:900;line-height:1.5;text-align:center;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.35em}
+.sse-bubble:after{content:"";position:absolute;bottom:-17px;left:30%;width:24px;height:20px;background:#fffaf0;border-left:2px solid #cbb9e4;border-bottom:2px solid #cbb9e4;transform:skewX(32deg);border-bottom-left-radius:4px}
+.sse-bubble p{margin:0}
+.sse-bubble.say{animation:sse-say .45s ease-out}
+@keyframes sse-say{from{opacity:.2;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.sse-bubble .speaker-button{flex:0 0 auto;width:1.9em;height:1.9em;min-height:0;padding:0;font-size:.7em}
+.sse-shams{width:62%;aspect-ratio:1;margin:.5em 0 0 6%;background:url(assets/heritage/shams-wings.webp) 100% 0/300% 100% no-repeat;filter:drop-shadow(0 6px 5px #2f22463a);transform-origin:50% 70%;animation:sse-hover 4.5s ease-in-out infinite}
+.sse-shams[data-mood=think]{background-position:100% 0;animation:sse-think 2.2s ease-in-out infinite}
+.sse-shams[data-mood=oops]{background-position:100% 0;animation:sse-oops .7s ease-in-out 1}
+.sse-shams[data-mood=say]{animation:sse-flap .26s steps(1) 4,sse-hover 4.5s ease-in-out infinite}
+.sse-shams[data-mood=happy]{animation:sse-flap .24s steps(1) 8,sse-hop .9s ease-out 2}
+.sse-thought{position:absolute;left:58%;top:-10%;display:none;gap:6px}
+.sse-shams[data-mood=think]+.sse-thought{display:flex}
+.sse-thought i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;animation:sse-dots 1.2s ease-in-out infinite}
+.sse-thought i:nth-child(2){animation-delay:.2s}.sse-thought i:nth-child(3){animation-delay:.4s}
+@keyframes sse-hover{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes sse-think{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
+@keyframes sse-oops{20%{transform:translateX(-7px) rotate(-5deg)}45%{transform:translateX(6px) rotate(4deg)}70%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes sse-flap{0%{background-position:0 0}50%{background-position:50% 0}100%{background-position:0 0}}
+@keyframes sse-hop{40%{transform:translateY(-16%) scale(1.06)}75%{transform:translateY(2%) scale(1,.97)}100%{transform:none}}
+@keyframes sse-dots{50%{transform:translateY(-5px);opacity:.6}}
+.sse-sparks{position:absolute;inset:0;pointer-events:none}
+.sse-sparks i{position:absolute;width:16px;height:16px;background:radial-gradient(circle,#fff 0 18%,#ffd84a 30%,transparent 62%);border-radius:50%;animation:sse-spark 1s ease-out forwards}
+@keyframes sse-spark{from{transform:scale(.2);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+
+.sse-comp{position:absolute;left:68.6%;top:18%;width:26.8%;aspect-ratio:2/3}
+.sse-comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 9px #45280b40)}
+.sse-comp .sse-l-arm{transform-origin:var(--ax) var(--ay)}
+.sse-comp .sse-l-head{transform-origin:var(--hx) var(--hy)}
+.sse-comp[data-act=present] .sse-l-arm{animation:sse-present 1.5s ease-in-out}
+.sse-comp[data-act=present] .sse-l-head{animation:sse-look 1.5s ease-in-out}
+.sse-comp[data-act=ponder] .sse-l-head{animation:sse-ponder 1.6s ease-in-out}
+.sse-comp[data-act=ponder] .sse-l-arm{animation:sse-lower 1.6s ease-in-out}
+.sse-comp[data-act=cheer]{animation:sse-jump .8s ease-out 2;transform-origin:50% 100%}
+.sse-comp[data-act=cheer] .sse-l-arm{animation:sse-wave .8s ease-in-out 2}
+.sse-comp[data-act=cheer] .sse-l-head{animation:sse-nod .8s ease-in-out 2}
+.sse-comp[data-act=trophy]{animation:sse-jump .85s ease-out 3;transform-origin:50% 100%}
+@keyframes sse-present{35%,65%{transform:rotate(6deg)}}
+@keyframes sse-look{35%,65%{transform:rotate(-2deg)}}
+@keyframes sse-ponder{30%,70%{transform:rotate(2.2deg)}}
+@keyframes sse-lower{30%,70%{transform:rotate(-3deg)}}
+@keyframes sse-wave{30%{transform:rotate(5.5deg)}65%{transform:rotate(-2deg)}}
+@keyframes sse-nod{40%{transform:rotate(-1.6deg)}75%{transform:rotate(1deg)}}
+@keyframes sse-jump{0%{transform:none}25%{transform:scale(1.01,.98)}50%{transform:translateY(-5%)}80%{transform:translateY(.4%) scale(1.01,.99)}100%{transform:none}}
+
+/* لوحة التحكم */
+.sse-panel{position:absolute;left:26.6%;right:26.7%;bottom:1.6%;padding:.7em 1.1em .9em;background:linear-gradient(#fffaf0f5,#f6e7d0f5);border:1px solid #fff;border-radius:28px;box-shadow:0 8px 20px #5b3a1533;text-align:center;font-size:clamp(14px,1.25cqw,21px)}
+.sse-prompt{margin:0 0 .45em;font-weight:900;font-size:1.12em;line-height:1.45}
+.sse-prompt.hint{color:#6a3d00}
+.sse-row{display:flex;justify-content:center;gap:.6em;flex-wrap:wrap;margin-top:.45em}
+.sse-panel .button{min-height:46px;margin:0;font-size:1em;padding:.4em 1.1em;flex:0 1 auto}
+.sse-verdict .button{flex:1 1 0;min-width:8.5em;font-size:1.08em}
+.sse-opts .button{flex:1 1 12em;line-height:1.45;white-space:normal}
+.sse-tools .button{min-height:42px;font-size:.95em}
+.sse-icon{display:inline-flex;align-items:center;justify-content:center;min-width:3.4em}
+.sse-icon svg{width:1.45em;height:1.45em}
+.sse-panel .button.sse-wrong{animation:sse-nudge .45s ease-in-out}
+@keyframes sse-nudge{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+.sse-panel .button:focus-visible{outline:3px solid #f2a800;outline-offset:3px}
+
+/* شاشة الإنجاز */
+.sse-end-title{position:absolute;left:0;right:0;top:65.6%;text-align:center;pointer-events:none}
+.sse-end-title h3{margin:0;font-size:clamp(26px,5cqw,74px);line-height:1.15;color:var(--sse-ink);text-shadow:0 3px 0 #fff4d9,0 6px 14px #fff}
+.sse-end-title p{margin:.1em 0 0;font-size:clamp(15px,2cqw,30px);font-weight:900;text-shadow:0 2px 0 #fff4d9}
+.sse-badge{transform-box:fill-box;transform-origin:50% 50%}
+.sse-badge.in{animation:sse-badge 1.1s cubic-bezier(.2,1.25,.5,1) both}
+@keyframes sse-badge{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.sse-shine{animation:sse-shine 2.2s ease-in-out 2}
+@keyframes sse-shine{50%{opacity:.25}}
+.sse-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:sse-twinkle 1.6s ease-in-out 3}
+@keyframes sse-twinkle{50%{transform:scale(1.45);opacity:.55}}
+
+/* أحجام متوسطة: اللوحة تحت المشهد */
+@media (max-width:999px){
+ .sse-panel{position:static;margin:10px 0 0;font-size:16px;border-radius:22px}
+ .sse-shams-wrap{width:22%}
+ .sse-stage{overflow:visible;background:none;box-shadow:none}
+ .sse-svg{border-radius:22px;box-shadow:0 8px 22px #5b3a1530}
+}
+/* الهاتف: الرفيق وشمس والفقاعة في صف فوق المشهد */
+.sse-stage[data-phone] .sse-scene{display:flex;flex-direction:column}
+.sse-stage[data-phone] .sse-cast{order:-1;position:static;display:grid;grid-template-columns:22% 1fr 22%;align-items:end;gap:4px;margin-bottom:6px}
+.sse-stage[data-phone] .sse-shams-wrap{position:static;width:auto;display:contents}
+.sse-stage[data-phone] .sse-bubble{grid-column:2;grid-row:1;margin:0 0 10px;min-height:0;font-size:15px;padding:.55em .7em;border-radius:1.2em}
+.sse-stage[data-phone] .sse-bubble:after{left:-13px;bottom:16px;width:18px;height:16px;transform:skewY(-30deg);border-bottom:2px solid #cbb9e4;border-top:0;border-left:2px solid #cbb9e4}
+.sse-stage[data-phone] .sse-shams{grid-column:3;grid-row:1;width:100%;margin:0 0 6px}
+.sse-stage[data-phone] .sse-thought{display:none!important}
+.sse-stage[data-phone] .sse-comp{position:relative;left:auto;top:auto;width:100%;grid-column:1;grid-row:1}
+.sse-stage[data-phone] .sse-end-title{position:static;margin:6px 0 0}
+.sse-stage[data-phone] .sse-end-title h3{font-size:30px}.sse-stage[data-phone] .sse-end-title p{font-size:17px}
+
+.sse-stage[data-phone] .sse-panel{margin:8px 0 0;padding:.6em .6em .7em;font-size:15px}
+.sse-stage[data-phone] .sse-panel .button{min-height:44px;padding:.35em .7em}
+.sse-stage[data-phone] .sse-verdict .button{min-width:0}
+.sse-stage[data-phone] .sse-tools{flex-wrap:nowrap}
+.sse-stage[data-phone] .sse-tools .button{flex:1 1 auto;font-size:.9em;padding:.35em .5em}
+.sse-stage[data-phone] .sse-icon{min-width:2.8em;flex:0 0 auto!important}
+/* الحركة من «تعلّمي بطريقتي» */
+body[data-motion=off] .sse *,body[data-motion=off] .sse,body.h-motion-off .sse *{animation:none!important;transition:none!important}
+body[data-motion=reduced] .sse *,body.reduce-motion .sse *{animation-iteration-count:1!important}
+body[data-motion=reduced] .sse-shams,body.reduce-motion .sse-shams,body[data-motion=reduced] .sse-thought i,body.reduce-motion .sse-thought i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.sse *,.sse{animation:none!important;transition:none!important}}
