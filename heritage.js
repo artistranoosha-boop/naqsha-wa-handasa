@@ -33,7 +33,19 @@ function hObjectives(index=0){const goals=hGoalRows(index);return '<article clas
 function hRefreshGoalAudio(){const root=content.querySelector('[data-h-goal-lesson]');if(!root)return;const index=Number(root.dataset.hGoalLesson);if(![2,3].includes(index))return;const clips=hGoalRecordings[index]||{};root.querySelectorAll('[data-h-goal-audio]').forEach(b=>{const key='goal-'+(Number(b.dataset.hGoalAudio)+(index===2?1:0)),clip=clips[key];b.disabled=!(preferences.sound&&storySafeClip(clip));b.title=storySafeClip(clip)?(preferences.sound?'استمع إلى الهدف':'الصوت متوقف من تعلّمي بطريقتي'):'التسجيل قيد الإعداد'});const note=root.querySelector('.h-goals-audio-note');if(note)note.textContent=Object.values(clips).some(storySafeClip)?(preferences.sound?'اضغط السماعة بجانب الهدف للاستماع.':'الصوت متوقف من تعلّمي بطريقتي.'):'التسجيلات الجديدة قيد الإعداد. يمكنك قراءة الأهداف والمتابعة.'}
 function hLoadGoalAudio(){const root=content.querySelector('[data-h-goal-lesson]');if(!root)return;const index=Number(root.dataset.hGoalLesson);if(![2,3].includes(index))return;if(hGoalRecordings[index]){hRefreshGoalAudio();return}fetch(index===2?'rectangle-objectives-audio.json':'triangle-audio.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{hGoalRecordings[index]=d?.clips||{};hRefreshGoalAudio()}).catch(()=>{})}
 content.addEventListener('click',e=>{const button=e.target.closest('[data-h-goal-audio]');if(!button||button.disabled)return;const root=button.closest('[data-h-goal-lesson]'),index=Number(root.dataset.hGoalLesson),clip=hGoalRecordings[index]?.['goal-'+(Number(button.dataset.hGoalAudio)+(index===2?1:0))];if(preferences.sound&&storySafeClip(clip)){stopAudio();recording=new Audio(clip.file);recording.play().catch(()=>message('تعذّر تشغيل التسجيل. يمكنك قراءة الهدف.'))}});
-function hCurrent(){const route=location.hash,match=route.match(/^#lesson\/geometry\/([0-4])\/?$/)||route.match(/^#entry\/([0-4])\/?$/);return match?hObjectives(Number(match[1])):route==='#home'?hWelcome():['#world/geometry','#worlds','#lab'].includes(route)?hPlanet():route==='#help'?hHelp():null}
+// Entry portals are distinct from objectives; reuse the same approved station art.
+function hStationPortal(index=0){
+ const invitations=[
+  'جاهز لاكتشاف الخطوط من حولك؟',
+  'هيا نكتشف الزوايا في أبواب ساحتنا ونوافذها.',
+  'لنبحث عن المربع والمستطيل في البلاط الفلسطيني.',
+  'لنكتشف المثلثات ونبني أشكالًا من ثلاثة أضلاع.',
+  'نجمع ما تعلّمناه لنرمّم بوابتنا بقطع هندسية.'
+ ];
+ const copy='<section class="h-goals-copy h-entry-copy" aria-labelledby="h-entry-title"><span class="h-kicker">المحطة '+H.num(index+1)+' · '+H_STATIONS[index][1]+'</span><h1 id="h-entry-title">'+H_STATIONS[index][0]+'</h1><p class="h-entry-intro">'+invitations[index]+'</p><div class="h-actions"><a class="button" href="#lesson/geometry/'+index+'/">ابدأ بأهداف الدرس</a><a class="button secondary" href="#world/geometry">العودة إلى الكوكب</a></div></section>';
+ return hObjectives(index).replace('class="h-goals"','class="h-goals h-station-entry"').replace('data-h-goal-lesson="'+index+'"','data-h-entry-lesson="'+index+'"').replace(/<section class="h-goals-copy"[^>]*>[\s\S]*?<\/section>/,copy);
+}
+function hCurrent(){const route=location.hash,entry=route.match(/^#entry\/([0-4])\/?$/),match=route.match(/^#lesson\/geometry\/([0-4])\/?$/);return entry?hStationPortal(Number(entry[1])):match?hObjectives(Number(match[1])):route==='#home'?hWelcome():['#world/geometry','#worlds','#lab'].includes(route)?hPlanet():route==='#help'?hHelp():null}
 function hRender(){const view=hCurrent();if(view){content.innerHTML=view;syncCompanionAssets();hLoadGoalAudio()}content.querySelectorAll('.bird-sprite').forEach(b=>{b.classList.add('h-shams');b.setAttribute('aria-label','شمس، عصفور الشمس الفلسطيني')});document.title='نَقْشة وهندسة | من شكلٍ نراه… إلى مفهومٍ نبنيه.';}
 content.addEventListener('click',e=>{if(e.target.closest('[data-h-open-prefs]'))openPreferences()});
 const hPreviousAfter=window.madarAfterRender;window.madarAfterRender=()=>{hPreviousAfter?.();hRender()};
