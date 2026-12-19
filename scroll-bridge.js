@@ -50,4 +50,4 @@ document.addEventListener('pointerdown',()=>tellHost('active'),true);
 document.addEventListener('keydown',()=>tellHost('active'),true);
 stopAudio();if(companionDialog.open)companionDialog.close();document.body.classList.remove('companion-pending');cleanActivity();
 
-document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button,a[href],summary,input[type=radio],input[type=checkbox]'))tellHost('ui-click')},true);
+document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button,a[href],summary,input[type=radio],input[type=checkbox]')&&!e.target.closest('[data-own-sound]'))tellHost('ui-click')},true);

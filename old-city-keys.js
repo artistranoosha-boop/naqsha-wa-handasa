@@ -59,14 +59,29 @@ function save(state){madarState.labs=madarState.labs||{};madarState.labs[KEY]={d
 const reduced=()=>Boolean(preferences.reduce)||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const has=k=>!!(k&&window.MadarCoreAudio?.has(k));
 
-/* ---------- مؤثرات صوتية قصيرة مولّدة في المتصفح، تتبع إعداد الصوت ---------- */
+/* ---------- أصوات الأزرار والمؤثرات: تُولَّد في المتصفح دون ملفات أو رصيد ---------- */
+const SOUNDS={
+ tap:[['triangle',660,0,.06,.08],['triangle',990,.03,.05,.04]],
+ back:[['triangle',520,0,.06,.07],['triangle',390,.05,.07,.05]],
+ clear:[['sine',700,0,.08,.06],['sine',520,.06,.08,.05],['sine',380,.12,.1,.04]],
+ hint:[['sine',1760,0,.06,.05],['sine',2093,.08,.06,.05],['sine',1976,.17,.08,.04]],
+ try:[['triangle',880,0,.05,.06],['triangle',1175,.05,.05,.06],['triangle',988,.1,.07,.05]],
+ turn:[['square',330,0,.08,.04],['square',250,.1,.1,.04]],
+ open:[['triangle',523,0,.22,.08],['triangle',659,.12,.22,.08],['triangle',784,.24,.3,.08],['triangle',1046,.38,.45,.07]],
+ retry:[['triangle',392,0,.14,.07],['triangle',330,.13,.2,.06]],
+ next:[['triangle',587,0,.08,.07],['triangle',784,.08,.12,.07]],
+ listen:[['sine',880,0,.05,.04]],
+ end:[['triangle',523,0,.15,.08],['triangle',659,.13,.15,.08],['triangle',784,.26,.15,.08],['triangle',1046,.39,.5,.08],['triangle',1318,.55,.6,.06]]
+};
+// ما دام مفتاح الصوت العام مقفلًا في audio-status.js تعمل هذه النغمات القصيرة؛ وبعد فتحه تتبع إعداد «الصوت مفعّل».
+const soundOn=()=>window.MADAR_AUDIO_READY===false||Boolean(preferences.sound);
 let ac=null;
 function tone(kind){
- if(!preferences.sound)return;
+ const notes=SOUNDS[kind];if(!notes||!soundOn())return;
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{return}
- const t=ac.currentTime,notes={tap:[[660,.05,.05]],turn:[[330,.07,.08],[250,.1,.08]],open:[[523,.0,.22],[659,.12,.22],[784,.24,.3],[1046,.38,.45]],retry:[[392,0,.14],[330,.13,.2]]}[kind]||[];
- for(const [f,at,len] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=kind==='turn'?'square':'triangle';o.frequency.value=f;
-  g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(kind==='turn'?.05:.09,t+at+.015);g.gain.exponentialRampToValueAtTime(.0001,t+at+len);
+ const t=ac.currentTime;
+ for(const [type,f,at,len,vol] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(vol,t+at+.012);g.gain.exponentialRampToValueAtTime(.0001,t+at+len);
   o.connect(g).connect(ac.destination);o.start(t+at);o.stop(t+at+len+.05)}
 }
 
@@ -88,7 +103,7 @@ function mount(root){
    '<span class="ock-door-tag">الباب '+ar(i+1)+'</span></div>';
  }
  function shell(){
-  root.innerHTML='<article class="ock-game" aria-labelledby="ock-title">'+
+  root.innerHTML='<article class="ock-game" data-own-sound aria-labelledby="ock-title">'+
    '<div class="ock-head"><div><span class="story-kicker">التطبيق · مغامرة في البلدة القديمة</span><h2 id="ock-title" tabindex="-1">مفاتيح البلدة القديمة</h2></div>'+
    '<ol class="ock-steps" aria-label="الأبواب الثلاثة">'+DOORS.map((d,i)=>'<li data-step="'+i+'"><span>'+ar(i+1)+'</span>'+d.name+'</li>').join('')+'</ol></div>'+
    '<div class="ock-stage" role="img" aria-label="ساحة في البلدة القديمة في القدس، فيها ثلاثة أبواب مقفلة">'+
@@ -106,10 +121,10 @@ function mount(root){
    '</section>'+
    '<div class="ock-feedback" data-ock-feedback hidden><span class="ock-avatar"></span><div class="ock-fb-body"><div class="ock-fb-line"><p data-ock-fb-text aria-live="polite"></p>'+speaker('','استمع إلى الرسالة','data-ock-fb-listen')+'</div><button type="button" class="button" data-ock-next hidden>الباب التالي</button></div></div>'+
   '</article>';
-  root.addEventListener('core-play',()=>{listening=true});
+  root.addEventListener('core-play',()=>{listening=true;tone('listen')});
   $('[data-ock-try]').onclick=tryKey;
-  $('[data-ock-clear]').onclick=()=>{if(busy||solved)return;picked=[];feedback(null);paint()};
-  $('[data-ock-hint]').onclick=()=>{if(busy||solved)return;const d=DOORS[state.door];signal(d.signal);feedback(d.hint,'bird')};
+  $('[data-ock-clear]').onclick=()=>{if(busy||solved)return;tone('clear');picked=[];feedback(null);paint()};
+  $('[data-ock-hint]').onclick=()=>{if(busy||solved)return;tone('hint');const d=DOORS[state.door];signal(d.signal);feedback(d.hint,'bird')};
   $('[data-ock-next]').onclick=next;
  }
  function setSpeaker(b,clip){if(!b)return;b.dataset.coreClip=clip||'';b.hidden=!has(clip)}
@@ -140,7 +155,7 @@ function mount(root){
   $('[data-ock-clear]').disabled=!picked.length||busy||solved;
   $('[data-ock-hint]').disabled=busy||solved;
   $$('[data-ock-tile]').forEach(b=>b.onclick=()=>{if(busy||solved||picked.length>=2||picked.includes(b.dataset.ockTile))return;picked.push(b.dataset.ockTile);tone('tap');feedback(null);paint();(picked.length<2?root.querySelector('[data-ock-tile]:not([disabled])'):$('[data-ock-try]'))?.focus()});
-  $$('[data-ock-slot]').forEach(b=>b.onclick=()=>{if(busy||solved)return;picked.splice(Number(b.dataset.ockSlot),1);feedback(null);paint()});
+  $$('[data-ock-slot]').forEach(b=>b.onclick=()=>{if(busy||solved)return;tone('back');picked.splice(Number(b.dataset.ockSlot),1);feedback(null);paint()});
  }
  function startDoor(focus){picked=[];solved=false;busy=false;feedback(null);paint();say(taskClip);if(focus)$('[data-ock-board]')?.scrollIntoView?.({block:'nearest',behavior:reduced()?'auto':'smooth'})}
  function tryKey(){
@@ -153,7 +168,7 @@ function mount(root){
    const lock=root.querySelector('.ock-door[data-door="'+state.door+'"] .ock-lock');lock?.classList.remove('ock-shake');void lock?.offsetWidth;lock?.classList.add('ock-shake');
    signal(d.signal);picked=[];paint();feedback(msg,'bird');return;
   }
-  busy=true;solved=true;paint();
+  busy=true;solved=true;tone('try');paint();
   openDoor(state.door).then(()=>{
    busy=false;state.door++;if(state.door>=3){state.door=3;state.done=true}save(state);
    paint2Done();feedback(msg,'teacher',true);$('[data-ock-next]')?.focus({preventScroll:true});
@@ -191,23 +206,24 @@ function mount(root){
   },sr.top<0||sr.bottom>innerHeight?450:0));
  }
  function next(){
-  if(busy)return;
+  if(busy)return;tone(state.door>=3?'end':'next');
   if(state.door>=3){end();return}
   startDoor(true);
   $('[data-ock-task]')?.focus?.();
  }
  function end(){
   const done=true;state={door:3,done};save(state);
-  root.innerHTML='<article class="ock-game ock-end" aria-labelledby="ock-end-title"><div class="ock-end-art" role="img" aria-label="الرفيق يحمل كأس الإنجاز أمام الأبواب المفتوحة"><span class="ock-end-cup"></span><span class="ock-sparkles ock-end-sparkles" aria-hidden="true">'+'<i></i>'.repeat(12)+'</span></div>'+
+  root.innerHTML='<article class="ock-game ock-end" data-own-sound aria-labelledby="ock-end-title"><div class="ock-end-art" role="img" aria-label="الرفيق يحمل كأس الإنجاز أمام الأبواب المفتوحة"><span class="ock-end-cup"></span><span class="ock-sparkles ock-end-sparkles" aria-hidden="true">'+'<i></i>'.repeat(12)+'</span></div>'+
    '<div class="ock-end-text"><h2 id="ock-end-title" tabindex="-1">'+END.title+'</h2><p>'+END.text+'</p>'+
    '<ul class="ock-end-list">'+DOORS.map(d=>'<li>'+figure(d.shape,false,true)+'<strong>'+d.name+'</strong></li>').join('')+'</ul>'+
    '<div class="actions"><button type="button" class="button" data-ock-go>انتقل إلى منارة الميناء</button><button type="button" class="button secondary" data-ock-replay>ألعب مرة أخرى</button>'+speaker(END.clip,'استمع إلى رسالة الإنجاز','')+'</div></div></article>';
-  root.addEventListener('core-play',()=>{listening=true});
-  $('[data-ock-go]').onclick=()=>{location.hash='#lighthouse/0'};
-  $('[data-ock-replay]').onclick=()=>{state={door:0,done:true};save(state);shell();startDoor(false);$('#ock-title')?.focus()};
+  root.addEventListener('core-play',()=>{listening=true;tone('listen')});
+  $('[data-ock-go]').onclick=()=>{tone('next');location.hash='#lighthouse/0'};
+  $('[data-ock-replay]').onclick=()=>{tone('next');state={door:0,done:true};save(state);shell();startDoor(false);$('#ock-title')?.focus()};
   $('#ock-end-title')?.focus({preventScroll:true});say(END.clip);
  }
- refresh=()=>{const t=root.querySelector('[data-ock-task-listen]');if(t)setSpeaker(t,taskClip)};
+ refresh=()=>{root.querySelectorAll('.ock-speaker').forEach(b=>{b.hidden=!has(b.dataset.coreClip)})};
+ if(!window.MadarCoreAudio)addEventListener('load',()=>refresh(),{once:true});
  if(state.door>=3){end();return}
  shell();startDoor(false);
 }
