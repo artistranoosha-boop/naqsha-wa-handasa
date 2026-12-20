@@ -3,19 +3,20 @@
    Replaces the window-and-tile comparison at the end of the rectangle-and-square story.
    The comparison files stay in the project; only its place in the story is taken. */
 (()=>{
-const SQUARE_OK='أحسنت! زواياه الأربع قائمة وأضلاعه الأربعة متساوية؛ لذلك هو مربع، وهو أيضًا مستطيل خاص.';
-const RECT_OK='أحسنت! زواياه الأربع قائمة، وكل ضلعين متقابلين متساويان، لكن أضلاعه الأربعة ليست كلها متساوية.';
+// Only what the lesson teaches: the rectangle (opposite sides equal, four right angles)
+// and the square (four equal sides, four right angles).
+const SQUARE_OK='أحسنت! زواياه الأربع قائمة، وأضلاعه الأربعة متساوية.';
+const RECT_OK='أحسنت! زواياه الأربع قائمة، وكل ضلعين متقابلين متساويان.';
 // possible[n] lists the shapes that still fit after n+1 clues; one shape left means the evidence is enough.
 // 'other' stands for any four-sided shape that is neither a square nor a rectangle.
 const PUZZLES=[
- {id:'square',answer:'square',focus:'sides',clues:['لي أربعة أضلاع.','زواياي الأربع قائمة.','أضلاعي الأربعة متساوية.'],possible:[['square','rect','other'],['square','rect'],['square']]},
- {id:'rect',answer:'rect',focus:'sides',clues:['لي أربعة أضلاع.','زواياي الأربع قائمة.','كل ضلعين متقابلين متساويان، وطولي يختلف عن عرضي.'],possible:[['square','rect','other'],['square','rect'],['rect']]},
- {id:'relation',answer:'square',focus:'sides',ask:'فما اسمي الأدق؟',clues:['أنا مستطيل.','وأضلاعي الأربعة متساوية.'],possible:[['square','rect'],['square']]},
- {id:'sides-first',answer:'square',focus:'angles',clues:['لي أربعة أضلاع.','أضلاعي الأربعة متساوية.','زواياي الأربع قائمة.'],possible:[['square','rect','other'],['square','other'],['square']]},
- {id:'lengths',answer:'rect',focus:'sides',clues:['زواياي الأربع قائمة.','طولي ٦ وحدات، وعرضي ٣ وحدات.'],possible:[['square','rect'],['rect']]}
+ {id:'square',answer:'square',clues:['لي أربعة أضلاع.','زواياي الأربع قائمة.','أضلاعي الأربعة متساوية.'],possible:[['square','rect','other'],['square','rect'],['square']]},
+ {id:'rect',answer:'rect',clues:['لي أربعة أضلاع.','زواياي الأربع قائمة.','كل ضلعين متقابلين متساويان، ولي ضلعان أطول من الضلعين الآخرين.'],possible:[['square','rect','other'],['square','rect'],['rect']]},
+ {id:'lengths',answer:'rect',clues:['زواياي الأربع قائمة.','لي ضلعان طول كلٍّ منهما ٦ وحدات، وضلعان طول كلٍّ منهما ٣ وحدات.'],possible:[['square','rect'],['rect']]},
+ {id:'square-lengths',answer:'square',clues:['زواياي الأربع قائمة.','طول كل ضلع من أضلاعي ٤ وحدات.'],possible:[['square','rect'],['square']]}
 ];
-const NEEDED=3; // the square, the rectangle and the relation riddle complete the activity
-const CHOICES=[['square','مربع'],['rect','مستطيل غير مربع'],['unknown','لا تكفي المعلومات بعد']];
+const NEEDED=2; // the square and the rectangle puzzles complete the activity
+const CHOICES=[['square','مربع'],['rect','مستطيل'],['unknown','لا تكفي المعلومات بعد']];
 const STARS=['gold','green','turquoise'];
 const STAR_TEXT={gold:'نجمة ذهبية: توصّلت إلى الإجابة دون مساعدة إضافية.',green:'نجمة خضراء: توصّلت إلى الإجابة بعد تلميح مساعد.',turquoise:'نجمة تركوازية: توصّلت إلى الإجابة بعد شرح موجّه وإعادة المحاولة.'};
 const STAR_NAME={gold:'ذهبية',green:'خضراء',turquoise:'تركوازية'};
@@ -31,7 +32,7 @@ function normalize(raw){
 }
 const enough=s=>PUZZLES[s.index].possible[s.revealed-1].length===1;
 const solvedCount=s=>Object.keys(s.solved).length;
-const done=s=>['square','rect','relation'].every(id=>s.solved[id]);
+const done=s=>['square','rect'].every(id=>s.solved[id]);
 // Pure step for one answer. Help before the evidence is enough never changes the star.
 function answer(raw,choice){
  const s=normalize(raw),p=PUZZLES[s.index];if(s.flipped)return {state:s,kind:'solved'};
@@ -66,20 +67,15 @@ function shapeSVG(v,marks,box=[200,280]){
  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g transform="rotate(${v.turn} ${cx} ${cy})"><rect x="${x}" y="${y}" width="${v.w}" height="${v.h}" rx="2" fill="${v.color}2e" stroke="${v.color}" stroke-width="6"/>${extra}</g></svg>`;
 }
 // The helper example is never the hidden shape: it shows the property to check.
-function helperSVG(focus){
- if(focus==='angles')return `<svg viewBox="0 0 320 140" aria-hidden="true"><path d="M30 110 L70 30 L150 30 L110 110Z" fill="#d9475c22" stroke="#d9475c" stroke-width="4"/><text x="90" y="134" text-anchor="middle" font-size="15" fill="#142b52">أضلاع متساوية، زوايا غير قائمة</text><rect x="190" y="30" width="80" height="80" fill="#1676dd22" stroke="#1676dd" stroke-width="4"/>${[[190,30,1,1],[270,30,-1,1],[190,110,1,-1],[270,110,-1,-1]].map(([x,y,dx,dy])=>`<path d="M${x+dx*10} ${y}V${y+dy*10}H${x}" fill="none" stroke="#142b52" stroke-width="2.4"/>`).join('')}<text x="230" y="134" text-anchor="middle" font-size="15" fill="#142b52">زوايا قائمة: مربع</text></svg>`;
+function helperSVG(){
  const t=(x,y,n,vert)=>{let s='';for(let i=0;i<n;i++){const o=(i-(n-1)/2)*7;s+=vert?`<path d="M${x-6} ${y+o}H${x+6}" stroke="#142b52" stroke-width="2.6"/>`:`<path d="M${x+o} ${y-6}V${y+6}" stroke="#142b52" stroke-width="2.6"/>`}return s};
  return `<svg viewBox="0 0 320 140" aria-hidden="true"><rect x="30" y="30" width="80" height="80" fill="#1676dd22" stroke="#1676dd" stroke-width="4"/>${t(70,30,1)+t(70,110,1)+t(30,70,1,true)+t(110,70,1,true)}<text x="70" y="134" text-anchor="middle" font-size="15" fill="#142b52">الأضلاع الأربعة متساوية</text><rect x="160" y="40" width="130" height="60" fill="#a340d322" stroke="#a340d3" stroke-width="4"/>${t(225,40,1)+t(225,100,1)+t(160,70,2,true)+t(290,70,2,true)}<text x="225" y="134" text-anchor="middle" font-size="15" fill="#142b52">كل ضلعين متقابلين متساويان</text></svg>`;
 }
-const HELP={
- sides:['الزوايا الأربع القائمة موجودة في المربع وفي المستطيل غير المربع. افحص الأضلاع: هل هي كلها متساوية، أم كل ضلعين متقابلين فقط؟','انظر إلى المثال: إذا تساوت الأضلاع الأربعة فالشكل مربع، وإذا اختلف الطول عن العرض فهو مستطيل غير مربع. اقرأ التلميح الأخير مرة أخرى، ثم اختر.'],
- angles:['تساوي الأضلاع الأربعة وحده لا يكفي؛ فقد يكون الشكل مائلًا. افحص الزوايا: هل هي قائمة؟','انظر إلى المثال: أضلاع متساوية مع زوايا قائمة تعطينا مربعًا. اقرأ التلميحات مرة أخرى، ثم اختر.']};
-const HELP_RELATION=['كل مستطيل زواياه الأربع قائمة. افحص الأضلاع: هل هي كلها متساوية؟','انظر إلى المثال: المستطيل الذي تتساوى أضلاعه الأربعة اسمه الأدق مربع. اقرأ التلميحين مرة أخرى، ثم اختر.'];
-const helpFor=p=>p.id==='relation'?HELP_RELATION:HELP[p.focus];
-const EARLY={sides:'لم تكتمل الأدلة بعد. أظهر تلميحًا آخر، وابحث عن خاصية تفرّق بين المربع والمستطيل غير المربع: هل الأضلاع الأربعة متساوية؟',angles:'لم تكتمل الأدلة بعد. أظهر تلميحًا آخر، وابحث عن الزوايا: هل هي قائمة؟'};
+const HELP=['للمربع وللمستطيل أربع زوايا قائمة. افحص الأضلاع: هل هي كلها متساوية، أم كل ضلعين متقابلين فقط؟','انظر إلى المثال: إذا تساوت الأضلاع الأربعة فالشكل مربع، وإذا تساوى كل ضلعين متقابلين وكان ضلعان أطول من الآخرين فهو مستطيل. اقرأ التلميح الأخير مرة أخرى، ثم اختر.'];
+const EARLY='لم تكتمل الأدلة بعد. أظهر تلميحًا آخر، وانظر إلى الأضلاع: هل هي كلها متساوية؟';
 function impossibleText(p,s,choice){const shown=p.clues.slice(0,s.revealed).join(' ');
- if(choice==='rect'&&/الأربعة متساوية/.test(shown))return 'في المستطيل غير المربع لا تكون الأضلاع الأربعة كلها متساوية. أعد قراءة التلميحات.';
- if(choice==='square'&&/يختلف|عرضي ٣/.test(shown))return 'في المربع تتساوى الأضلاع الأربعة. هل يتساوى الطول والعرض هنا؟';
+ if(choice==='rect'&&/الأربعة متساوية|كل ضلع من أضلاعي/.test(shown))return 'اقرأ التلميحات: أضلاعي الأربعة لها الطول نفسه. أيّ شكل تتساوى أضلاعه الأربعة؟';
+ if(choice==='square'&&/أطول|٦ وحدات/.test(shown))return 'في المربع تتساوى الأضلاع الأربعة. هل أضلاعي كلها متساوية؟';
  return 'هل تنطبق كل التلميحات الظاهرة على هذا الشكل؟ أعد قراءتها.'}
 
 function mount(outer,eligible){
@@ -100,7 +96,6 @@ function bind(root){
  <div class="wai-stage">
   <div class="wai-main">
    <ol class="wai-clues" tabindex="-1" aria-label="التلميحات" data-wai-clues></ol>
-   <p class="wai-ask" data-wai-ask></p>
    <div class="wai-options" role="group" aria-label="اختر إجابتك">${CHOICES.map(([k,t])=>`<button type="button" class="wai-option" data-wai-choice="${k}">${t}</button>`).join('')}</div>
    <p class="wai-message" role="status" aria-live="polite" data-wai-message></p>
   </div>
@@ -125,21 +120,20 @@ function bind(root){
   root.querySelector('[data-wai-people]').className='wai-companions wai-c-'+companion();
   root.querySelector('[data-wai-count]').textContent='اللغز '+digits(state.index+1)+' من '+digits(PUZZLES.length);
   root.querySelector('[data-wai-clues]').innerHTML=p.clues.map((c,i)=>i<state.revealed?`<li class="wai-clue">${c}</li>`:`<li class="wai-clue wai-clue-hidden" aria-hidden="true">؟</li>`).join('')+(p.clues.length<3?'<li class="wai-clue wai-clue-spare" aria-hidden="true"></li>':'');
-  root.querySelector('[data-wai-ask]').textContent=p.ask||'مَن أنا؟';
   const card=root.querySelector('[data-wai-card]');card.classList.toggle('flipped',state.flipped);
-  card.setAttribute('aria-label',state.flipped?'انقلبت البطاقة: الشكل '+(p.answer==='square'?'مربع':'مستطيل غير مربع'):'بطاقة مقلوبة تخفي شكلًا');
+  card.setAttribute('aria-label',state.flipped?'انقلبت البطاقة: الشكل '+(p.answer==='square'?'مربع':'مستطيل'):'بطاقة مقلوبة تخفي شكلًا');
   root.querySelector('[data-wai-front]').innerHTML=state.flipped?shapeSVG(v,true):'';
   root.querySelectorAll('[data-wai-choice]').forEach(b=>{b.disabled=state.flipped});
   const msg=root.querySelector('[data-wai-message]');msg.textContent=message;msg.dataset.tone=tone;
-  const h=root.querySelector('[data-wai-helper]');h.hidden=!helper||state.flipped;if(!h.hidden)h.innerHTML='<p>مثال مساعد (ليس الشكل المخفي):</p>'+helperSVG(p.focus);
+  const h=root.querySelector('[data-wai-helper]');h.hidden=!helper||state.flipped;if(!h.hidden)h.innerHTML='<p>مثال مساعد (ليس الشكل المخفي):</p>'+helperSVG();
   const ex=root.querySelector('[data-wai-explain]');ex.hidden=!state.flipped;
-  if(state.flipped){const star=state.solved[p.id],ok=p.answer==='square'?SQUARE_OK:RECT_OK;ex.innerHTML=`<p class="wai-ex-title">${p.answer==='square'?'أنا مربع!':'أنا مستطيل غير مربع!'}</p><p>${ok}</p>${starNote?`<p class="wai-star-line"><span class="wai-sprite wai-s-${starNote}" aria-hidden="true"></span>${STAR_TEXT[starNote]}</p>`:''}`}
+  if(state.flipped){const star=state.solved[p.id],ok=p.answer==='square'?SQUARE_OK:RECT_OK;ex.innerHTML=`<p class="wai-ex-title">${p.answer==='square'?'أنا مربع!':'أنا مستطيل!'}</p><p>${ok}</p>${starNote?`<p class="wai-star-line"><span class="wai-sprite wai-s-${starNote}" aria-hidden="true"></span>${STAR_TEXT[starNote]}</p>`:''}`}
   const counts={gold:0,green:0,turquoise:0};Object.values(state.solved).forEach(s=>counts[s]++);
-  root.querySelector('[data-wai-stars]').innerHTML=STARS.map(s=>`<span class="wai-star-count"><span class="wai-sprite wai-s-${s}" aria-hidden="true"></span><span>${STAR_NAME[s]}: ${digits(counts[s])}</span></span>`).join('')+'<p class="wai-star-legend">الذهبية دون مساعدة، والخضراء بعد تلميح مساعد، والتركوازية بعد شرح موجّه.</p>';
+  root.querySelector('[data-wai-stars]').innerHTML=STARS.map(s=>`<span class="wai-star-count"><span class="wai-sprite wai-s-${s}" aria-hidden="true"></span><span>${STAR_NAME[s]}: ${digits(counts[s])}</span></span>`).join('');
   root.querySelector('[data-wai-reveal]').disabled=state.flipped||state.revealed>=p.clues.length;
   root.querySelector('[data-wai-help]').disabled=state.flipped;
   root.querySelector('[data-wai-next]').disabled=!state.flipped;
-  const cont=root.querySelector('[data-wai-continue]');cont.disabled=!done(state);cont.title=done(state)?'':'حلّ ألغاز المربع والمستطيل والعلاقة بينهما لتنتقل';
+  const cont=root.querySelector('[data-wai-continue]');cont.disabled=!done(state);cont.title=done(state)?'':'حلّ لغزَي المربع والمستطيل لتنتقل';
  }
  const say=(t,k='')=>{message=t;tone=k};
  root.addEventListener('click',e=>{
@@ -147,12 +141,13 @@ function bind(root){
   if(c){const p=PUZZLES[state.index],r=answer(state,c.dataset.waiChoice);state=r.state;
    if(r.kind==='wait')say('تفكير دقيق! لا تكفي المعلومات بعد. أظهر تلميحًا آخر.','good');
    else if(r.kind==='maybe')say('هذا احتمال ممكن، لكن هل لدينا ما يكفي للتأكد؟ أظهر تلميحًا آخر.','think');
-   else if(r.kind==='enough-now'){say('اقرأ التلميحات من جديد: لدينا الآن ما يكفي لنعرف الشكل. '+helpFor(p)[state.level-1],'think');helper=state.level>=2}
-   else if(r.kind==='impossible'){say(impossibleText(p,state,c.dataset.waiChoice)+(enough(state)&&state.level>=2?' '+helpFor(p)[1]:''),'think');helper=enough(state)&&state.level>=2}
+   else if(r.kind==='enough-now'){say('اقرأ التلميحات من جديد: لدينا الآن ما يكفي لنعرف الشكل. '+HELP[state.level-1],'think');helper=state.level>=2}
+   else if(r.kind==='impossible'){say(impossibleText(p,state,c.dataset.waiChoice)+(enough(state)&&state.level>=2?' '+HELP[1]:''),'think');helper=enough(state)&&state.level>=2}
    else if(r.kind==='correct'){starNote=r.star;helper=false;say('','')}
+   const all=r.kind==='correct'&&done(state);window.uiSound?.(r.kind==='correct'?'flip':r.kind==='wait'?'match':'think');if(r.kind==='correct')setTimeout(()=>window.uiSound?.(all?'step':'match'),260);
    persist();paint();if(r.kind==='correct')root.querySelector('[data-wai-explain]').focus?.();return}
-  if(e.target.closest('[data-wai-reveal]')){state=reveal(state);say(enough(state)?'ظهر تلميح جديد. هل تستطيع الآن تحديد الشكل؟':'ظهر تلميح جديد. فكّر: هل يكفي لتحديد الشكل؟');persist();paint();return}
-  if(e.target.closest('[data-wai-help]')){const p=PUZZLES[state.index];if(!enough(state)){say(EARLY[p.focus],'think');helper=true}else{state=helpMe(state);say(helpFor(p)[state.level-1],'think');helper=true}persist();paint();return}
+  if(e.target.closest('[data-wai-reveal]')){state=reveal(state);window.uiSound?.('reveal');say(enough(state)?'ظهر تلميح جديد. هل تستطيع الآن تحديد الشكل؟':'ظهر تلميح جديد. فكّر: هل يكفي لتحديد الشكل؟');persist();paint();return}
+  if(e.target.closest('[data-wai-help]')){const p=PUZZLES[state.index];if(!enough(state)){say(EARLY,'think');helper=true}else{state=helpMe(state);say(HELP[state.level-1],'think');helper=true}persist();paint();return}
   if(e.target.closest('[data-wai-next]')){state=next(state);say('');helper=false;starNote='';persist();paint();root.querySelector('[data-wai-clues]').focus?.();return}
   if(e.target.closest('[data-wai-continue]')){if(done(state)){if(typeof acNavigate==='function')acNavigate('#lesson/geometry/2/experiment');else location.hash='#lesson/geometry/2/experiment'}return}
   if(e.target.closest('[data-wai-back]')){state.open=false;persist();root.hidden=true;const o=root.parentElement;o.querySelector('[data-wai-open]')?.focus({preventScroll:true});if(typeof tellHost==='function')tellHost('feedback',{dialogTop:o.getBoundingClientRect().top})}
