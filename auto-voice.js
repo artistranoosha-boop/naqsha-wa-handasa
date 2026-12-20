@@ -8,7 +8,7 @@
 const KEY='math-adventure.v1.madar-preferences';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
 // The learner's own choice in «تعلّمي بطريقتي» (saved by the main page) decides.
-const on=()=>{const p=read();return p.sound===true||p.reading==='listen'};
+const on=()=>{const p=read();return p.sound!==false||p.reading==='listen'};
 const core=()=>window.MadarCoreAudio;
 const framed=window.parent!==window;
 let speakingKey='',lastAuto=0;
@@ -23,7 +23,8 @@ const headBottom=()=>{try{const h=topWin.document.querySelector('header,.site-he
 const offset=()=>{try{return framed&&window.frameElement?window.frameElement.getBoundingClientRect().top:0}catch{return 0}};
 function inView(){const o=offset(),h=headBottom(),H=topWin.innerHeight;return [...document.querySelectorAll('[data-core-clip]')].filter(playable).filter(b=>{const t=b.getBoundingClientRect().top+o;return t>=h-30&&t<=H*.85}).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)}
 const recent=()=>{try{const r=JSON.parse(sessionStorage.getItem('av-recent')||'{}');return Date.now()-r.t<90000?r.k:''}catch{return ''}};const remember=k=>{try{sessionStorage.setItem('av-recent',JSON.stringify({k,t:Date.now()}))}catch{}};
-function narrate(){if(!on()||speakingKey)return false;const r=recent(),list=inView().filter(b=>b.dataset.coreClip!==r);if(!list.length)return false;const first=list[0],block=first.closest('article,section,dialog'),second=list.find(b=>b!==first&&b.closest('article,section,dialog')===block&&b.dataset.coreClip!==first.dataset.coreClip);
+function narrate(){if(!on()||speakingKey)return false;const r=recent(),list=inView().filter(b=>b.dataset.coreClip!==r);if(!list.length)return false;let first=list[0];const block=first.closest('article,section,dialog');const head=block?.querySelector(':scope :is(h1,.h-section-heading > p) > [data-core-clip]');if(head&&head!==first&&playable(head)&&head.dataset.coreClip!==r&&(head.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING))first=head;
+ const order=[...document.querySelectorAll('[data-core-clip]')],after=list.filter(b=>b!==first&&b.closest('article,section,dialog')===block&&b.dataset.coreClip!==first.dataset.coreClip&&order.indexOf(b)>order.indexOf(first)).sort((a,b)=>order.indexOf(a)-order.indexOf(b)),second=after[0];
  lastAuto=Date.now();remember(first.dataset.coreClip);if(second){core().play(first.dataset.coreClip,second.dataset.coreClip)}else first.click();return true}
 window.madarNarrate=narrate;
 if(framed){addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.madar!==true||e.data.type!=='auto-narrate')return;const ok=narrate();try{e.source.postMessage({madar:true,type:'auto-narrated',id:e.data.id,ok},location.origin)}catch{}})}
@@ -51,7 +52,9 @@ function owner(t){if(!t?.closest||t.closest(TEXT_SKIP))return null;let el=t.clos
 let timer=0,hot=null,lastKey='',lastAt=0;
 function cool(){clearTimeout(timer);hot?.classList.remove('av-hot');hot=null}
 function say(o){if(!on()||speakingKey)return;const k=o.b.dataset.coreClip;if(k===lastKey&&Date.now()-lastAt<8000)return;lastKey=k;lastAt=Date.now();playButton(o.b)}
-document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const o=owner(e.target);if(!o){cool();return}if(hot===o.el)return;cool();hot=o.el;if(on())hot.classList.add('av-hot');timer=setTimeout(()=>say(o),800)});
+// Content scrolling under a still cursor is not hovering: only a moving mouse counts.
+let moved=0;document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))moved=Date.now()},{passive:true});
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||Date.now()-moved>400)return;const o=owner(e.target);if(!o){cool();return}if(hot===o.el)return;cool();hot=o.el;if(on())hot.classList.add('av-hot');timer=setTimeout(()=>say(o),800)});
 document.addEventListener('pointerleave',cool,true);
 let downAt=null;document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')downAt={x:e.clientX,y:e.clientY,t:Date.now()}},true);
 document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||!downAt)return;const d=downAt;downAt=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||Date.now()-d.t>600)return;if(e.target.closest?.('.qs-bubble'))return;const o=owner(e.target);if(o)say(o)},true);

@@ -1,7 +1,7 @@
 'use strict';
 const key='math-adventure.v1.madar-preferences';
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}};
-let pref=read(key,{companion:null,theme:'calm',device:'auto',reading:'self',size:'medium',font:'naskh',sound:false,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches});
+let pref=read(key,{companion:null,theme:'calm',device:'auto',reading:'self',size:'medium',font:'naskh',sound:true,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches});
 const titles=['الشعاع والمستقيم','الزاوية وأنواعها','المستطيل والمربع','المثلث','المراجعة الشاملة'];
 const labels=['الأهداف','التهيئة','الاستكشاف','الشرح','التجريب','التطبيق','الرسم','التسمية','منارة الميناء','أختبر فهمي','إنجازي','مراجعة إجاباتي','الملخص'];
 const frames=new Map(),panels=new Map();let selected=0,started=false;

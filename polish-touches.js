@@ -5,7 +5,7 @@
 (()=>{
 const KEY='math-adventure.v1.madar-preferences';
 const prefs=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
-const soundOn=()=>{const p=prefs();return p.sound===true||p.reading==='listen'};
+const soundOn=()=>{const p=prefs();return p.sound!==false||p.reading==='listen'};
 const reduce=()=>{const p=(typeof preferences!=='undefined'&&preferences)||prefs();return !!p.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches};
 function stage(){const m=location.hash.match(/lesson\/geometry\/\d+\/([a-z-]+)/);document.documentElement.dataset.stage=m?m[1]:'';document.documentElement.classList.toggle('pt-reduce',reduce())}
 addEventListener('hashchange',stage);stage();
