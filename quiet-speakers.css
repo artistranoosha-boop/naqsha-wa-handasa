@@ -29,3 +29,5 @@ body:is(.reduce-motion,.h-motion-off,[data-motion=off],[data-motion=reduced]) :i
 
 /* لا أزرار معطّلة «قيد الإعداد»: النص يبقى مقروءًا بصمت */
 button.speaker-button:disabled:not([data-core-clip]),button[disabled][title="التسجيلات قيد الإعداد"]{display:none!important}
+/* One hint button: when the hint has its own reviewed recording, the generic Shams button stays out of view. */
+.h-hint:has(#feedback-actions .speaker-button[data-core-clip]:not([data-core-clip="heritage-common-hint"]):not([hidden]):not(:disabled)) .h-hint-guide .speaker-button[data-core-clip="heritage-common-hint"]{display:none!important}

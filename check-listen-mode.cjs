@@ -10,4 +10,6 @@ assert(!/preferences\.sound=preferences\.reading==="listen"/.test(read('madar.js
 assert(!/pref\.sound=pref\.reading==='listen'/.test(read('scroll-shell.js')),'choosing «أقرأ بنفسي» does not mute replies (main page)');
 // Activities that run their own dialogue wait until they are in the middle of the screen before reading their opening line.
 for(const f of ['sail-triangle.js','restore-gate.js','old-city-keys.js'])assert(read(f).includes('QuietSpeakers?.whenInView'),f+' opening line waits until in view');
+// The hint dialog shows one «استمع إلى التلميح»: the generic Shams button steps aside only when the hint has its own recording.
+assert(/\.h-hint:has\(#feedback-actions \.speaker-button\[data-core-clip\]:not\(\[data-core-clip="heritage-common-hint"\]\)/.test(read('quiet-speakers.css')),'one hint listen button');
 console.log('PASS listen mode: reviewed recordings only, global gate closed, reading by myself keeps replies, loaded on every page.');
