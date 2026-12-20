@@ -18,7 +18,7 @@ function button(key,label){const b=document.createElement('button');b.type='butt
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-core-clip]');if(b){e.preventDefault();e.stopPropagation();b.dispatchEvent(new CustomEvent('core-play',{bubbles:true}));play(b.dataset.coreClip,b.dataset.coreFollow||(b.dataset.coreLegacy?b.dataset.followUp:''))}},true);
 // Speaking the chosen companion's line is a direct answer to the learner's own tap.
 document.addEventListener('click',e=>{const c=e.target.closest?.('#choose [data-companion]');if(c){const pick=c.dataset.companion==='girl'?1:0;const src=DIR+COMPANION['companion-choose'][pick]+'.mp3';stop();const a=new Audio(src);player=a;a.play().catch(()=>{})}});
-function stationIndex(){const m=location.hash.match(/^#lesson\/geometry\/([0-4])(?:\/goals)?$/);return m?Number(m[1]):-1}
+function stationIndex(){const m=location.hash.match(/^#lesson\/geometry\/([0-4])(?:\/|\/goals)?$/);return m?Number(m[1]):-1}
 const STATIONS=[null,'station-geometry-02-angles','station-geometry-03-quadrilaterals','station-geometry-04-triangle','station-geometry-05-review'];
 const RULES=[
  // Main page (shell)
