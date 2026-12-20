@@ -33,4 +33,6 @@ for(const f of ['background','companions','elements'])assert(fs.existsSync('asse
 const act=read('activity.html');assert(act.indexOf('who-am-i.js')>act.indexOf('rectangle-compare.js'),'loads after the comparison it replaces');assert(act.includes('who-am-i.css'));
 assert(fs.existsSync('rectangle-compare.js'),'the comparison file is kept');
 assert(/min-height:(4[4-9]|[5-9]\d)px/.test(read('who-am-i.css')),'touch targets');assert(read('who-am-i.css').includes('prefers-reduced-motion'));
+// The road to the game: in the square scene the top and left sides start at the same corner; a drop there must reach the left side too.
+assert(/a\.d-b\.d\|\|a\.fit-b\.fit/.test(read('rectangle-square-story.js')),'square scene: tie between top and left decided by the strip turn');
 console.log('PASS who am I: evidence gates, no early penalty, stars by help after enough evidence, best star kept, relation riddle, varied shapes, placement and assets.');
