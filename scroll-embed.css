@@ -6,3 +6,6 @@ dialog{max-height:var(--host-dialog-height,70vh)!important;overflow-y:auto;overs
 
 /* The accordion already provides the help title in the scrolling site. */
 body[data-scroll-embed=true] .h-help .h-section-heading>h1{display:none}
+
+/* The station welcome screen above already names the station: hide the small name badge over «أهداف رحلتي». */
+.h-goals-copy>.h-kicker{display:none!important}

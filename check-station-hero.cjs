@@ -8,3 +8,4 @@ for(const f of ['index.html','scroll-preview.html'])assert(read(f).includes('sta
 const html=read('index.html');for(const id of ['lesson-title','station-buttons','stage-nav'])assert(html.includes('id="'+id+'"'),'kept '+id);
 assert(!/[0-9]/.test(js.replace(/<svg[\s\S]*?<\/svg>|'<[^']*'|\d+(?:\.\d+)?(?=[a-z%)])|[\w-]*\d[\w-]*/g,'').replace(/[^\u0600-\u06FF0-9]/g,'')),'no Latin digits in Arabic text');
 console.log('PASS station screen: five stations, companion artwork, lesson bar icons, page structure kept.');
+assert(/\.h-goals-copy>\.h-kicker\{display:none!important\}/.test(read('scroll-embed.css')),'goals page hides the repeated station-name badge');
