@@ -10,5 +10,7 @@ assert(r('scroll-shell.js').includes("font:'naskh',sound:true,"),'sound starts o
 assert(['intro','choose-boy','choose-girl','try','review','prefs'].every(k=>core.includes("'heritage-help-"+k+"'")),'how-to-play recordings are wired');
 assert(core.includes("STATIONS=['station-geometry-01-lines'")&&r('station-hero.js').includes("CLIP=['station-geometry-01-lines'"),'station 1 has its welcome recording');
 assert(!core.includes("li:nth-child(2) h2','heritage-help-hint'"),'the hint line is not on the how-to-play cards');
+assert(core.includes("'.h-shams-profile-copy > p:nth-of-type(2)','heritage-help-hint'")&&core.includes("b.dataset.coreFollow='heritage-help-hint'"),'Shams explains his hints in his profile');
+assert(av.includes('Date.now()-still<25000')&&av.includes("sessionStorage.getItem('av-idle-hint')")&&av.includes("core().play('heritage-help-hint')"),'25 seconds idle on a task with a hint plays the hint line once a session');
 assert(r('shams-error.js').includes("has?.(b+'-f')?b+'-f':b+'-m'"),'girl learners hear the boy-form clip until the girl clip exists');
 console.log('PASS auto voice: follows sound choice, core recordings only, planet sound, station goal recordings in the main page.');

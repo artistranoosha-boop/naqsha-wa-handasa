@@ -29,6 +29,7 @@ const RULES=[
  ['#prefs-title,#preferences-title','heritage-my-way-intro','استمع إلى تعريف «تعلّمي بطريقتي»'],
  ['fieldset legend',el=>({'القراءة':'heritage-my-way-read','القراءة والاستماع':'heritage-my-way-read','ألوان تريحني':'heritage-my-way-colors','الصوت والحركة':'heritage-my-way-motion','الحركة':'heritage-my-way-motion','طريقة العرض':'heritage-my-way-device'})[el.textContent.trim()],'استمع إلى شرح هذا الخيار'],
  ['#shams-profile-title','heritage-shams-intro','استمع إلى شمس يعرّف بنفسه'],
+ ['.h-shams-profile-copy > p:nth-of-type(2)','heritage-help-hint','استمع إلى شمس عن التلميح'],
  // Planet
  ['.h-world h1','ui-04-geometry','استمع إلى ترحيب كوكب الهندسة'],
  ['.h-world h1 + p','ui-16-world-choice','استمع إلى طريقة اختيار المحطة'],
@@ -52,7 +53,9 @@ const RULES=[
  ['.h-about #h-about-title','ui-09-about','استمع إلى نبذة المشروع']
 ];
 let queued=false;
-function apply(){queued=false;upgrade();for(const [sel,key,label] of RULES){document.querySelectorAll(sel).forEach(el=>{const k=typeof key==='function'?key(el):key;const have=el.querySelector(':scope > [data-core-clip]');if(have&&have.dataset.coreClip===k)return;have?.remove();if(k&&resolve(k))el.append(button(k,label))})}}
+function apply(){queued=false;upgrade();for(const [sel,key,label] of RULES){document.querySelectorAll(sel).forEach(el=>{const k=typeof key==='function'?key(el):key;const have=el.querySelector(':scope > [data-core-clip]');if(have&&have.dataset.coreClip===k)return;have?.remove();if(k&&resolve(k))el.append(button(k,label))})};
+ // Shams introduces himself, then tells how his hints help.
+ document.querySelectorAll('#shams-profile-title > [data-core-clip="heritage-shams-intro"]').forEach(b=>{b.dataset.coreFollow='heritage-help-hint'})}
 // Station 1 (ray and line): reviewed recordings for listen buttons the lesson already shows.
 function legacyKey(b){if(b.dataset.action==='play-clip'||b.dataset.action==='replay-feedback')return b.dataset.clip;if(b.dataset.action==='drawing-listen'){const p=b.closest('.drawing-panel');return p?(p.dataset.assessment!==undefined?'l01-08-quiz-draw-'+p.dataset.mode:'l01-05-draw-'+p.dataset.mode+'-prompt'):null}if(b.hasAttribute('data-h-edge-listen'))return 'l01-heritage-warmup-instruction-teacher';if(b.closest('#feedback-actions'))return dialogKey(b);return null}
 // The feedback window repeats the lesson's own message: use the recording of the matching message.

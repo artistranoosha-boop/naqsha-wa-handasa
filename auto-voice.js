@@ -58,5 +58,15 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||Date.now
 document.addEventListener('pointerleave',cool,true);
 let downAt=null;document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')downAt={x:e.clientX,y:e.clientY,t:Date.now()}},true);
 document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||!downAt)return;const d=downAt;downAt=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||Date.now()-d.t>600)return;if(e.target.closest?.('.qs-bubble'))return;const o=owner(e.target);if(o)say(o)},true);
+// Opening «مَن هو شمس؟» lets Shams introduce himself, then explain his hints.
+document.addEventListener('click',e=>{if(!e.target.closest?.('.h-shams-profile-open'))return;setTimeout(()=>{if(!on()||!core()?.has('heritage-shams-intro'))return;remember('heritage-shams-intro');core().play('heritage-shams-intro','heritage-help-hint')},450)});
+// A learner who stays on a task with a hint button for 25 seconds without touching it hears Shams
+// explain the hint button, once a session. Time spent listening does not count as idle.
+let still=Date.now();const wake=()=>{still=Date.now()};['pointerdown','keydown','input','change','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
+document.addEventListener('core-speaking',wake);
+const hintButton=()=>[...document.querySelectorAll('button')].find(b=>/تلميح/.test(b.textContent)&&!b.closest('dialog')&&visible(b)&&!b.disabled&&(()=>{const t=b.getBoundingClientRect().top+offset();return t>=headBottom()-30&&t<=topWin.innerHeight})());
+setInterval(()=>{if(document.hidden||!on()||speakingKey||Date.now()-still<25000)return;try{if(sessionStorage.getItem('av-idle-hint'))return}catch{return}
+ if(document.querySelector('dialog[open]'))return;try{if(topWin!==window&&topWin.document.querySelector('dialog[open]'))return}catch{}
+ if(!hintButton()||!core()?.has('heritage-help-hint'))return;try{sessionStorage.setItem('av-idle-hint','1')}catch{}core().play('heritage-help-hint')},5000);
 const st=document.createElement('style');st.textContent='.av-hot{border-radius:.5em;box-shadow:0 0 0 .25em #fff3c4;background:#fff8dc;transition:background .3s}';document.head.append(st);
 })();
