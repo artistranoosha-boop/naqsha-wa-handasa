@@ -1,0 +1,76 @@
+/* «من أنا؟» (who-am-i.js): site colours, Kufi headings, embroidery artwork from the teacher's kit. */
+.wai{--wai-ink:var(--v-ink,#142b52);--wai-brand:var(--v-brand,#1656c8);--wai-dark:var(--v-dark,#103d85);--wai-gold:#f4bf43}
+.wai-sprite,.wai-face,.wai-clue,.wai-explain{background-image:url(assets/game/who-am-i/elements.webp);background-repeat:no-repeat}
+.wai-s-back{background-size:624.648% 209.198%;background-position:6.510% 3.888%;aspect-ratio:284/424}
+.wai-s-front{background-size:599.324% 208.216%;background-position:34.912% 3.688%;aspect-ratio:296/426}
+.wai-s-gold{background-size:475.603% 242.350%;background-position:34.832% 90.595%;aspect-ratio:373/366}
+.wai-s-green{background-size:476.882% 243.014%;background-position:65.121% 90.613%;aspect-ratio:372/365}
+.wai-s-turquoise{background-size:476.882% 242.350%;background-position:95.720% 90.595%;aspect-ratio:372/366}
+.wai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.wai-head h2{margin:0;font-family:Kufi,Arial,sans-serif;font-size:clamp(1.35rem,2.4vw,2rem);color:var(--wai-ink)}
+.wai-instruction{margin:6px 0 0;font-size:1.12rem;line-height:1.8;color:var(--wai-ink)}
+.wai-count{padding:6px 14px;border-radius:999px;background:#fff9e8;border:2px solid var(--wai-gold);font-family:Kufi,Arial,sans-serif;font-size:.95rem;color:var(--wai-ink)}
+.wai-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(150px,.62fr) minmax(0,.95fr);grid-template-rows:1fr auto;gap:10px 18px;padding:22px 22px 18px;border-radius:26px;overflow:hidden;min-height:480px;
+ background:url(assets/game/who-am-i/background.webp) center bottom/cover no-repeat;border:2px solid #e9c46a;box-shadow:0 10px 26px #19385718}
+.wai-main{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:10px;z-index:1}
+.wai-clues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;outline:none}
+.wai-clue{min-height:62px;display:flex;align-items:center;padding:10px 24% 10px 22px;background-size:379.060% 515.698%;background-position:98.469% 23.077%;font-family:Kufi,Arial,sans-serif;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.7;color:#4a2a10;animation:wai-in .35s ease-out}
+.wai-clue-hidden{color:#b08a55;justify-content:center;opacity:.55;font-size:1.4rem}
+.wai-clue-spare{visibility:hidden}
+.wai-ask{margin:4px 0 0;font-family:Kufi,Arial,sans-serif;font-size:1.1rem;color:var(--wai-ink);background:#ffffffd9;border-radius:12px;padding:4px 12px;align-self:flex-start}
+.wai-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body .wai-option{min-height:64px;padding:10px 8px;border-radius:16px;background:#fffaf0;color:var(--wai-ink);border:3px solid var(--wai-brand);box-shadow:0 0 0 2px var(--wai-gold),0 4px 0 #c9b27a;font-family:Kufi,Arial,sans-serif;font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.5}
+html body .wai-option:disabled{opacity:.6;cursor:default;transform:none}
+.wai-message{min-height:3.4em;margin:2px 0 0;padding:10px 14px;border-radius:14px;background:#ffffffee;border:1.5px solid var(--v-edge,#bfd2ec);font-size:1.08rem;line-height:1.8;color:var(--wai-ink)}
+.wai-message:empty{visibility:hidden}
+.wai-message[data-tone=good]{border-color:#1a9e6a;background:#effaf4}
+.wai-message[data-tone=think]{border-color:var(--wai-gold);background:#fffaeb}
+.wai-cardzone{grid-column:2;grid-row:1/3;align-self:end;display:flex;flex-direction:column;align-items:center;padding-bottom:6px;perspective:900px;z-index:1}
+.wai-card{position:relative;width:min(100%,200px);aspect-ratio:284/424;transform-style:preserve-3d;transition:transform .55s ease}
+.wai-card.flipped{transform:rotateY(180deg)}
+.wai-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 8px 10px #3b240f40)}
+.wai-front{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center}
+.wai-front svg{width:88%;height:auto}
+.wai-stand{display:block;width:76%;height:26px;margin-top:-8px;border-radius:8px 8px 4px 4px;background:linear-gradient(#c98a4b,#9a6131);box-shadow:0 4px 8px #3b240f40}
+.wai-people{grid-column:3;grid-row:1;position:relative;align-self:end;min-height:250px;z-index:0}
+.wai-companions{position:absolute;inset-inline:0;bottom:0;margin-inline:auto;width:min(100%,340px);background:url(assets/game/who-am-i/companions.webp) no-repeat}
+.wai-c-girl{background-size:259.067% 107.581%;background-position:7.980% 42.553%;aspect-ratio:772/620}
+.wai-c-boy{background-size:255.754% 107.581%;background-position:90.148% 42.553%;aspect-ratio:782/620}
+.wai-shams{position:absolute;top:-6px;inset-inline-start:8%;width:90px;z-index:2;animation:wai-hover 3s ease-in-out infinite}
+.wai-stars{grid-column:3;grid-row:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;z-index:1;background:#ffffffd9;border-radius:16px;padding:8px 10px}
+.wai-star-count{display:inline-flex;align-items:center;gap:6px;font-family:Kufi,Arial,sans-serif;font-size:.92rem;color:var(--wai-ink)}
+.wai-star-count .wai-sprite{width:34px}
+.wai-star-legend{flex-basis:100%;margin:0;text-align:center;font-size:.85rem;line-height:1.6;color:var(--wai-ink)}
+.wai-helper{margin-top:14px;padding:12px 16px;border-radius:18px;background:#fff;border:2px dashed var(--wai-gold)}
+.wai-helper p{margin:0 0 6px;font-family:Kufi,Arial,sans-serif;color:var(--wai-ink)}
+.wai-helper svg{width:min(100%,420px);display:block;margin-inline:auto}
+.wai-explain{margin-top:14px;padding:22px 30px;border-radius:18px;background:#fbf1dc;border:2px solid #d9b77a;box-shadow:inset 0 0 0 4px #fff6e3;outline:none;animation:wai-in .35s ease-out}
+.wai-explain p{margin:0 0 8px;font-size:1.12rem;line-height:1.9;color:#3d2a12}
+.wai-ex-title{font-family:Kufi,Arial,sans-serif;font-size:1.3rem!important;color:var(--wai-ink)!important}
+.wai-star-line{display:flex;align-items:center;gap:10px;font-family:Kufi,Arial,sans-serif}
+.wai-star-line .wai-sprite{width:44px;flex:none}
+.wai-controls{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.wai-controls button{min-height:48px;min-width:130px;flex:1}
+.wai button:disabled{opacity:.55;cursor:not-allowed}
+@keyframes wai-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wai-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:900px){
+ .wai-stage{grid-template-columns:minmax(0,1fr) minmax(130px,.55fr);grid-template-rows:auto auto auto;min-height:0;padding:14px;background-size:auto 100%}
+ .wai-people{grid-column:1/3;grid-row:1;min-height:170px}
+ .wai-companions{width:min(70%,260px)}
+ .wai-shams{width:66px}
+ .wai-main{grid-column:1;grid-row:2}
+ .wai-cardzone{grid-column:2;grid-row:2;align-self:start}
+ .wai-stars{grid-column:1/3;grid-row:3}
+}
+@media(max-width:560px){
+ .wai-stage{grid-template-columns:1fr}
+ .wai-people{grid-column:1;min-height:140px}
+ .wai-cardzone{grid-column:1;grid-row:2}.wai-card{width:140px}
+ .wai-main{grid-column:1;grid-row:3}
+ .wai-stars{grid-column:1;grid-row:4}
+ .wai-options{grid-template-columns:1fr}
+ .wai-clue{padding:8px 24% 8px 14px;min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){.wai-card,.wai-clue,.wai-explain,.wai-shams{transition:none!important;animation:none!important}}
+body.reduce-motion .wai-card,body.reduce-motion .wai-clue,body.reduce-motion .wai-explain,body.reduce-motion .wai-shams,.h-motion-off .wai-card,.h-motion-off .wai-clue,.h-motion-off .wai-explain,.h-motion-off .wai-shams{transition:none!important;animation:none!important}
