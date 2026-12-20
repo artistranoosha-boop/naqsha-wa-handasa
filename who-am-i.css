@@ -74,3 +74,7 @@ html body .wai-option:disabled{opacity:.6;cursor:default;transform:none}
 }
 @media(prefers-reduced-motion:reduce){.wai-card,.wai-clue,.wai-explain,.wai-shams{transition:none!important;animation:none!important}}
 body.reduce-motion .wai-card,body.reduce-motion .wai-clue,body.reduce-motion .wai-explain,body.reduce-motion .wai-shams,.h-motion-off .wai-card,.h-motion-off .wai-clue,.h-motion-off .wai-explain,.h-motion-off .wai-shams{transition:none!important;animation:none!important}
+/* The message line and its quiet «استمع» button sit together. */
+.wai .wai-said{display:flex;align-items:flex-start;gap:6px}
+.wai .wai-said .wai-message{flex:1}
+.wai .wai-said .wai-listen[hidden]{display:none}

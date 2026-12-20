@@ -78,6 +78,15 @@ function impossibleText(p,s,choice){const shown=p.clues.slice(0,s.revealed).join
  if(choice==='square'&&/أطول|٦ وحدات/.test(shown))return 'في المربع تتساوى الأضلاع الأربعة. هل أضلاعي كلها متساوية؟';
  return 'هل تنطبق كل التلميحات الظاهرة على هذا الشكل؟ أعد قراءتها.'}
 
+// Recorded lines (assets/audio/l03-whoami-*.mp3); each written text has its own clip.
+const V='l03-whoami-';
+const CLUE_KEY={'لي أربعة أضلاع.':'clue-sides','زواياي الأربع قائمة.':'clue-angles','أضلاعي الأربعة متساوية.':'clue-equal','كل ضلعين متقابلين متساويان، ولي ضلعان أطول من الضلعين الآخرين.':'clue-opposite','لي ضلعان طول كلٍّ منهما ٦ وحدات، وضلعان طول كلٍّ منهما ٣ وحدات.':'clue-6-3','طول كل ضلع من أضلاعي ٤ وحدات.':'clue-4'};
+const clueKey=c=>CLUE_KEY[c]?V+CLUE_KEY[c]:'';
+function impossibleKey(p,s,choice){const shown=p.clues.slice(0,s.revealed).join(' ');
+ if(choice==='rect'&&/الأربعة متساوية|كل ضلع من أضلاعي/.test(shown))return V+'not-rect';
+ if(choice==='square'&&/أطول|٦ وحدات/.test(shown))return V+'not-square';
+ return V+'recheck'}
+
 function mount(outer,eligible){
  const pending=[...outer.querySelectorAll('.story-conversation>p')].find(p=>p.textContent.includes('مقارنة الإطارين في المشهد التالي'));pending?.remove();
  outer.querySelectorAll('[data-cmp-open],[data-cmp-root]').forEach(el=>el.remove());
@@ -85,19 +94,19 @@ function mount(outer,eligible){
  if(!eligible){open?.remove();root?.remove();return}
  if(!root){root=document.createElement('section');root.className='rectangle-compare wai';root.dataset.waiRoot='true';outer.append(root);bind(root)}
  if(!open){open=document.createElement('button');open.className='button';open.dataset.waiOpen='true';open.textContent='نلعب: من أنا؟';outer.querySelector('.story-conversation')?.append(open);
-  open.addEventListener('click',()=>{root.waiOpen();root.hidden=false;root.querySelector('h2').focus({preventScroll:true});if(typeof tellHost==='function')tellHost('feedback',{dialogTop:root.getBoundingClientRect().top});else root.scrollIntoView({behavior:preferences.reduce?'instant':'smooth'})})}
+  open.addEventListener('click',()=>{root.waiOpen();root.waiNarrate?.();root.hidden=false;root.querySelector('h2').focus({preventScroll:true});if(typeof tellHost==='function')tellHost('feedback',{dialogTop:root.getBoundingClientRect().top});else root.scrollIntoView({behavior:preferences.reduce?'instant':'smooth'})})}
  root.hidden=!normalize(madarState.drafts.whoAmI).open;
 }
 
 function bind(root){
- let state=normalize(madarState.drafts.whoAmI),message='',tone='',helper=false,starNote='';
+ let state=normalize(madarState.drafts.whoAmI),message='',tone='',helper=false,starNote='',voice=[];
  const companion=()=>preferences?.companion==='girl'?'girl':'boy';
  root.innerHTML=`<div class="wai-head"><div><h2 tabindex="-1">من أنا؟ اكتشف الشكل من صفاته</h2><p class="wai-instruction">اقرأ التلميح، وفكّر: هل تستطيع تحديد الشكل؟</p></div><span class="wai-count" data-wai-count></span></div>
  <div class="wai-stage">
   <div class="wai-main">
    <ol class="wai-clues" tabindex="-1" aria-label="التلميحات" data-wai-clues></ol>
    <div class="wai-options" role="group" aria-label="اختر إجابتك">${CHOICES.map(([k,t])=>`<button type="button" class="wai-option" data-wai-choice="${k}">${t}</button>`).join('')}</div>
-   <p class="wai-message" role="status" aria-live="polite" data-wai-message></p>
+   <div class="wai-said"><p class="wai-message" role="status" aria-live="polite" data-wai-message></p><button type="button" class="speaker-button wai-listen" data-wai-listen data-core-managed="1" aria-label="استمع" title="استمع" hidden>${typeof speakerIcon==='string'?speakerIcon:''}</button></div>
   </div>
   <div class="wai-cardzone"><div class="wai-card" data-wai-card role="img"><div class="wai-face wai-back wai-sprite wai-s-back"></div><div class="wai-face wai-front wai-sprite wai-s-front" data-wai-front></div></div><span class="wai-stand" aria-hidden="true"></span></div>
   <div class="wai-people" aria-hidden="true"><span class="bird-sprite h-shams wai-shams"></span><span class="wai-companions" data-wai-people></span></div>
@@ -125,6 +134,7 @@ function bind(root){
   root.querySelector('[data-wai-front]').innerHTML=state.flipped?shapeSVG(v,true):'';
   root.querySelectorAll('[data-wai-choice]').forEach(b=>{b.disabled=state.flipped});
   const msg=root.querySelector('[data-wai-message]');msg.textContent=message;msg.dataset.tone=tone;
+  const lb=root.querySelector('[data-wai-listen]'),k=voice.filter(x=>window.MadarCoreAudio?.has(x));lb.hidden=!k.length||!preferences.sound;if(k.length){lb.dataset.coreClip=k[0];if(k[1])lb.dataset.coreFollow=k[1];else delete lb.dataset.coreFollow}else delete lb.dataset.coreClip;
   const h=root.querySelector('[data-wai-helper]');h.hidden=!helper||state.flipped;if(!h.hidden)h.innerHTML='<p>مثال مساعد (ليس الشكل المخفي):</p>'+helperSVG();
   const ex=root.querySelector('[data-wai-explain]');ex.hidden=!state.flipped;
   if(state.flipped){const star=state.solved[p.id],ok=p.answer==='square'?SQUARE_OK:RECT_OK;ex.innerHTML=`<p class="wai-ex-title">${p.answer==='square'?'أنا مربع!':'أنا مستطيل!'}</p><p>${ok}</p>${starNote?`<p class="wai-star-line"><span class="wai-sprite wai-s-${starNote}" aria-hidden="true"></span>${STAR_TEXT[starNote]}</p>`:''}`}
@@ -135,20 +145,23 @@ function bind(root){
   root.querySelector('[data-wai-next]').disabled=!state.flipped;
   const cont=root.querySelector('[data-wai-continue]');cont.disabled=!done(state);cont.title=done(state)?'':'حلّ لغزَي المربع والمستطيل لتنتقل';
  }
- const say=(t,k='')=>{message=t;tone=k};
+ const say=(t,k='',keys=[])=>{message=t;tone=k;voice=keys};
+ // Answers to the learner's own choices are heard whenever sound is on; the opening instruction only in «أستمع وأتابع النص».
+ const speak=(narration)=>{if(voice.length)window.uiVoice?.(voice[0],{next:voice[1],narration})};
+ root.waiNarrate=()=>{const p=PUZZLES[state.index];voice=[V+'intro',clueKey(p.clues[0])];paint();speak(true)};
  root.addEventListener('click',e=>{
   const c=e.target.closest('[data-wai-choice]');
   if(c){const p=PUZZLES[state.index],r=answer(state,c.dataset.waiChoice);state=r.state;
-   if(r.kind==='wait')say('تفكير دقيق! لا تكفي المعلومات بعد. أظهر تلميحًا آخر.','good');
-   else if(r.kind==='maybe')say('هذا احتمال ممكن، لكن هل لدينا ما يكفي للتأكد؟ أظهر تلميحًا آخر.','think');
-   else if(r.kind==='enough-now'){say('اقرأ التلميحات من جديد: لدينا الآن ما يكفي لنعرف الشكل. '+HELP[state.level-1],'think');helper=state.level>=2}
-   else if(r.kind==='impossible'){say(impossibleText(p,state,c.dataset.waiChoice)+(enough(state)&&state.level>=2?' '+HELP[1]:''),'think');helper=enough(state)&&state.level>=2}
-   else if(r.kind==='correct'){starNote=r.star;helper=false;say('','')}
+   if(r.kind==='wait')say('تفكير دقيق! لا تكفي المعلومات بعد. أظهر تلميحًا آخر.','good',[V+'wait']);
+   else if(r.kind==='maybe')say('هذا احتمال ممكن، لكن هل لدينا ما يكفي للتأكد؟ أظهر تلميحًا آخر.','think',[V+'maybe']);
+   else if(r.kind==='enough-now'){say('اقرأ التلميحات من جديد: لدينا الآن ما يكفي لنعرف الشكل. '+HELP[state.level-1],'think',[V+'enough',V+'help-'+state.level]);helper=state.level>=2}
+   else if(r.kind==='impossible'){say(impossibleText(p,state,c.dataset.waiChoice)+(enough(state)&&state.level>=2?' '+HELP[1]:''),'think',[impossibleKey(p,state,c.dataset.waiChoice),enough(state)&&state.level>=2?V+'help-2':'']);helper=enough(state)&&state.level>=2}
+   else if(r.kind==='correct'){starNote=r.star;helper=false;say('','',[V+(p.answer==='square'?'square':'rect'),V+'star-'+r.star])}
    const all=r.kind==='correct'&&done(state);window.uiSound?.(r.kind==='correct'?'flip':r.kind==='wait'?'match':'think');if(r.kind==='correct')setTimeout(()=>window.uiSound?.(all?'step':'match'),260);
-   persist();paint();if(r.kind==='correct')root.querySelector('[data-wai-explain]').focus?.();return}
-  if(e.target.closest('[data-wai-reveal]')){state=reveal(state);window.uiSound?.('reveal');say(enough(state)?'ظهر تلميح جديد. هل تستطيع الآن تحديد الشكل؟':'ظهر تلميح جديد. فكّر: هل يكفي لتحديد الشكل؟');persist();paint();return}
-  if(e.target.closest('[data-wai-help]')){const p=PUZZLES[state.index];if(!enough(state)){say(EARLY,'think');helper=true}else{state=helpMe(state);say(HELP[state.level-1],'think');helper=true}persist();paint();return}
-  if(e.target.closest('[data-wai-next]')){state=next(state);say('');helper=false;starNote='';persist();paint();root.querySelector('[data-wai-clues]').focus?.();return}
+   persist();paint();if(r.kind==='correct'){root.querySelector('[data-wai-explain]').focus?.();setTimeout(()=>speak(false),700)}else speak(false);return}
+  if(e.target.closest('[data-wai-reveal]')){const was=state.revealed;state=reveal(state);window.uiSound?.('reveal');say(enough(state)?'ظهر تلميح جديد. هل تستطيع الآن تحديد الشكل؟':'ظهر تلميح جديد. فكّر: هل يكفي لتحديد الشكل؟','',state.revealed>was?[clueKey(PUZZLES[state.index].clues[state.revealed-1])]:[]);persist();paint();setTimeout(()=>speak(false),250);return}
+  if(e.target.closest('[data-wai-help]')){const p=PUZZLES[state.index];if(!enough(state)){say(EARLY,'think',[V+'early']);helper=true}else{state=helpMe(state);say(HELP[state.level-1],'think',[V+'help-'+state.level]);helper=true}persist();paint();speak(false);return}
+  if(e.target.closest('[data-wai-next]')){state=next(state);say('','',[clueKey(PUZZLES[state.index].clues[0])]);helper=false;starNote='';persist();paint();root.querySelector('[data-wai-clues]').focus?.();speak(true);return}
   if(e.target.closest('[data-wai-continue]')){if(done(state)){if(typeof acNavigate==='function')acNavigate('#lesson/geometry/2/experiment');else location.hash='#lesson/geometry/2/experiment'}return}
   if(e.target.closest('[data-wai-back]')){state.open=false;persist();root.hidden=true;const o=root.parentElement;o.querySelector('[data-wai-open]')?.focus({preventScroll:true});if(typeof tellHost==='function')tellHost('feedback',{dialogTop:o.getBoundingClientRect().top})}
  });

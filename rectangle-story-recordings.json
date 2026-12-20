@@ -1,0 +1,292 @@
+{
+  "status": "recorded",
+  "scenes": "شرح المستطيل والمربع (حكاية إطار النافذة، نختبر زوايا الإطار، سرّ الإطار المربّع) ولعبة «من أنا؟»",
+  "route": "#lesson/geometry/2/explain",
+  "form": "صيغة الولد فقط (صيغة البنت لاحقًا)",
+  "model": "eleven_v4",
+  "takes": "توليد واحد لكل مقطع",
+  "credits": 2127,
+  "loudness": "two-pass loudnorm I=-16 TP=-1.5 LRA=11, mp3 128k 44.1kHz",
+  "clips": {
+    "l03-square-angles-complete": {
+      "file": "assets/audio/l03-square-angles-complete.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.05,
+      "text": "أَحْسَنْتَ المُلاحَظَة! زَوايا المُرَبَّعِ الأَرْبَعُ قائِمَة."
+    },
+    "l03-square-angles-teacher": {
+      "file": "assets/audio/l03-square-angles-teacher.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 9.56,
+      "text": "قارَنّا أَطْوالَ الأَضْلاعِ الأَرْبَعَة. لِنَفْحَصِ الزَّوايا الآن. اخْتَرْ زاوِيَة، ثُمَّ ضَعِ الأَداةَ وَدَوِّرْها حَتّى تَنْطَبِقَ عَلى ضِلْعَيِ الزّاوِيَة."
+    },
+    "l03-square-hint-angles": {
+      "file": "assets/audio/l03-square-hint-angles.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.12,
+      "text": "طابِقْ نُقْطَةَ الأَداةِ مَعَ النُّقْطَةِ الذَّهَبِيَّة، ثُمَّ دَوِّرْها حَتّى يَنْطَبِقَ ضِلْعاها عَلى ضِلْعَيِ الزّاوِيَة."
+    },
+    "l03-square-hint-sides": {
+      "file": "assets/audio/l03-square-hint-sides.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.97,
+      "text": "ثَبِّتْ بِدايَةَ الشَّريطِ عِنْدَ بِدايَةِ الضِّلْع، ثُمَّ انْظُرْ إِلى النِّهايَة. دَوِّرْهُ إِذا كانَ الضِّلْعُ رَأْسِيًّا."
+    },
+    "l03-square-rotate": {
+      "file": "assets/audio/l03-square-rotate.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.05,
+      "text": "دَوِّرِ الأَداةَ حَتّى تُصْبِحَ في اتِّجاهِ الجُزْءِ الَّذي اخْتَرْتَه."
+    },
+    "l03-square-side-correct": {
+      "file": "assets/audio/l03-square-side-correct.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.68,
+      "text": "تَطابَقَ الشَّريطُ مَعَ الضِّلْعِ في البِدايَةِ وَالنِّهايَة؛ لَهُما الطّولُ نَفْسُه."
+    },
+    "l03-square-sides-complete": {
+      "file": "assets/audio/l03-square-sides-complete.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.96,
+      "text": "اسْتَخْدَمْنا الشَّريطَ نَفْسَهُ مَعَ الأَضْلاعِ الأَرْبَعَة؛ فَهِيَ مُتَساوِيَة. لِنَفْحَصِ الزَّوايا الآن."
+    },
+    "l03-square-sides-teacher": {
+      "file": "assets/audio/l03-square-sides-teacher.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 8.83,
+      "text": "لَدَيْنا إِطارٌ جَديد. لِنَتَحَقَّقْ مِنْ أَطْوالِ أَضْلاعِه. اخْتَرْ ضِلْعًا، ثُمَّ ضَعِ الشَّريطَ الأَزْرَقَ عَلَيْهِ وَدَوِّرْهُ عِنْدَ الحاجَة."
+    },
+    "l03-story-angles-complete": {
+      "file": "assets/audio/l03-story-angles-complete.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.21,
+      "text": "اخْتَبَرْنا الزَّوايا الأَرْبَع. كُلُّ زَوايا المُسْتَطيلِ قائِمَة."
+    },
+    "l03-story-angles-correct": {
+      "file": "assets/audio/l03-story-angles-correct.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 3.63,
+      "text": "تَطابَقَتِ الزّاوِيَتان؛ هٰذِهِ زاوِيَةٌ قائِمَة."
+    },
+    "l03-story-angles-hint": {
+      "file": "assets/audio/l03-story-angles-hint.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 9.17,
+      "text": "ثَبِّتْ نُقْطَةَ الأَداةِ عِنْدَ رَأْسِ الزّاوِيَة، ثُمَّ دَوِّرْها حَتّى يَسيرَ كُلُّ ضِلْعٍ مِنْها عَلى أَحَدِ ضِلْعَيْ زاوِيَةِ الإِطار."
+    },
+    "l03-story-angles-intro": {
+      "file": "assets/audio/l03-story-angles-intro.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 11.81,
+      "text": "لِنَخْتَبِرْ زَوايا الإِطارِ بِزاوِيَةِ المُثَلَّثِ القائِم. اخْتَرْ زاوِيَةَ الإِطار، وَضَعْ زاوِيَةَ الأَداةِ عَلَيْها، وَدَوِّرِ الأَداةَ حَتّى يَنْطَبِقَ ضِلْعاها عَلى ضِلْعَيِ الزّاوِيَة."
+    },
+    "l03-story-angles-rotate": {
+      "file": "assets/audio/l03-story-angles-rotate.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 7.39,
+      "text": "نُقْطَةُ الأَداةِ في مَكانِها. دَوِّرْها حَتّى يَنْطَبِقَ ضِلْعا الزّاوِيَةِ القائِمَةِ عَلى ضِلْعَيْ زاوِيَةِ الإِطار."
+    },
+    "l03-story-frame-bird": {
+      "file": "assets/audio/l03-story-frame-bird.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.03,
+      "text": "تَتَبَّعِ الأَشْرِطَةَ المُلَوَّنَة، ثُمَّ ابْحَثْ عَنِ النِّقاطِ الذَّهَبِيَّةِ عِنْدَ أَرْكانِ الإِطار."
+    },
+    "l03-story-frame-child": {
+      "file": "assets/audio/l03-story-frame-child.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 4.75,
+      "text": "سَأَلْمِسُ الأَضْلاعَ وَالرُّؤوسَ واحِدًا واحِدًا، وَأُلاحِظُ عَدَدَها."
+    },
+    "l03-story-frame-complete": {
+      "file": "assets/audio/l03-story-frame-complete.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 7.08,
+      "text": "أَحْسَنْتَ! اكْتَشَفْنا أَرْبَعَةَ أَضْلاعٍ وَأَرْبَعَةَ رُؤوس. الخُطْوَةُ التّالِيَةُ هِيَ فَحْصُ الزَّوايا."
+    },
+    "l03-story-frame-intro": {
+      "file": "assets/audio/l03-story-frame-intro.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.33,
+      "text": "لِلإِطارِ أَضْلاعٌ مُسْتَقيمَة. وَأَيْنَما يَلْتَقي ضِلْعانِ نَجِدُ رَأْسًا."
+    },
+    "l03-story-frame-side": {
+      "file": "assets/audio/l03-story-frame-side.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.33,
+      "text": "هٰذا ضِلْعٌ مِنْ أَضْلاعِ الإِطار؛ قِطْعَةٌ مُسْتَقيمَةٌ بَيْنَ رَأْسَيْن."
+    },
+    "l03-story-frame-vertex": {
+      "file": "assets/audio/l03-story-frame-vertex.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.6,
+      "text": "هٰذا رَأْسٌ مِنْ رُؤوسِ الإِطار؛ هُنا يَلْتَقي ضِلْعان."
+    },
+    "l03-whoami-clue-4": {
+      "file": "assets/audio/l03-whoami-clue-4.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 3.71,
+      "text": "طولُ كُلِّ ضِلْعٍ مِنْ أَضْلاعي أَرْبَعُ وَحَدات."
+    },
+    "l03-whoami-clue-6-3": {
+      "file": "assets/audio/l03-whoami-clue-6-3.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.71,
+      "text": "لي ضِلْعانِ طولُ كُلٍّ مِنْهُما سِتُّ وَحَدات، وَضِلْعانِ طولُ كُلٍّ مِنْهُما ثَلاثُ وَحَدات."
+    },
+    "l03-whoami-clue-angles": {
+      "file": "assets/audio/l03-whoami-clue-angles.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 2.51,
+      "text": "زَوايايَ الأَرْبَعُ قائِمَة."
+    },
+    "l03-whoami-clue-equal": {
+      "file": "assets/audio/l03-whoami-clue-equal.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 2.77,
+      "text": "أَضْلاعي الأَرْبَعَةُ مُتَساوِيَة."
+    },
+    "l03-whoami-clue-opposite": {
+      "file": "assets/audio/l03-whoami-clue-opposite.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.92,
+      "text": "كُلُّ ضِلْعَيْنِ مُتَقابِلَيْنِ مُتَساوِيان، وَلي ضِلْعانِ أَطْوَلُ مِنَ الضِّلْعَيْنِ الآخَرَيْن."
+    },
+    "l03-whoami-clue-sides": {
+      "file": "assets/audio/l03-whoami-clue-sides.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 2.12,
+      "text": "لي أَرْبَعَةُ أَضْلاع."
+    },
+    "l03-whoami-early": {
+      "file": "assets/audio/l03-whoami-early.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.44,
+      "text": "لَمْ تَكْتَمِلِ الأَدِلَّةُ بَعْد. أَظْهِرْ تَلْميحًا آخَر، وَانْظُرْ إِلى الأَضْلاع: هَلْ هِيَ كُلُّها مُتَساوِيَة؟"
+    },
+    "l03-whoami-enough": {
+      "file": "assets/audio/l03-whoami-enough.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.07,
+      "text": "اقْرَأِ التَّلْميحاتِ مِنْ جَديد: لَدَيْنا الآنَ ما يَكْفي لِنَعْرِفَ الشَّكْل."
+    },
+    "l03-whoami-help-1": {
+      "file": "assets/audio/l03-whoami-help-1.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 10.92,
+      "text": "لِلْمُرَبَّعِ وَلِلْمُسْتَطيلِ أَرْبَعُ زَوايا قائِمَة. افْحَصِ الأَضْلاع: هَلْ هِيَ كُلُّها مُتَساوِيَة، أَمْ كُلُّ ضِلْعَيْنِ مُتَقابِلَيْنِ فَقَط؟"
+    },
+    "l03-whoami-help-2": {
+      "file": "assets/audio/l03-whoami-help-2.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 17.55,
+      "text": "انْظُرْ إِلى المِثال: إِذا تَساوَتِ الأَضْلاعُ الأَرْبَعَةُ فَالشَّكْلُ مُرَبَّع، وَإِذا تَساوى كُلُّ ضِلْعَيْنِ مُتَقابِلَيْنِ وَكانَ ضِلْعانِ أَطْوَلَ مِنَ الآخَرَيْنِ فَهُوَ مُسْتَطيل. اقْرَأِ التَّلْميحَ الأَخيرَ مَرَّةً أُخْرى، ثُمَّ اخْتَرْ."
+    },
+    "l03-whoami-intro": {
+      "file": "assets/audio/l03-whoami-intro.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 7.63,
+      "text": "مَنْ أَنا؟ اكْتَشِفِ الشَّكْلَ مِنْ صِفاتِه. اقْرَأِ التَّلْميح، وَفَكِّرْ: هَلْ تَسْتَطيعُ تَحْديدَ الشَّكْل؟"
+    },
+    "l03-whoami-maybe": {
+      "file": "assets/audio/l03-whoami-maybe.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 6.69,
+      "text": "هٰذا احْتِمالٌ مُمْكِن، لٰكِنْ هَلْ لَدَيْنا ما يَكْفي لِلتَّأَكُّد؟ أَظْهِرْ تَلْميحًا آخَر."
+    },
+    "l03-whoami-not-rect": {
+      "file": "assets/audio/l03-whoami-not-rect.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 7.16,
+      "text": "اقْرَأِ التَّلْميحات: أَضْلاعي الأَرْبَعَةُ لَها الطّولُ نَفْسُه. أَيُّ شَكْلٍ تَتَساوى أَضْلاعُهُ الأَرْبَعَة؟"
+    },
+    "l03-whoami-not-square": {
+      "file": "assets/audio/l03-whoami-not-square.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.64,
+      "text": "في المُرَبَّعِ تَتَساوى الأَضْلاعُ الأَرْبَعَة. هَلْ أَضْلاعي كُلُّها مُتَساوِيَة؟"
+    },
+    "l03-whoami-recheck": {
+      "file": "assets/audio/l03-whoami-recheck.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.07,
+      "text": "هَلْ تَنْطَبِقُ كُلُّ التَّلْميحاتِ الظّاهِرَةِ عَلى هٰذا الشَّكْل؟ أَعِدْ قِراءَتَها."
+    },
+    "l03-whoami-rect": {
+      "file": "assets/audio/l03-whoami-rect.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 7.08,
+      "text": "أَنا مُسْتَطيل! أَحْسَنْتَ! زَواياهُ الأَرْبَعُ قائِمَة، وَكُلُّ ضِلْعَيْنِ مُتَقابِلَيْنِ مُتَساوِيان."
+    },
+    "l03-whoami-square": {
+      "file": "assets/audio/l03-whoami-square.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 6.35,
+      "text": "أَنا مُرَبَّع! أَحْسَنْتَ! زَواياهُ الأَرْبَعُ قائِمَة، وَأَضْلاعُهُ الأَرْبَعَةُ مُتَساوِيَة."
+    },
+    "l03-whoami-star-gold": {
+      "file": "assets/audio/l03-whoami-star-gold.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.75,
+      "text": "نَجْمَةٌ ذَهَبِيَّة: تَوَصَّلْتَ إِلى الإِجابَةِ دونَ مُساعَدَةٍ إِضافِيَّة."
+    },
+    "l03-whoami-star-green": {
+      "file": "assets/audio/l03-whoami-star-green.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.44,
+      "text": "نَجْمَةٌ خَضْراء: تَوَصَّلْتَ إِلى الإِجابَةِ بَعْدَ تَلْميحٍ مُساعِد."
+    },
+    "l03-whoami-star-turquoise": {
+      "file": "assets/audio/l03-whoami-star-turquoise.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 5.8,
+      "text": "نَجْمَةٌ تُرْكُوازِيَّة: تَوَصَّلْتَ إِلى الإِجابَةِ بَعْدَ شَرْحٍ مُوَجَّهٍ وَإِعادَةِ المُحاوَلَة."
+    },
+    "l03-whoami-wait": {
+      "file": "assets/audio/l03-whoami-wait.mp3",
+      "speaker": "teacher",
+      "voice": "سارة (Sara) — صوت المعلمة المعتمد",
+      "duration": 4.83,
+      "text": "تَفْكيرٌ دَقيق! لا تَكْفي المَعْلوماتُ بَعْد. أَظْهِرْ تَلْميحًا آخَر."
+    }
+  }
+}
