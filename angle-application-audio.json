@@ -5,7 +5,7 @@
       "file": "assets/audio/l02-application-window-question-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "ما نوع الزاوية المضيئة؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+      "text": "ما نوع الزاوية المضيئة؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الصورة."
     },
     "correct": {
       "file": "assets/audio/l02-application-window-correct-teacher.mp3",
@@ -41,7 +41,7 @@
       "file": "assets/audio/l02-application-roof-question-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "ما نوع الزاوية المضيئة في السقف؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+      "text": "ما نوع الزاوية المضيئة في السقف؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الصورة."
     },
     "roof-correct": {
       "file": "assets/audio/l02-application-roof-correct-teacher.mp3",
@@ -77,7 +77,7 @@
       "file": "assets/audio/l02-application-laptop-question-teacher.mp3",
       "available": false,
       "speaker": "teacher",
-      "text": "ما نوع الزاوية المضيئة بين الشاشة ولوحة المفاتيح؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الرسم."
+      "text": "ما نوع الزاوية المضيئة بين الشاشة ولوحة المفاتيح؟ اختر النوع، ثم اضغط رأس هذه الزاوية في الصورة."
     },
     "laptop-correct": {
       "file": "assets/audio/l02-application-laptop-correct-teacher.mp3",

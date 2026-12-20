@@ -1,7 +1,7 @@
 'use strict';
 const key='math-adventure.v1.madar-preferences';
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}};
-let pref=read(key,{companion:null,theme:'calm',device:'auto',reading:'self',size:'medium',font:'naskh',sound:false,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches});
+let pref=read(key,{companion:null,theme:'calm',device:'auto',reading:'self',size:'medium',font:'naskh',sound:true,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches});
 const titles=['الشعاع والمستقيم','الزاوية وأنواعها','المستطيل والمربع','المثلث','المراجعة الشاملة'];
 const labels=['الأهداف','التهيئة','الاستكشاف','الشرح','التجريب','التطبيق','الرسم','التسمية','منارة الميناء','أختبر فهمي','إنجازي','مراجعة إجاباتي','الملخص'];
 const frames=new Map(),panels=new Map();let selected=0,started=false;
@@ -12,7 +12,7 @@ function tell(frame,type,extra={}){frame.contentWindow?.postMessage({madar:true,
 function apply(){document.body.dataset.theme=pref.theme||'calm';document.body.dataset.device=pref.device||'auto';document.body.classList.toggle('reduce',!!pref.reduce);document.body.classList.toggle('large',pref.size==='large');document.body.classList.toggle('simple',pref.font==='simple');frames.forEach(frame=>tell(frame,'preferences'))}
 function save(){try{localStorage.setItem(key,JSON.stringify(pref))}catch{}apply()}
 document.querySelector('#preferences-open').onclick=()=>{frames.forEach(f=>tell(f,'quiet'));for(const [name,,values]of groups){const value=values.some(x=>x[0]===pref[name])?pref[name]:values[0][0];form.elements[name].value=value}form.elements.sound.checked=!!pref.sound;form.elements.reduce.checked=!!pref.reduce;prefs.showModal()};
-form.onchange=e=>{for(const[name]of groups)pref[name]=form.elements[name].value;pref.sound=form.elements.sound.checked;pref.reduce=form.elements.reduce.checked;if(e.target.name==='reading')pref.sound=pref.reading==='listen';if(e.target.name==='sound'&&!pref.sound)pref.reading='self';form.elements.sound.checked=pref.sound;form.elements.reading.value=pref.reading;save()};
+form.onchange=e=>{for(const[name]of groups)pref[name]=form.elements[name].value;pref.sound=form.elements.sound.checked;pref.reduce=form.elements.reduce.checked;if(e.target.name==='reading'&&pref.reading==='listen')pref.sound=true;if(e.target.name==='sound'&&!pref.sound)pref.reading='self';form.elements.sound.checked=pref.sound;form.elements.reading.value=pref.reading;save()};
 form.onsubmit=e=>{e.preventDefault();prefs.close()};prefs.querySelector('.close').onclick=()=>prefs.close();
 choice.querySelectorAll('[data-companion]').forEach(b=>b.onclick=()=>{pref.companion=b.dataset.companion;save();choice.close();start()});choice.oncancel=e=>{if(!pref.companion)e.preventDefault()};
 function addFrame(container,id,route,title){if(frames.has(id))return frames.get(id);const frame=document.createElement('iframe');frame.title=title;frame.dataset.route=route;frame.dataset.frameId=id;frame.src='activity.html?scroll=1'+route;frame.setAttribute('scrolling','no');frame.loading=id==='welcome'?'eager':'lazy';frame.style.height='400px';frame.onload=()=>{frame.dataset.loaded='true';tell(frame,'preferences')};container.append(frame);if(container.classList.contains('activity-section')){const heading=container.querySelector(':scope > h2');if(heading)heading.hidden=true}frames.set(id,frame);return frame}

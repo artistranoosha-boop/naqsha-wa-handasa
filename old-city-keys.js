@@ -90,7 +90,7 @@ let refresh=()=>{};
 function mount(root){
  let state=saved(),picked=[],busy=false,listening=false,fbClip='',taskClip='',solved=false;
  const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
- function say(clip,reply){if((listening||(reply&&soundOn()))&&has(clip))window.MadarCoreAudio.play(clip)}
+ function say(clip,reply){if((listening||(soundOn()&&window.QuietSpeakers?.listening())||(reply&&soundOn()))&&has(clip))window.MadarCoreAudio.play(clip)}
  function speaker(clip,label,attr){return '<button type="button" class="speaker-button ock-speaker" '+attr+' data-core-clip="'+clip+'" data-core-managed="1" aria-label="'+label+'" title="'+label+'"'+(has(clip)?'':' hidden')+'>'+(typeof speakerIcon==='string'?speakerIcon:'')+'</button>'}
  function doorHTML(i){
   const a=ART[i+1],[ll,lt,lw,lh]=a.leaf,[pl,pt,pw,ph]=a.plaque,[rx,ry,rw]=a.ring;
@@ -157,7 +157,7 @@ function mount(root){
   $$('[data-ock-tile]').forEach(b=>b.onclick=()=>{if(busy||solved||picked.length>=2||picked.includes(b.dataset.ockTile))return;picked.push(b.dataset.ockTile);tone('tap');feedback(null);paint();(picked.length<2?root.querySelector('[data-ock-tile]:not([disabled])'):$('[data-ock-try]'))?.focus()});
   $$('[data-ock-slot]').forEach(b=>b.onclick=()=>{if(busy||solved)return;tone('back');picked.splice(Number(b.dataset.ockSlot),1);feedback(null);paint()});
  }
- function startDoor(focus){picked=[];solved=false;busy=false;feedback(null);paint();say(taskClip);if(focus)$('[data-ock-board]')?.scrollIntoView?.({block:'nearest',behavior:reduced()?'auto':'smooth'})}
+ function startDoor(focus){picked=[];solved=false;busy=false;feedback(null);paint();(window.QuietSpeakers?.whenInView||((e,f)=>f()))($('[data-ock-board]')||document.body,()=>say(taskClip));if(focus)$('[data-ock-board]')?.scrollIntoView?.({block:'nearest',behavior:reduced()?'auto':'smooth'})}
  function tryKey(){
   if(busy||solved||picked.length!==2)return;
   const d=DOORS[state.door],name=picked.slice(),ok=d.correct(name);

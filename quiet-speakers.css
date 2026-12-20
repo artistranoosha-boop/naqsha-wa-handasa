@@ -1,0 +1,33 @@
+/* أزرار «استمع» الهادئة ووضع «أستمع وأتابع النص» في الموقع كله (انظري quiet-speakers.js).
+   «أقرأ بنفسي»: رمز سمّاعة صغير بلا إطار، ومساحة اللمس تبقى ٤٦ بكسل، ولمس الجملة نفسها يقرؤها.
+   وضع الاستماع: يندمج الرمز في الجملة، وتتوهّج الجملة التي تُقرأ الآن مع موجة صوت صغيرة.
+   أزرار الاستماع التي لا تسجيل لها بعد تُخفى بدل أن تظهر معطّلة. */
+html body .speaker-button.qs-speaker{position:relative;flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:5px!important;margin:0 .15em;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:var(--v-brand,#175ac5)!important;opacity:.62;transition:opacity .2s,transform .2s,background-color .2s}
+html body .speaker-button.qs-speaker::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+html body .speaker-button.qs-speaker svg{width:19px!important;height:19px!important}
+html body .speaker-button.qs-speaker:is(:hover,:focus-visible,.qs-speaking){opacity:1;transform:scale(1.15);background:color-mix(in srgb,var(--v-brand,#175ac5) 10%,transparent)!important}
+html body .speaker-button.qs-speaker:focus-visible{outline:3px solid var(--v-brand,#175ac5);outline-offset:3px}
+html body .speaker-button.qs-speaker[hidden]{display:none!important}
+
+/* «أستمع وأتابع النص»: الفقاعة هي الزر */
+.qs-bubble{cursor:pointer}
+html[data-qs-listen] .qs-bubble > .speaker-button.qs-speaker{position:absolute!important;inset-inline-end:4px;top:4px;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;flex:none!important;padding:0!important;margin:0;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
+html[data-qs-listen] .qs-bubble:has(> .speaker-button:focus-visible){outline:3px solid var(--v-brand,#175ac5);outline-offset:3px}
+html[data-qs-listen] .qs-bubble:hover{filter:brightness(1.02)}
+.qs-rel{position:relative}
+
+/* أثناء القراءة: توهّج خفيف وموجة صوت صغيرة في زاوية الفقاعة */
+.qs-bubble.qs-speaking{box-shadow:0 0 0 3px color-mix(in srgb,var(--v-brand,#175ac5) 28%,transparent),0 6px 18px #0d3b5a2e!important;animation:qs-glow 1.6s ease-in-out infinite}
+.qs-wave{position:absolute;top:-9px;inset-inline-start:14px;display:none;align-items:flex-end;gap:2px;height:16px;padding:2px 5px;border-radius:9px;background:var(--v-brand,#175ac5);pointer-events:none;z-index:2}
+.qs-wave i{display:block;width:3px;height:5px;border-radius:2px;background:#fff;animation:qs-bar .9s ease-in-out infinite}
+.qs-wave i:nth-child(2){animation-delay:.15s}.qs-wave i:nth-child(3){animation-delay:.3s}
+.qs-speaking > .qs-wave{display:flex}
+@keyframes qs-glow{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--v-brand,#175ac5) 16%,transparent),0 6px 18px #0d3b5a2e}}
+@keyframes qs-bar{0%,100%{height:4px}50%{height:11px}}
+body:is(.reduce-motion,.h-motion-off,[data-motion=off],[data-motion=reduced]) :is(.qs-bubble.qs-speaking,.qs-wave i){animation:none}
+@media (prefers-reduced-motion:reduce){.qs-bubble.qs-speaking,.qs-wave i{animation:none}}
+
+/* لا أزرار معطّلة «قيد الإعداد»: النص يبقى مقروءًا بصمت */
+button.speaker-button:disabled:not([data-core-clip]),button[disabled][title="التسجيلات قيد الإعداد"]{display:none!important}
+/* One hint button: when the hint has its own reviewed recording, the generic Shams button stays out of view. */
+.h-hint:has(#feedback-actions .speaker-button[data-core-clip]:not([data-core-clip="heritage-common-hint"]):not([hidden]):not(:disabled)) .h-hint-guide .speaker-button[data-core-clip="heritage-common-hint"]{display:none!important}

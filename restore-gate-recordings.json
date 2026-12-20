@@ -1,0 +1,178 @@
+{
+  "status": "recorded",
+  "game": "رمّم بوابة التراث",
+  "route": "#lesson/geometry/4/application",
+  "model": "eleven_v4",
+  "loudness": "two-pass loudnorm I=-16 TP=-1.5 LRA=11, mp3 128k 44.1kHz",
+  "clips": {
+    "l05-gate-intro": {
+      "file": "assets/audio/l05-gate-intro.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.2,
+      "text": "بَوّابَتُنا التُّراثِيَّةُ تَحْتاجُ إِلى أَرْبَعِ قِطَعٍ. هَيّا نُعيدُ إِلَيْها جَمالَها بِما تَعَلَّمْناهُ مِنْ أَشْكال!"
+    },
+    "l05-gate-start-boy": {
+      "file": "assets/audio/l05-gate-start-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 2.04,
+      "text": "هَيّا نَبْدَأُ التَّرْميم!"
+    },
+    "l05-gate-start-girl": {
+      "file": "assets/audio/l05-gate-start-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 1.96,
+      "text": "هَيّا نَبْدَأُ التَّرْميم!"
+    },
+    "l05-gate-task-window": {
+      "file": "assets/audio/l05-gate-task-window.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.31,
+      "text": "نَحْتاجُ إِطارًا لِلنّافِذَة: لَهُ أَرْبَعُ زَوايا قائِمَة، وَطولُهُ أَكْبَرُ مِنْ عَرْضِه."
+    },
+    "l05-gate-task-tile": {
+      "file": "assets/audio/l05-gate-task-tile.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.43,
+      "text": "نَحْتاجُ بَلاطَةً لَها أَرْبَعَةُ أَضْلاعٍ مُتَساوِيَة، وَأَرْبَعُ زَوايا قائِمَة."
+    },
+    "l05-gate-task-triangle": {
+      "file": "assets/audio/l05-gate-task-triangle.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.88,
+      "text": "نُكْمِلُ النَّقْشَةَ بِقِطْعَةٍ لَها ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس."
+    },
+    "l05-gate-task-corner": {
+      "file": "assets/audio/l05-gate-task-corner.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.8,
+      "text": "نُرَمِّمُ الرُّكْنَ بِحَجَرٍ زاوِيَتُهُ قائِمَة، تُطابِقُ رُكْنَ الدَّفْتَر."
+    },
+    "l05-gate-no-win-square": {
+      "file": "assets/audio/l05-gate-no-win-square.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.28,
+      "text": "أَضْلاعُ هٰذا الإِطارِ الأَرْبَعَةُ مُتَساوِيَة، فَهُوَ مُرَبَّع. نَحْتاجُ إِطارًا طولُهُ أَكْبَرُ مِنْ عَرْضِه."
+    },
+    "l05-gate-no-win-tri": {
+      "file": "assets/audio/l05-gate-no-win-tri.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.28,
+      "text": "لِهٰذا الإِطارِ ثَلاثَةُ أَضْلاعٍ فَقَط. نَحْتاجُ إِطارًا لَهُ أَرْبَعَةُ أَضْلاعٍ وَأَرْبَعُ زَوايا قائِمَة."
+    },
+    "l05-gate-no-tile-rect": {
+      "file": "assets/audio/l05-gate-no-tile-rect.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 9.09,
+      "text": "زَوايا هٰذِهِ البَلاطَةِ قائِمَة، لٰكِنَّ طولَها أَكْبَرُ مِنْ عَرْضِها. نَحْتاجُ أَرْبَعَةَ أَضْلاعٍ مُتَساوِيَة."
+    },
+    "l05-gate-no-tile-rhombus": {
+      "file": "assets/audio/l05-gate-no-tile-rhombus.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.71,
+      "text": "أَضْلاعُ هٰذِهِ البَلاطَةِ مُتَساوِيَة، لٰكِنَّ زَواياها لَيْسَتْ قائِمَة؛ لا تُطابِقُ رُكْنَ الدَّفْتَر."
+    },
+    "l05-gate-no-tri-square": {
+      "file": "assets/audio/l05-gate-no-tri-square.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.43,
+      "text": "لِهٰذِهِ القِطْعَةِ أَرْبَعَةُ أَضْلاعٍ وَأَرْبَعَةُ رُؤوس. نَحْتاجُ ثَلاثَةً فَقَط."
+    },
+    "l05-gate-no-tri-trap": {
+      "file": "assets/audio/l05-gate-no-tri-trap.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.67,
+      "text": "لِهٰذِهِ القِطْعَةِ أَرْبَعَةُ أَضْلاع، فَهِيَ لَيْسَتْ مُثَلَّثًا. نَحْتاجُ ثَلاثَةَ أَضْلاعٍ وَثَلاثَةَ رُؤوس."
+    },
+    "l05-gate-no-corner-acute": {
+      "file": "assets/audio/l05-gate-no-corner-acute.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.47,
+      "text": "فَتْحَةُ هٰذا الحَجَرِ أَضْيَقُ مِنْ رُكْنِ الدَّفْتَر، فَزاوِيَتُهُ حادَّة. نَحْتاجُ زاوِيَةً قائِمَة."
+    },
+    "l05-gate-no-corner-obtuse": {
+      "file": "assets/audio/l05-gate-no-corner-obtuse.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 8.12,
+      "text": "فَتْحَةُ هٰذا الحَجَرِ أَوْسَعُ مِنْ رُكْنِ الدَّفْتَر، فَزاوِيَتُهُ مُنْفَرِجَة. نَحْتاجُ زاوِيَةً قائِمَة."
+    },
+    "l05-gate-ok-window": {
+      "file": "assets/audio/l05-gate-ok-window.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.39,
+      "text": "رائِع! إِطارٌ مُسْتَطيل: زَواياهُ الأَرْبَعُ قائِمَة، وَطولُهُ أَكْبَرُ مِنْ عَرْضِه."
+    },
+    "l05-gate-ok-tile": {
+      "file": "assets/audio/l05-gate-ok-tile.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.71,
+      "text": "رائِع! بَلاطَةٌ مُرَبَّعَة: أَضْلاعُها الأَرْبَعَةُ مُتَساوِيَة، وَزَواياها الأَرْبَعُ قائِمَة."
+    },
+    "l05-gate-ok-triangle": {
+      "file": "assets/audio/l05-gate-ok-triangle.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 6.27,
+      "text": "جَميل! نَقْشَةٌ مُثَلَّثَة: لَها ثَلاثَةُ أَضْلاعٍ وَثَلاثَةُ رُؤوس."
+    },
+    "l05-gate-ok-corner": {
+      "file": "assets/audio/l05-gate-ok-corner.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 5.72,
+      "text": "مُمْتاز! زاوِيَةُ الحَجَرِ قائِمَة، تُطابِقُ رُكْنَ الدَّفْتَرِ تَمامًا."
+    },
+    "l05-gate-open": {
+      "file": "assets/audio/l05-gate-open.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 3.47,
+      "text": "اكْتَمَلَ التَّرْميم! هَيّا نَفْتَحُ البَوّابَة."
+    },
+    "l05-gate-end-m": {
+      "file": "assets/audio/l05-gate-end-m.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.55,
+      "text": "أَحْسَنْتَ يا مُرَمِّمَ التُّراث! بِمَعْرِفَتِكَ الهَنْدَسِيَّةِ أَعَدْتَ لِبَوّابَتِنا الفِلَسْطينِيَّةِ جَمالَها."
+    },
+    "l05-gate-end-f": {
+      "file": "assets/audio/l05-gate-end-f.mp3",
+      "speaker": "shams",
+      "voice": "شمس (Shams - Naqsha bird guide)",
+      "duration": 7.71,
+      "text": "أَحْسَنْتِ يا مُرَمِّمَةَ التُّراث! بِمَعْرِفَتِكِ الهَنْدَسِيَّةِ أَعَدْتِ لِبَوّابَتِنا الفِلَسْطينِيَّةِ جَمالَها."
+    },
+    "l05-gate-end-comp-boy": {
+      "file": "assets/audio/l05-gate-end-comp-boy.mp3",
+      "speaker": "boy",
+      "voice": "سلامة (Salama)",
+      "duration": 3.79,
+      "text": "انْظُرْ! فُتِحَتِ البَوّابَة، وَارْتَفَعَ عَلَمُ فِلَسْطين!"
+    },
+    "l05-gate-end-comp-girl": {
+      "file": "assets/audio/l05-gate-end-comp-girl.mp3",
+      "speaker": "girl",
+      "voice": "ميمي (Mimi)",
+      "duration": 4.36,
+      "text": "انْظُري! فُتِحَتِ البَوّابَة، وَارْتَفَعَ عَلَمُ فِلَسْطين!"
+    }
+  },
+  "note": "تسجيلات مراجَعة ومسجّلة في core-audio.js (FILES)؛ ليست بيانًا معلّقًا من نوع *-audio.json."
+}

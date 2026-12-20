@@ -1,0 +1,16 @@
+/* Approved visual touches: fewer labels, clearer small sentences, gentle heading accents. */
+.h-edge-warmup .h-kicker,.angle-warmup .angle-lesson-label,.angle-exploration .angle-lesson-label,.rectangle-warmup .story-heading .story-counter,.rectangle-explore .story-heading .story-counter,html[data-stage=warmup] .tri-lesson .story-heading .story-counter,html[data-stage=explore] .sl-head .sl-kicker{display:none!important}
+html body .sh-actions .sh-start{background:linear-gradient(180deg,var(--v-raised,#2b8cf0),var(--v-brand,#1259d6))!important;box-shadow:0 5px 0 var(--v-dark,#0b3f9e),0 0 0 3px var(--sh-gold,#f3c544)!important}
+.h-goals h1{position:relative;display:inline-block;padding:0 .35em;isolation:isolate}
+.h-goals h1::before{content:"";position:absolute;inset:18% -6% 8% -6%;z-index:-1;border-radius:46% 54% 42% 58%/60% 45% 55% 40%;background:radial-gradient(closest-side,#fff6cf,#fff6cf00)}
+.h-goals h1::after{content:"";position:absolute;right:8%;left:8%;bottom:-.08em;height:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 60 3, 150 3, 216 9' fill='none' stroke='%23f3c544' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;transform-origin:right center;transition:transform .8s ease .25s}
+.h-goals-intro,.h-world-heading>div>p,.h-hero-copy>p{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.5rem;font-weight:700;color:var(--v-ink,#102960);background:linear-gradient(90deg,#fff8dc,#ffffffcc);border:2px solid #f6dd8a;border-radius:999px;padding:.35rem 1.1rem;box-shadow:0 3px 0 #f1d27a55}
+.h-goals-intro{font-size:1.3rem!important}
+.h-goals-intro::before,.h-world-heading>div>p::before{content:"✦";color:#e9b227;font-size:1.1em}
+.h-goals-number,body[data-theme] .h-goals-number{background:linear-gradient(var(--v-raised,#159aff),var(--v-brand,#074fc9))!important;box-shadow:inset 0 0 0 2px #fff9,0 3px 5px #0003!important}
+.h-goals .speaker-button,body[data-theme] .h-goals .speaker-button{color:var(--v-brand,#1255d2)!important}
+.pt-reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.pt-reveal.pt-in{opacity:1;transform:none}
+.h-goals h1.pt-reveal::after{transform:scaleX(0)}.h-goals h1.pt-reveal.pt-in::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.pt-reveal,.h-goals h1.pt-reveal::after{opacity:1!important;transform:none!important;transition:none!important}}
+html.pt-reduce .pt-reveal,html.pt-reduce .h-goals h1.pt-reveal::after{opacity:1!important;transform:none!important;transition:none!important}

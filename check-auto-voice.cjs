@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert');const r=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
+for(const page of ['index.html','activity.html'])for(const f of ['polish-touches.css','polish-touches.js','auto-voice.js'])assert(r(page).includes(f),page+' loads '+f);
+const av=r('auto-voice.js'),pt=r('polish-touches.js'),core=r('core-audio.js');
+assert(!/new Audio\(/.test(av)&&!/\.mp3/.test(av),'auto voice plays only reviewed core recordings');
+assert(av.includes("p.sound!==false||p.reading==='listen'"),'auto voice follows the learner sound choice');
+assert(pt.includes("p.sound!==false||p.reading==='listen'"),'planet sound follows the learner sound choice');
+assert(core.includes('(?:\\/|\\/goals)?$'),'station goal frames in the main page get their station recording');
+assert(!/math-adventure\.v1\.[a-z-]+/.test(av.replace('math-adventure.v1.madar-preferences','')),'no new storage keys');
+assert(r('scroll-shell.js').includes("font:'naskh',sound:true,"),'sound starts on for a new learner');
+assert(['intro','choose-boy','choose-girl','try','review','prefs'].every(k=>core.includes("'heritage-help-"+k+"'")),'how-to-play recordings are wired');
+assert(core.includes("STATIONS=['station-geometry-01-lines'")&&r('station-hero.js').includes("CLIP=['station-geometry-01-lines'"),'station 1 has its welcome recording');
+assert(!core.includes("li:nth-child(2) h2','heritage-help-hint'"),'the hint line is not on the how-to-play cards');
+assert(r('shams-error.js').includes("has?.(b+'-f')?b+'-f':b+'-m'"),'girl learners hear the boy-form clip until the girl clip exists');
+console.log('PASS auto voice: follows sound choice, core recordings only, planet sound, station goal recordings in the main page.');

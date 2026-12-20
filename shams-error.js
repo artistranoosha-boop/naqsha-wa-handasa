@@ -39,7 +39,8 @@ const TX={
  'end-done':{who:'companion',t:'أكملت الجولات الخمس بنجاح'}
 };
 const gendered=k=>typeof TX[k].t!=='string';
-const clipOf=k=>'l02-shams-'+k+(gendered(k)?(girl()?'-f':'-m'):'');
+// Only the boy-form recordings exist for now: a girl learner hears the -m clip until the -f clip is added.
+const clipOf=k=>{const b='l02-shams-'+k;if(!gendered(k))return b;return girl()&&window.MadarCoreAudio?.has?.(b+'-f')?b+'-f':b+'-m'};
 
 /* ---------- الجولات: الرؤوس والأضلاع مقيسة من الصور الأصلية (1448×1086) ثم محوّلة إلى إحداثيات المشهد ---------- */
 const place=(x,y,w,ox,oy)=>{const s=w/1448;return (px,py)=>[ox+px*s,oy+py*s]};
@@ -97,6 +98,8 @@ function tone(kind){
 }
 const motionOff=()=>document.body.dataset.motion==='off'||document.body.classList.contains('h-motion-off')||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const has=k=>!!window.MadarCoreAudio?.has?.(k);
+// The first round can be drawn before the recordings are ready: show its listen buttons once they are.
+window.addEventListener?.('load',()=>document.querySelectorAll('.speaker-button[data-core-managed][hidden]').forEach(x=>{if(has(x.dataset.coreClip))x.hidden=false}));
 
 /* ---------- الرسوم ---------- */
 const STAR='<svg class="sse-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5l4.9 10 11 1.6-8 7.8 1.9 10.9L20 28.6l-9.8 5.2 1.9-10.9-8-7.8 11-1.6z"/></svg>';
