@@ -7,7 +7,7 @@ if(!chapter||!title||!nav)return;
 const ORDINAL=['المحطة الأولى','المحطة الثانية','المحطة الثالثة','المحطة الرابعة','المحطة الخامسة'];
 const HOOK=['جاهز لاكتشاف الخطوط من حولك؟','جاهز لاكتشاف الزوايا في بيتك ومدرستك؟','جاهز لاكتشاف أسرار النوافذ والبلاط؟','جاهز لتكوين المثلثات وتصنيفها؟','جاهز لترميم بوابة التراث بكل ما تعلّمت؟'];
 const ART=['station-1-lines','station-2-angles','station-3-rectangle','station-4-triangle','station-5-review'];
-const CLIP=['','station-geometry-02-angles','station-geometry-03-quadrilaterals','station-geometry-04-triangle','station-geometry-05-review'];
+const CLIP=['station-geometry-01-lines','station-geometry-02-angles','station-geometry-03-quadrilaterals','station-geometry-04-triangle','station-geometry-05-review'];
 const current=()=>{try{return typeof selected==='number'?selected:0}catch{return 0}};
 const companion=()=>{try{return pref.companion==='girl'?'girl':'boy'}catch{return 'boy'}};
 const svg=p=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';

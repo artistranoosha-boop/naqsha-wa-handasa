@@ -51,9 +51,12 @@ let chain=false,timer=0;
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}soon()},BAND):null;
 function watch(){if(!io)return;document.querySelectorAll(SPEAKER).forEach(b=>{if(!b.dataset.coreManaged&&!isFeedback(b)&&!observed.has(b)){observed.add(b);io.observe(b)}})}
 function soon(){clearTimeout(timer);timer=setTimeout(next,700)}
+// A frame of the main page reads only what the learner can see there, and waits while a window is open.
+function topDialog(){try{return window.top!==window&&!!window.top.document.querySelector('dialog[open]')}catch{return false}}
+function onScreen(x){try{if(window.top===window)return true;const o=frameElement.getBoundingClientRect().top,t=x.getBoundingClientRect().top+o;return t>=60&&t<=window.top.innerHeight*.9}catch{return true}}
 function next(){
- if(chain||current||!listenMode()||document.querySelector('dialog[open]'))return;
- const b=[...visible].filter(x=>usable(x)&&!read.has(x.dataset.coreClip)).sort((x,y)=>x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0];
+ if(chain||current||!listenMode()||document.querySelector('dialog[open]')||topDialog())return;
+ const b=[...visible].filter(x=>usable(x)&&onScreen(x)&&!read.has(x.dataset.coreClip)).sort((x,y)=>x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)[0];
  if(!b)return;
  read.add(b.dataset.coreClip);chain=true;
  core().play(b.dataset.coreClip,b.dataset.coreFollow||'',()=>{chain=false;setTimeout(next,450)});

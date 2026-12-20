@@ -8,4 +8,7 @@ assert(core.includes('(?:\\/|\\/goals)?$'),'station goal frames in the main page
 assert(!/math-adventure\.v1\.[a-z-]+/.test(av.replace('math-adventure.v1.madar-preferences','')),'no new storage keys');
 assert(r('scroll-shell.js').includes("font:'naskh',sound:true,"),'sound starts on for a new learner');
 assert(['intro','choose-boy','choose-girl','try','review','prefs'].every(k=>core.includes("'heritage-help-"+k+"'")),'how-to-play recordings are wired');
+assert(core.includes("STATIONS=['station-geometry-01-lines'")&&r('station-hero.js').includes("CLIP=['station-geometry-01-lines'"),'station 1 has its welcome recording');
+assert(!core.includes("li:nth-child(2) h2','heritage-help-hint'"),'the hint line is not on the how-to-play cards');
+assert(r('shams-error.js').includes("has?.(b+'-f')?b+'-f':b+'-m'"),'girl learners hear the boy-form clip until the girl clip exists');
 console.log('PASS auto voice: follows sound choice, core recordings only, planet sound, station goal recordings in the main page.');
