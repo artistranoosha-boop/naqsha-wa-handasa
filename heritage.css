@@ -133,13 +133,3 @@ body[data-theme=lively] .h-goals .speaker-button{color:#12603a}
 @media(max-width:1050px){.h-world .h-map-board{display:flex;flex-direction:column;gap:22px;padding:8px 0}.h-world .h-map-figure{width:min(560px,100%)!important;align-self:center}.h-world .h-station-list{display:grid;position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;margin:0;pointer-events:auto}.h-world .h-station-list>li{grid-column:auto!important;grid-row:auto!important;width:100%!important}.h-world .h-station-list>li:last-child{grid-column:1/-1!important}.h-world .h-station-link{min-height:118px}.h-world .h-station-copy strong{font-size:1.1rem}}
 @media(max-width:600px){.h-world .h-station-list{grid-template-columns:1fr}.h-world .h-world-heading{gap:12px;padding:12px 0}.h-world .h-card-flag{width:58px;height:46px}.h-world .h-card-flag .completion-flag{width:58px;height:46px}}
 body[data-device=phone] .h-world .h-map-board{display:flex;flex-direction:column;gap:22px;min-height:0;aspect-ratio:auto}body[data-device=phone] .h-world .h-map-figure{width:min(560px,100%)!important;align-self:center}body[data-device=phone] .h-world .h-station-list{display:grid;grid-template-columns:1fr;gap:16px;width:100%;margin:0;position:static;pointer-events:auto}body[data-device=phone] .h-world .h-station-list>li{grid-column:auto!important;grid-row:auto!important;width:100%!important}
-
-/* A visible station gateway precedes the unchanged objectives and activities. */
-.h-station-entry{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(720px,calc(100svh - 180px));gap:1.5rem}
-.h-station-entry h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.5}
-.h-station-entry .h-entry-intro{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.9;margin:.75rem 0 1.5rem}
-.h-station-entry .h-goals-art{padding-top:1rem}
-.h-station-entry .h-goals-gate{width:100%;margin-inline:0}
-.h-station-entry .h-actions{display:grid;gap:.75rem;max-width:430px}
-.h-station-entry .h-goals-shams{top:0;inset-inline-start:0;width:22%}
-@media(max-width:720px){.h-station-entry{grid-template-columns:1fr;min-height:0;gap:.35rem}.h-station-entry .h-goals-art{order:-1;max-width:320px;padding-top:.25rem}.h-station-entry .h-entry-copy{text-align:center;width:100%}.h-station-entry h1{font-size:1.9rem;margin:.3rem 0}.h-station-entry .h-entry-intro{font-size:1.1rem;margin:.4rem 0 .8rem}.h-station-entry .h-actions{margin-inline:auto;width:100%}}

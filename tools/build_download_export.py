@@ -16,7 +16,7 @@ def prepare(name):
  def inline(m):
   filename=m.group(1).split('?')[0];code=(d/filename).read_text()
   if filename=='scroll-shell.js':
-   code=code.replace("frame.src='activity.html?scroll=1'+route","frame.src=window.__MADAR_ACTIVITY_URL(route)").replace("frame.src='activity.html?scroll=1&entry=1'+route","frame.src=window.__MADAR_ACTIVITY_URL(route)").replace("},location.origin)","},'*')").replace("frame.contentWindow?.location.reload()","window.__MADAR_RELOAD(frame)")
+   code=code.replace("frame.src='activity.html?scroll=1'+route","frame.src=window.__MADAR_ACTIVITY_URL(route)").replace("},location.origin)","},'*')").replace("frame.contentWindow?.location.reload()","window.__MADAR_RELOAD(frame)")
   if filename=='scroll-bridge.js':code=code.replace("},hostOrigin)","},'*')").replace('location.pathname+location.search+activityRoute','activityRoute')
   scripts.append('<script>'+safe(code)+'</script>');return ''
  t=re.sub(r'<script\b[^>]*\bsrc=["\']([^"\']+)["\'][^>]*>\s*</script>',inline,t,flags=re.I)

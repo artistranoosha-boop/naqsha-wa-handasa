@@ -106,8 +106,8 @@ function planetView(){
 }
 function helpView(){return sceneView("madar-help.webp","كيف ألعب؟ اختر محطتك، اكتشف وجرّب، أنجز واجمع نجومك",sceneLink("هيا إلى الكوكب","#world/geometry",45,79,30,10)+sceneLink("العودة للرئيسية","#home",24,80,19,9))}
 function entryView(index){
-  if(typeof hObjectives==="function")return hObjectives(index);
-  return page(worlds.geometry.lessons[index],'<section class="lesson-hero panel"><div><span class="tag">المحطة '+number.format(index+1)+'</span><h2>لنبدأ مغامرة جديدة</h2><p>'+(topics[index]?.intro||"اكتشف خصائص الأشكال الهندسية خطوة بخطوة.")+'</p><div class="actions"><a class="button" href="#lesson/geometry/'+index+'">ابدأ بأهداف الدرس</a><a class="button secondary" href="#world/geometry">العودة إلى الكوكب</a></div></div><img loading=lazy class="art-side" src="assets/explorers-shams-sm.webp" alt="رنا والطفل المستكشف بالكوفية والعصفور"></section>');
+  if(index===0)return sceneView("madar-entry.webp","مدخل محطة الشعاع والمستقيم",sceneLink("ابدأ بأهداف الدرس","#lesson/geometry/0",69,50,28,12)+sceneLink("العودة إلى الكوكب","#world/geometry",71,64,24,10));
+  return page(worlds.geometry.lessons[index],'<section class="lesson-hero panel"><div><span class="tag">المحطة '+number.format(index+1)+'</span><h2>لنبدأ مغامرة جديدة</h2><p>'+topics[index].intro+'</p><div class="actions"><a class="button" href="#lesson/geometry/'+index+'">ابدأ بأهداف الدرس</a><a class="button secondary" href="#world/geometry">العودة إلى الكوكب</a></div></div><img loading=lazy class="art-side" src="assets/explorers-shams-sm.webp" alt="رنا والطفل المستكشف بالكوفية والعصفور"></section>');
 }
 const originalObjectives=lessonObjectives;
 lessonObjectives=function(world,index=0){

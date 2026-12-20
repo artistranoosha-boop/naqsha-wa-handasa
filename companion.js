@@ -2,7 +2,7 @@
 // One shared learning engine; only visual companion assets vary.
 const companionImageMap={
  "madar-welcome.webp":"girl-home.webp","madar-planet.webp":"girl-planet.webp","madar-planet-done.webp":"girl-planet.webp",
- "madar-help.webp":"girl-help.webp","explorers.webp":"girl-explorers-shams-sm.webp","explorers-shams-sm.webp":"girl-explorers-shams-sm.webp",
+ "madar-help.webp":"girl-help.webp","madar-entry.webp":"girl-entry.webp","explorers.webp":"girl-explorers-shams-sm.webp","explorers-shams-sm.webp":"girl-explorers-shams-sm.webp",
  "welcome.webp":"girl-explorers-shams-sm.webp","welcome-shams-sm.webp":"girl-explorers-shams-sm.webp","geometry-scene.webp":"girl-explorers-shams-sm.webp","lesson-objectives.webp":"girl-explorers-shams-sm.webp","lesson-phone.webp":"girl-explorers-shams-sm.webp",
  "lesson-characters.webp":"girl-characters.webp","hands-sprite.webp":"girl-hands.webp",
  "lesson-ray-demo.webp":"girl-clock.webp","lesson-drawing.webp":"girl-drawing.webp","lesson-trophy.webp":"girl-trophy.webp"
