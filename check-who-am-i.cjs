@@ -34,5 +34,9 @@ const act=read('activity.html');assert(act.indexOf('who-am-i.js')>act.indexOf('r
 assert(fs.existsSync('rectangle-compare.js'),'the comparison file is kept');
 assert(/min-height:(4[4-9]|[5-9]\d)px/.test(read('who-am-i.css')),'touch targets');assert(read('who-am-i.css').includes('prefers-reduced-motion'));
 // The road to the game: in the square scene the top and left sides start at the same corner; a drop there must reach the left side too.
-assert(/a\.d-b\.d\|\|a\.fit-b\.fit/.test(read('rectangle-square-story.js')),'square scene: tie between top and left decided by the strip turn');
+assert(read('rectangle-square-story.js').includes("sm=state.phase==='sides'?mid(p.x,p.y,state.rotation):null"),'square scene: a strip laid over a side counts for that side');
+// The teacher's window waits for a whole step: all sides, then all angles; single matches are noted under the drawing.
+{const sq=read('rectangle-square-story.js'),ra=read('rectangle-story-angles.js');
+assert(sq.includes("if(kind!=='hint'&&!nx)")&&sq.includes("nx==='angles'?'أفحص الزوايا'")&&sq.includes("nx==='game'?'نلعب: من أنا؟'"),'square scene: dialog only when sides or angles are all done');
+assert(ra.includes("if(kind!=='hint'&&kind!=='complete')")&&ra.includes("'نكتشف إطارًا مربعًا'"),'rectangle angles: dialog only when all four angles are checked');}
 console.log('PASS who am I: evidence gates, no early penalty, stars by help after enough evidence, best star kept, relation riddle, varied shapes, placement and assets.');
