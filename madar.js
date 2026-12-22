@@ -46,7 +46,7 @@ updateAudio=function(enabled){
 };
 document.querySelector("#preferences-form").addEventListener("change",event=>{
   const form=event.currentTarget;
-  preferences={companion:form.elements.companion.value,theme:form.elements.theme.value,device:form.elements.device.value,reading:form.elements.reading.value,size:form.elements.size.value,font:form.elements.font.value,sound:form.elements.sound.checked,reduce:form.elements.reduce.checked};
+  preferences={...preferences,companion:form.elements.companion.value,theme:form.elements.theme.value,device:form.elements.device.value,reading:form.elements.reading.value,size:form.elements.size.value,font:form.elements.font.value,sound:form.elements.sound.checked,reduce:form.elements.reduce.checked};
   if(event.target.name==="reading"&&preferences.reading==="listen")preferences.sound=true;
   if(event.target.name==="sound"&&!preferences.sound)preferences.reading="self";
   form.elements.sound.checked=preferences.sound;form.elements.reading.value=preferences.reading;

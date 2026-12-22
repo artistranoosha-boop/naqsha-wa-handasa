@@ -1,0 +1,5 @@
+.rp-readable,.rp-readable *:not(button):not(button *){cursor:url('assets/reading-feather.svg') 3 2,help}
+.rp-ready{border-radius:.4em;outline:2px dashed #087e8b;outline-offset:4px}
+.rp-speaking{background:#fff3bd!important;border-radius:.4em;box-shadow:0 0 0 3px #087e8b!important}
+.rp-option{padding:.5rem;margin-block:.5rem;border:1px solid #badce2;border-radius:.7rem}
+.rp-option[hidden]{display:none!important}
