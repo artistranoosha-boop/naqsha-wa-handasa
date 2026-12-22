@@ -3,3 +3,11 @@
 .rp-speaking{background:#fff3bd!important;border-radius:.4em;box-shadow:0 0 0 3px #087e8b!important}
 .rp-option{padding:.5rem;margin-block:.5rem;border:1px solid #badce2;border-radius:.7rem}
 .rp-option[hidden]{display:none!important}
+
+/* Show the feather immediately, including the companion chooser. Touch keeps native controls. */
+@media (hover: hover) and (pointer: fine) {
+  html, body, button, a, label, summary, [role="button"],
+  #choose, #choose *, #companion-choice, #companion-choice * {
+    cursor: url('assets/reading-feather.svg') 3 2, auto;
+  }
+}
