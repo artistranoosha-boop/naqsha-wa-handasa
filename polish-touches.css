@@ -14,3 +14,50 @@ html body .sh-actions .sh-start{background:linear-gradient(180deg,var(--v-raised
 .h-goals h1.pt-reveal::after{transform:scaleX(0)}.h-goals h1.pt-reveal.pt-in::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.pt-reveal,.h-goals h1.pt-reveal::after{opacity:1!important;transform:none!important;transition:none!important}}
 html.pt-reduce .pt-reveal,html.pt-reduce .h-goals h1.pt-reveal::after{opacity:1!important;transform:none!important;transition:none!important}
+
+/* Lesson 1 review: the hint plays on its own, so its window carries no listen button. */
+.h-hint .h-hint-audio,.h-hint .h-hint-guide .speaker-button{display:none!important}
+/* Smaller, calmer windows on desktop and phone; text and buttons stay large enough to read and tap. */
+dialog#feedback{width:min(470px,92vw)!important;padding:18px 20px 20px!important}
+dialog#feedback:not(.h-hint) .feedback-face{width:84px!important;height:84px!important;margin-bottom:4px}
+dialog#feedback:not(.h-hint) .feedback-face .ref-portrait{width:80px!important;height:80px!important}
+dialog#feedback:not(.h-hint) #feedback-title{font-size:clamp(1.15rem,2.4vw,1.4rem)!important;margin:6px 0 4px}
+dialog#feedback:not(.h-hint) #feedback-text{font-size:1.1rem;line-height:1.85;margin:0 0 10px}
+dialog#feedback #feedback-actions{gap:10px;flex-wrap:wrap}
+dialog#feedback #feedback-actions .button{min-height:46px;padding:8px 18px;font-size:1rem}
+dialog#feedback.h-hint{width:min(560px,92vw)!important}
+.h-hint .h-hint-medallion{width:112px}
+.h-hint .h-hint-heading{font-size:clamp(1.3rem,2.6vw,1.7rem)}
+.h-hint .h-hint-message{font-size:1.2rem!important;line-height:1.9!important}
+@media(max-width:560px){dialog#feedback #feedback-actions{flex-direction:column;align-items:stretch}dialog#feedback #feedback-actions .button{width:100%}.h-hint .h-hint-medallion{width:84px}}
+/* «تعلّمي بطريقتي»: a narrower window with compact, ordered choices. */
+dialog.h-settings-dialog{width:min(880px,94vw)!important;padding:18px 20px!important}
+.h-settings-dialog h2{font-size:clamp(1.4rem,2.6vw,1.9rem)!important;line-height:1.6}
+.h-settings-intro{font-size:1.05rem!important;margin:2px 0 12px!important}
+.h-settings-form{gap:12px!important}
+.h-settings-form>fieldset{padding:8px 12px 12px!important;border-radius:20px!important}
+.h-settings-form legend{font-size:1.05rem!important}
+.h-options{gap:8px!important}
+.h-options .h-option{padding:6px 10px!important;font-size:1rem!important;min-height:44px;border-radius:18px!important}
+.h-pref-face{width:72px!important;height:72px!important}
+.h-palettes .h-option{min-height:76px!important}
+.h-field-label{margin:6px 0!important;font-size:1rem!important}
+.h-font-sample{font-size:1.1rem;margin-top:8px!important;padding:6px 8px!important}
+.h-device p,.h-reading .micro-copy{font-size:.92rem!important;line-height:1.7!important;margin-top:6px!important}
+.h-settings-end .button{min-height:46px!important}
+@media(max-width:650px){dialog.h-settings-dialog{padding:14px!important}.h-options .h-option{min-width:0!important;flex:1 1 40%}.h-settings-dialog h2{font-size:1.4rem!important}}
+/* The companion choice: smaller cards that still show the whole character. */
+#companion-choice,#choose{width:min(580px,92vw)!important}
+#companion-choice .companion-card{min-height:0;padding:12px;gap:8px}
+#companion-choice .companion-card>img,#companion-choice .companion-boy-preview{height:170px}
+@media(max-width:520px){#companion-choice .companion-card>img,#companion-choice .companion-boy-preview{height:130px}}
+/* Lead sentence for the application stage. */
+.apply-intro{font:1.15rem/1.9 Kufi,sans-serif;margin:6px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* «ما اسم هذا الشكل؟» one step at a time: the name first, then the end points, then the check. */
+.application-panel:not(:has([data-action="apply-shape"][aria-pressed="true"])) .apply-end,
+.application-panel:not(:has([data-action="apply-shape"][aria-pressed="true"])) .apply-diagram .apply-choices{opacity:.35;pointer-events:none}
+.application-panel:not(:has([data-action="apply-end"][aria-pressed="true"])) [data-action="apply-check"]{opacity:.5}
+.application-panel:has([data-action="apply-shape"][aria-pressed="true"]) .apply-diagram legend{color:var(--v-brand,#1755c2)}
+/* Drawing: the arrow buttons appear once a line is drawn. */
+.drawing-panel:not([data-assessment]) .drawing-arrows:not(:has(button:not(:disabled))){display:none!important}
+.drawing-panel .spoken-text:has(.drawing-feedback:empty){display:none}

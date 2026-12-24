@@ -497,13 +497,42 @@ function edgesExperiment(world) {
 function rotateRay(panel, announce) {
   const angle = Number(panel.querySelector("#ray-angle").value);
   panel.querySelector(".ray-rotation").setAttribute("transform", `rotate(${angle} 170 155)`);
-  const next = panel.querySelector('[data-action="application"]');
-  if (announce && angle !== -30 && next?.disabled) {
-    next.disabled = false;
-    speakFeedback(panel.querySelector(".ray-observation"), "l01-05-clock-observation");
+  const observation = panel.querySelector(".ray-observation");
+  // Reset: back to the first direction and the first question.
+  if (!announce) {
+    observation.textContent = "";
+    delete panel.dataset.rayStage; delete panel.dataset.rayFirst; delete panel.dataset.rayBusy;
+    return;
   }
-  panel.querySelector(".ray-observation").textContent =
-    announce ? "نقطة بداية الشعاع ثابتة مهما تغيّر اتجاهه." : "";
+  const next = panel.querySelector('[data-action="application"]');
+  const core = window.MadarCoreAudio, voice = !!core?.auto?.();
+  const replay = observation.parentElement?.querySelector('[data-action="replay-feedback"]');
+  const say = (key, done) => {
+    if (replay) replay.dataset.coreClip = key;
+    if (!voice || !core.has(key)) { done?.(); return; }
+    let over = false;
+    const finish = () => { if (!over) { over = true; clearTimeout(wait); done?.(); } };
+    const wait = setTimeout(finish, 9000);
+    core.play(key, "", finish);
+  };
+  // First move: ask the learner to watch the green point, then try another direction.
+  if (!panel.dataset.rayStage) {
+    if (angle === -30) return;
+    panel.dataset.rayStage = "moved";
+    panel.dataset.rayFirst = String(angle);
+    panel.dataset.rayBusy = "1";
+    observation.textContent = "تغيّر اتجاه السهم. هل تحرّكت النقطة الخضراء؟ جرّب اتجاهًا آخر.";
+    say("l01-05-ray-moved", () => { delete panel.dataset.rayBusy; if (panel.isConnected) rotateRay(panel, true); });
+    return;
+  }
+  // A clearly different second direction: the conclusion, then the next stage opens.
+  if (panel.dataset.rayStage === "moved" && !panel.dataset.rayBusy
+      && Math.abs(angle - Number(panel.dataset.rayFirst)) >= 40) {
+    panel.dataset.rayStage = "done";
+    observation.textContent = "نستنتج أن نقطة بداية الشعاع ثابتة مهما تغيّر اتجاهه.";
+    if (next) next.disabled = false;
+    say("l01-05-ray-conclude");
+  }
 }
 
 const drawingOrigin = 17;
@@ -763,11 +792,11 @@ function applicationActivity(index) {
     <p>اختر اسم الخط المضيء، ثم المس نقاط طرفيه إن وُجدت.</p>
     <p class="natural-context">${["ضوء مصباح: نمثّل اتجاه الضوء بشعاع يبدأ عند المصباح ويستمر في اتجاه واحد.","حافة نافذة: نمثّلها بقطعة مستقيمة بين طرفين.","طريق مستقيم: نتخيّل امتداده بلا نهاية في الجهتين لنمثّله بمستقيم."][index]}</p>
     <div class="apply-form">
-      <fieldset class="apply-choices"><legend>اسم الشكل</legend>
+      <fieldset class="apply-choices"><legend>١ · اختر اسم الشكل</legend>
         ${applicationExamples.map(({shape, name}) => `<button type="button" class="button secondary"
           data-action="apply-shape" data-value="${shape}" aria-pressed="false">${name}</button>`).join("")}
       </fieldset>
-      <fieldset class="apply-diagram"><legend>النقاط في الرسم</legend>
+      <fieldset class="apply-diagram"><legend>٢ · المس نقاط الطرف</legend>
         <div class="apply-hit-area">
           <svg viewBox="0 0 320 180" role="img" aria-label="${index === 0 ? "خط مائل عليه نقطة يمينًا وسهم يسارًا" : index === 1 ? "خط مائل عليه نقطة عند كل طرف" : "خط مائل عليه سهم عند كل طرف"}">
             ${index===0?'<path d="M245 135L45 25 37 73Z" fill="#ffdf7b" opacity=".24"/><g transform="translate(250 137) rotate(26)"><rect x="0" y="-13" width="48" height="26" rx="6" fill="#526b81"/><path d="M0-17V17L-10 11V-11Z" fill="#f1c34c"/><rect x="20" y="-5" width="12" height="10" rx="3" fill="#d6e6f0"/></g>':index===1?'<path d="M70 48L250 137 219 177 39 88Z" fill="#d9f1f8" stroke="#b6936a" stroke-width="8"/><path d="M54 68L234 157M160 93L129 133" stroke="#b6936a" stroke-width="4"/>':'<path d="M23 49L67 5 297 136 253 179Z" fill="#dfe6eb"/><path d="M47 30L276 157" stroke="#fff" stroke-width="3" stroke-dasharray="10 9"/>'}

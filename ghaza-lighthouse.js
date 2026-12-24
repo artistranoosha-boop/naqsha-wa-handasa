@@ -112,7 +112,11 @@ let clips={};fetch(AUDIO).then(r=>r.ok?r.json():{}).then(d=>{clips=d.clips||{}})
 const coreKey=k=>'l01-lighthouse-'+k+(/hint/.test(k)?'-bird':'-teacher');
 let listening=false;
 function corePlay(key){const c=window.MadarCoreAudio,f=coreKey(key);if(!c?.has(f))return false;c.play(f);return true}
-function say(key){if(listening&&key)corePlay(key)}
+// Feedback speaks at once when the learner chose to listen; nothing plays while the game is off screen.
+let shown=false
+function say(key){if(!key)return
+if(listening){corePlay(key)
+return}if(shown&&window.MadarCoreAudio?.auto?.())corePlay(key)}
 function listen(key){if(corePlay(key)){listening=true;return}const c=clips[key];if(!(c?.available===true&&/^assets\/audio\/[\w-]+\.mp3$/.test(c.file)&&preferences.sound))return;stopAudio();const a=new Audio(c.file);a.play().catch(()=>{})}
 
 /* ---------- الواجهة ---------- */
@@ -120,6 +124,18 @@ const trophyLabel=c=>c==='girl'?'المستكشفة تحمل كأس الإنجا
 let refresh=()=>{},activeScene=null;
 const prevMotion=window.madarSceneMotion;window.madarSceneMotion=v=>{prevMotion?.(v);activeScene?.setVisible(v)};
 function mount(root){
+ // Arriving at the port: a short spoken welcome, then the current task.
+ shown=false
+if('IntersectionObserver' in window){const seen=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return
+seen.disconnect()
+shown=true
+const c=window.MadarCoreAudio
+setTimeout(()=>{if(!root.isConnected||!c?.auto?.())return
+const next=taskKey&&c.has(coreKey(taskKey))?coreKey(taskKey):''
+if(c.has('l01-lighthouse-intro-teacher'))c.play('l01-lighthouse-intro-teacher',next)
+else if(next)c.play(next)},700)},{threshold:.4})
+seen.observe(root)}else shown=true
+
  let state=saved();if(state.done)state.round=3;
  let phase='aim',letters=[],scene=null,taskKey='',fbKey='';listening=false;
  const companion=()=>preferences.companion==='girl'?'girl':'boy';

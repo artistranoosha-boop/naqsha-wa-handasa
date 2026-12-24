@@ -23,7 +23,7 @@ const headBottom=()=>{try{const h=topWin.document.querySelector('header,.site-he
 const offset=()=>{try{return framed&&window.frameElement?window.frameElement.getBoundingClientRect().top:0}catch{return 0}};
 function inView(){const o=offset(),h=headBottom(),H=topWin.innerHeight;return [...document.querySelectorAll('[data-core-clip]')].filter(playable).filter(b=>{const t=b.getBoundingClientRect().top+o;return t>=h-30&&t<=H*.85}).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)}
 const recent=()=>{try{const r=JSON.parse(sessionStorage.getItem('av-recent')||'{}');return Date.now()-r.t<90000?r.k:''}catch{return ''}};const remember=k=>{try{sessionStorage.setItem('av-recent',JSON.stringify({k,t:Date.now()}))}catch{}};
-function narrate(){if(!on()||speakingKey)return false;const r=recent(),list=inView().filter(b=>b.dataset.coreClip!==r);if(!list.length)return false;let first=list[0];const block=first.closest('article,section,dialog');const head=block?.querySelector(':scope :is(h1,.h-section-heading > p) > [data-core-clip]');if(head&&head!==first&&playable(head)&&head.dataset.coreClip!==r&&(head.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING))first=head;
+function narrate(){if(!on()||speakingKey||core()?.busy?.())return false;const r=recent(),list=inView().filter(b=>b.dataset.coreClip!==r);if(!list.length)return false;let first=list[0];const block=first.closest('article,section,dialog');const head=block?.querySelector(':scope :is(h1,.h-section-heading > p) > [data-core-clip]');if(head&&head!==first&&playable(head)&&head.dataset.coreClip!==r&&(head.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING))first=head;
  const order=[...document.querySelectorAll('[data-core-clip]')],after=list.filter(b=>b!==first&&b.closest('article,section,dialog')===block&&b.dataset.coreClip!==first.dataset.coreClip&&order.indexOf(b)>order.indexOf(first)).sort((a,b)=>order.indexOf(a)-order.indexOf(b)),second=after[0];
  lastAuto=Date.now();remember(first.dataset.coreClip);if(second){core().play(first.dataset.coreClip,second.dataset.coreClip)}else first.click();return true}
 window.madarNarrate=narrate;
@@ -43,7 +43,7 @@ addEventListener('hashchange',()=>{if(!framed&&document.querySelector('#planet')
 // 2. Hint and check: read the message that the press brought up.
 const ASK=/تلميح|تحقّق|تحقق|أجب|إجابتي|ساعدني/;
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('[data-core-clip]')||!ASK.test(b.textContent))return;const before=new Set([...document.querySelectorAll('[data-core-clip]')].map(x=>x.dataset.coreClip+'|'+(x.closest('dialog,[role=status],section')?.textContent.length||0)));
- setTimeout(()=>{if(!on()||speakingKey)return;const open=[...document.querySelectorAll('dialog[open] [data-core-clip]')].filter(playable);if(open.length)return playButton(open[0]);
+ setTimeout(()=>{if(!on()||speakingKey||core()?.busy?.())return;const open=[...document.querySelectorAll('dialog[open] [data-core-clip]')].filter(b=>!b.disabled&&core()?.has(b.dataset.coreClip));if(open.length)return playButton(open[0]);
   const fresh=[...document.querySelectorAll('[data-core-clip]')].filter(x=>playable(x)&&!before.has(x.dataset.coreClip+'|'+(x.closest('dialog,[role=status],section')?.textContent.length||0)));if(fresh.length&&!speakingKey)playButton(fresh[0])},350)},true);
 
 // 3. Rest on a sentence (or tap it) to hear it.
@@ -62,11 +62,17 @@ document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||!downAt)re
 document.addEventListener('click',e=>{if(!e.target.closest?.('.h-shams-profile-open'))return;setTimeout(()=>{if(!on()||!core()?.has('heritage-shams-intro'))return;remember('heritage-shams-intro');core().play('heritage-shams-intro','heritage-help-hint')},450)});
 // A learner who stays on a task with a hint button for 25 seconds without touching it hears Shams
 // explain the hint button, once a session. Time spent listening does not count as idle.
-let still=Date.now();const wake=()=>{still=Date.now()};['pointerdown','keydown','input','change','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
+let still=Date.now(),shared=0;const wake=()=>{still=Date.now();if(still-shared>1000){shared=still;try{sessionStorage.setItem('av-act',String(still))}catch{}}};['pointerdown','keydown','input','change','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
 document.addEventListener('core-speaking',wake);
 const hintButton=()=>[...document.querySelectorAll('button')].find(b=>/تلميح/.test(b.textContent)&&!b.closest('dialog')&&visible(b)&&!b.disabled&&(()=>{const t=b.getBoundingClientRect().top+offset();return t>=headBottom()-30&&t<=topWin.innerHeight})());
 setInterval(()=>{if(document.hidden||!on()||speakingKey||Date.now()-still<25000)return;try{if(sessionStorage.getItem('av-idle-hint'))return}catch{return}
  if(document.querySelector('dialog[open]'))return;try{if(topWin!==window&&topWin.document.querySelector('dialog[open]'))return}catch{}
- if(!hintButton()||!core()?.has('heritage-help-hint'))return;try{sessionStorage.setItem('av-idle-hint','1')}catch{}core().play('heritage-help-hint')},5000);
+ if(!hintButton()||!core()?.has('heritage-help-hint'))return;try{sessionStorage.setItem('av-idle-hint',String(Date.now()))}catch{}core().play('heritage-help-hint')},5000);
+// Later, still without activity anywhere on the page (frames included), the teacher introduces «اسأل معلمتي»,
+// once a session, after Shams has explained the hint button (or after a longer pause where there is none).
+const askButton=()=>{const b=document.querySelector('.ask-teacher-fab');return visible(b)?b:null};
+setInterval(()=>{if(document.hidden||!on()||speakingKey||!askButton()||!core()?.has('heritage-ask-teacher-intro'))return;let act=still,hinted=0;try{if(sessionStorage.getItem('av-idle-ask'))return;act=Math.max(still,Number(sessionStorage.getItem('av-act'))||0);hinted=Number(sessionStorage.getItem('av-idle-hint'))||0}catch{return}
+ const idle=Date.now()-act;if(idle<25000||(hinted?Date.now()-hinted<50000:idle<50000))return;if(document.querySelector('dialog[open]'))return;
+ try{sessionStorage.setItem('av-idle-ask','1')}catch{}core().play('heritage-ask-teacher-intro')},5000);
 const st=document.createElement('style');st.textContent='.av-hot{border-radius:.5em;box-shadow:0 0 0 .25em #fff3c4;background:#fff8dc;transition:background .3s}';document.head.append(st);
 })();
