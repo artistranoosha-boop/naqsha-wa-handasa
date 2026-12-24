@@ -14,7 +14,7 @@ const core=()=>window.MadarCoreAudio;
 const prefs=()=>{try{if(typeof preferences==='object'&&preferences)return preferences}catch{}try{return JSON.parse(localStorage.getItem('math-adventure.v1.madar-preferences'))||{}}catch{return {}}};
 const soundOn=()=>!!prefs().sound;
 let tapped=false;
-const listenMode=()=>soundOn()&&(tapped||prefs().reading==='listen');
+const listenMode=()=>soundOn()&&!window.ReadingPointer?.enabled()&&(tapped||prefs().reading==='listen');
 const usable=b=>b.isConnected&&!b.hidden&&!b.disabled&&!!b.dataset.coreClip&&core()?.has(b.dataset.coreClip)&&b.getClientRects().length>0;
 const isFeedback=b=>!!b.closest('#feedback')||b.dataset.action==='replay-feedback';
 const iconOnly=b=>!b.textContent.trim();

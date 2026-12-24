@@ -51,3 +51,5 @@ ADDIE إطار للتصميم التعليمي، مع مراعاة مبادئ م
 صور شمس في القصص (assets/story/*-shams.webp): أربع لوحات قدّمتها المعلمة رنا يظهر فيها شمس بدل العصفور القديم (ختام الزاوية، نافذة التطبيق، معمل الزاوية، المثلث). نُسخت كما هي دون ضغط أو تغيير، وبقيت الصور القديمة محفوظة بأسمائها.
 
 من أنا؟ (assets/game/who-am-i/*.webp): الخلفية المستقلة، ولوحة المعلمة مع الطفلة ومع الطفل، ولوحة البطاقات والنجوم والشرائط، من حزمة الهوية البصرية التي قدّمتها المعلمة رنا. نُسخت كما هي دون ضغط أو تغيير، ويُعرض كل عنصر بقصّه بالتنسيق. صورتا المشهد الكامل مرجع للتصميم فقط ولم تُضافا إلى الموقع.
+
+About page credits: faculty-logo.png extracted unchanged from the user-provided workshop presentation; approved-design.png is the user-approved visual reference. Supervisor thumbnail is a CSS viewport of that approved reference, not a newly generated portrait. Replace it with the original portrait file when supplied as a file.

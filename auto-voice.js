@@ -8,7 +8,7 @@
 const KEY='math-adventure.v1.madar-preferences';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}};
 // The learner's own choice in «تعلّمي بطريقتي» (saved by the main page) decides.
-const on=()=>{const p=read();return p.sound!==false||p.reading==='listen'};
+const on=()=>{const p=read();return !window.ReadingPointer?.enabled()&&(p.sound!==false||p.reading==='listen')};
 const core=()=>window.MadarCoreAudio;
 const framed=window.parent!==window;
 let speakingKey='',lastAuto=0;
