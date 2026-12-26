@@ -24,7 +24,11 @@ function key(b){if(!b.matches?.(SELECTOR))return undefined;if(b.matches('.angle-
  for(const [sel,prefix] of Object.entries(BUTTONS))if(b.matches(sel))return match(b,prefix);return null}
 // The shared message window (hints of the warmup) reads the recording of the message it shows.
 function feedbackKey(){if(!/^#lesson\/geometry\/1\//.test(location.hash))return null;const t=strip(document.querySelector('#feedback-text')?.textContent);return t?Object.keys(PLAIN).find(k=>PLAIN[k]===t&&has(k))||null:null}
-window.MadarStation2={selector:SELECTOR,key,feedbackKey};
+// The application question is read on arrival, and again when the learner opens another example (sound on, «أستمع وأتابع النص»).
+function inView(el){if(!el||el.disabled||el.offsetParent===null)return false;const r=el.getBoundingClientRect();let top=0;try{if(window.frameElement)top=window.frameElement.getBoundingClientRect().top}catch{}const vh=(window.parent!==window?window.parent.innerHeight:innerHeight)||innerHeight;return r.bottom+top>0&&r.top+top<vh}
+function readQuestion(){if(!/^#lesson\/geometry\/1\/application/.test(location.hash)||!window.MadarCoreAudio?.auto?.()||window.MadarCoreAudio.busy?.()||document.querySelector('dialog[open]'))return false;try{if(typeof recording!=='undefined'&&recording&&!recording.paused)return false}catch{}const b=document.querySelector('[data-window-action=listen]');if(!inView(b))return false;b.click();return true}
+let shown;function exampleChanged(){if(!/^#lesson\/geometry\/1\/application/.test(location.hash)){shown=undefined;return}const now=document.querySelector('[data-window-example][aria-current=step]')?.dataset.windowExample;if(now===undefined)return;const before=shown;shown=now;if(before!==undefined&&before!==now&&Date.now()-acted<1500)setTimeout(readQuestion,500)}
+window.MadarStation2={selector:SELECTOR,key,feedbackKey,narrate:readQuestion};
 // A status line with a recording is heard when the learner's own action brings it (sound on, or «أستمع وأتابع النص»).
 let acted=0;document.addEventListener('pointerdown',()=>{acted=Date.now()},true);document.addEventListener('keydown',()=>{acted=Date.now()},true);document.addEventListener('input',()=>{acted=Date.now()},true);
 const STATUS={'l02-warmup-done':1,'l02-warmup-retry':1,'l02-explore-good':1,'l02-explore-done':1};
@@ -42,6 +46,6 @@ document.addEventListener('core-speaking',e=>{if(!e.detail||!here())return;try{i
 const OWN=Object.keys(BUTTONS).join(',')+','+SCENES;
 function manage(){document.querySelectorAll(OWN).forEach(b=>{if(!b.dataset.coreManaged)b.dataset.coreManaged='1'})}
 manage();
-let q=false;new MutationObserver(()=>{manage();if(q)return;q=true;requestAnimationFrame(()=>{q=false;watch()})}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-mode']});
+let q=false;new MutationObserver(()=>{manage();if(q)return;q=true;requestAnimationFrame(()=>{q=false;watch();exampleChanged()})}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-mode']});
 addEventListener('hashchange',()=>{acted=0});
 })();
