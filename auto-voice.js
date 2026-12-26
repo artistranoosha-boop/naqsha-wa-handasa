@@ -43,7 +43,8 @@ addEventListener('hashchange',()=>{if(!framed&&document.querySelector('#planet')
 // 2. Hint and check: read the message that the press brought up.
 const ASK=/تلميح|تحقّق|تحقق|أجب|إجابتي|ساعدني/;
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('[data-core-clip]')||!ASK.test(b.textContent))return;const before=new Set([...document.querySelectorAll('[data-core-clip]')].map(x=>x.dataset.coreClip+'|'+(x.closest('dialog,[role=status],section')?.textContent.length||0)));
- setTimeout(()=>{if(!on()||speakingKey||core()?.busy?.())return;const open=[...document.querySelectorAll('dialog[open] [data-core-clip]')].filter(b=>!b.disabled&&core()?.has(b.dataset.coreClip));if(open.length)return playButton(open[0]);
+ setTimeout(()=>{if(!on()||speakingKey||core()?.busy?.())return;if(document.querySelector('dialog[open] [data-core-managed]'))return; // the scene reads its own message
+  const open=[...document.querySelectorAll('dialog[open] [data-core-clip]')].filter(b=>!b.disabled&&core()?.has(b.dataset.coreClip));if(open.length){const own=open.find(b=>!b.closest('.h-hint-guide'));if(own)return playButton(own);return playButton(open[0])}
   const fresh=[...document.querySelectorAll('[data-core-clip]')].filter(x=>playable(x)&&!before.has(x.dataset.coreClip+'|'+(x.closest('dialog,[role=status],section')?.textContent.length||0)));if(fresh.length&&!speakingKey)playButton(fresh[0])},350)},true);
 
 // 3. Rest on a sentence (or tap it) to hear it.
