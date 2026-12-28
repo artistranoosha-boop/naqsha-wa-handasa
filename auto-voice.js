@@ -65,6 +65,8 @@ document.addEventListener('click',e=>{if(!e.target.closest?.('.h-shams-profile-o
 // explain the hint button, once a session. Time spent listening does not count as idle.
 let still=Date.now(),shared=0;const wake=()=>{still=Date.now();if(still-shared>1000){shared=still;try{sessionStorage.setItem('av-act',String(still))}catch{}}};['pointerdown','keydown','input','change','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
 document.addEventListener('core-speaking',wake);
+// A scene's own recording (the picture story, its questions) is listening time too.
+setInterval(()=>{try{if(typeof recording!=='undefined'&&recording&&!recording.paused&&!recording.ended)wake()}catch{}},1000);
 const hintButton=()=>[...document.querySelectorAll('button')].find(b=>/تلميح/.test(b.textContent)&&!b.closest('dialog')&&visible(b)&&!b.disabled&&(()=>{const t=b.getBoundingClientRect().top+offset();return t>=headBottom()-30&&t<=topWin.innerHeight})());
 setInterval(()=>{if(document.hidden||!on()||speakingKey||Date.now()-still<25000)return;try{if(sessionStorage.getItem('av-idle-hint'))return}catch{return}
  if(document.querySelector('dialog[open]'))return;try{if(topWin!==window&&topWin.document.querySelector('dialog[open]'))return}catch{}
