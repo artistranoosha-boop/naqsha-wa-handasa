@@ -30,6 +30,29 @@ function readQuestion(){if(!/^#lesson\/geometry\/1\/application/.test(location.h
 let shown;function exampleChanged(){if(!/^#lesson\/geometry\/1\/application/.test(location.hash)){shown=undefined;return}const now=document.querySelector('[data-window-example][aria-current=step]')?.dataset.windowExample;if(now===undefined)return;const before=shown;shown=now;if(before!==undefined&&before!==now&&Date.now()-acted<1500)setTimeout(readQuestion,500)}
 // The picture story starts by itself on arrival in listen mode, from the line the learner reached.
 function startStory(){if(!/^#lesson\/geometry\/1\/explain/.test(location.hash)||!window.MadarCoreAudio?.auto?.()||window.MadarCoreAudio.busy?.()||document.querySelector('dialog[open]'))return false;const b=document.querySelector('[data-story-action=listen]'),pause=document.querySelector('[data-story-action=pause]');if(!inView(b)||(pause&&!pause.hidden))return false;b.click();return true}
+// The explanation runs as one listening: when a scene's line ends and its step is done, the next part opens and is read.
+const playingNow=()=>{try{return typeof recording!=='undefined'&&!!recording&&!recording.paused&&!recording.ended}catch{return false}};
+const flowOn=()=>/^#lesson\/geometry\/1\/explain/.test(location.hash)&&!!window.MadarCoreAudio?.auto?.();
+const NativeAudio=window.Audio;
+if(typeof NativeAudio==='function'){const Wrapped=function(src){const a=new NativeAudio(src);if(/assets\/audio\/l02-story/.test(String(src||'')))a.addEventListener('ended',()=>setTimeout(()=>flowNext(String(src)),900));return a};Wrapped.prototype=NativeAudio.prototype;window.Audio=Wrapped}
+const pressed=new Set();
+function flowNext(src){let last=null;try{last=typeof recording!=='undefined'?recording:null}catch{}
+ // Only when the line that ended is still the last one heard (the learner has not started another meanwhile).
+ if(src&&last&&(!last.ended||String(last.src).split('/').pop()!==src.split('/').pop()))return;
+ if(!flowOn()||playingNow()||window.MadarCoreAudio?.busy?.()||document.querySelector('dialog[open]'))return;
+ const follow=document.querySelector('[data-story-action=followup]'),details=document.querySelector('.story-followup');
+ if(follow&&follow.offsetParent!==null&&!follow.disabled&&details&&!details.open){follow.click();return}
+ // The sides part closes with its summary line before the next part.
+ const sum=document.querySelector('[data-sides-action=summary]');if(sum&&sum.offsetParent!==null&&!sum.disabled&&!pressed.has('sides-summary')){pressed.add('sides-summary');sum.click();return}
+ const steps=[...document.querySelectorAll('[data-vertex-action=continue],[data-sides-action=continue],[data-right-action=continue],[data-acute-action=continue],[data-obtuse-action=continue]')].filter(b=>b.offsetParent!==null&&!b.disabled);
+ const b=steps[steps.length-1];if(!b)return;const id=[...b.attributes].find(a=>/^data-.*-action$/.test(a.name)).name;if(pressed.has(id))return;pressed.add(id);b.click()}
+// A part that has just opened is read from its first line.
+const SCENE_LISTEN={'.story-followup':'[data-vertex-action=listen]','.angle-sides-scene':'[data-sides-action=listen]','.angle-right-scene':'[data-right-action=listen]','.angle-acute-scene':'[data-acute-action=listen]','.angle-obtuse-scene':'[data-obtuse-action=listen]','.angle-ending-scene':'[data-ending-action=listen]'};
+const opened=new Map();
+function scenes(){if(!/^#lesson\/geometry\/1\/explain/.test(location.hash))return;for(const [sel,listen] of Object.entries(SCENE_LISTEN)){const el=document.querySelector(sel);if(!el)continue;const open=el.offsetParent!==null&&(el.tagName!=='DETAILS'||el.open);const before=opened.get(sel);opened.set(sel,open);if(open&&before===false&&flowOn()){const since=Date.now();
+  // A part can open while the previous line is still heard: its first line waits for that line to end, unless the learner has started on it.
+  const attempt=n=>{if(!flowOn()||touched.get(el)>since)return;if(playingNow()||window.MadarCoreAudio?.busy?.()){if(n<90)setTimeout(()=>attempt(n+1),500);return}const b=el.querySelector(listen);if(b&&!b.disabled)b.click()};setTimeout(()=>attempt(0),600)}}}
+const touched=new WeakMap();document.addEventListener('pointerdown',e=>{for(const sel of Object.keys(SCENE_LISTEN)){const el=e.target.closest?.(sel);if(el)touched.set(el,Date.now())}},true);
 window.MadarStation2={selector:SELECTOR,key,feedbackKey,narrate:()=>readQuestion()||startStory()};
 // A status line with a recording is heard when the learner's own action brings it (sound on, or «أستمع وأتابع النص»).
 let acted=0;document.addEventListener('pointerdown',()=>{acted=Date.now()},true);document.addEventListener('keydown',()=>{acted=Date.now()},true);document.addEventListener('input',()=>{acted=Date.now()},true);
@@ -48,6 +71,6 @@ document.addEventListener('core-speaking',e=>{if(!e.detail||!here())return;try{i
 const OWN=Object.keys(BUTTONS).join(',')+','+SCENES;
 function manage(){document.querySelectorAll(OWN).forEach(b=>{if(!b.dataset.coreManaged)b.dataset.coreManaged='1'})}
 manage();
-let q=false;new MutationObserver(()=>{manage();if(q)return;q=true;requestAnimationFrame(()=>{q=false;watch();exampleChanged()})}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-mode']});
+let q=false;new MutationObserver(()=>{manage();if(q)return;q=true;requestAnimationFrame(()=>{q=false;watch();exampleChanged();scenes()})}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-mode','hidden','open']});
 addEventListener('hashchange',()=>{acted=0});
 })();
