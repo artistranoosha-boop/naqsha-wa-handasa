@@ -1,0 +1,74 @@
+/* مغامرة المحطة الخامسة — كل القواعد تحت .s5-adventure حتى لا تمس بقية الموقع. */
+.s5-adventure{display:block;color:var(--v-ink,#1b2a36)}
+.s5-adventure .s5-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}
+.s5-adventure .s5-head h2{flex:1 1 260px;margin:0;font:700 clamp(1.25rem,2.6vw,1.6rem)/1.5 Kufi}
+.s5-adventure .s5-kicker{flex-basis:100%;font:700 .95rem/1.4 Kufi;color:var(--v-brand,#143a52);opacity:.85}
+.s5-adventure .s5-count{display:flex;align-items:center;gap:10px;margin:0;padding:6px 14px;border-radius:999px;background:var(--v-soft,#fff7e6);border:2px solid var(--v-edge,#e4d8c5);font-weight:700}
+.s5-adventure .s5-dots{display:inline-flex;gap:5px}
+.s5-adventure .s5-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--v-brand,#143a52);background:#fff}
+.s5-adventure .s5-dots i.on{background:var(--v-accent,#f4c342)}
+.s5-adventure .s5-note{margin:0 0 12px;padding:8px 14px;border-radius:14px;background:#fff3d6;border:2px solid #e8c56c}
+.s5-adventure .s5-teacher{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:10px 14px;border-radius:18px;background:var(--v-soft,#fff7e6)}
+.s5-adventure .s5-teacher p,.s5-adventure .s5-hint p{margin:0;font-size:1.1rem;line-height:1.8}
+.s5-adventure .s5-teacher img,.s5-adventure .s5-hint img,.s5-adventure .s5-teacher .story-speaker-portrait,.s5-adventure .s5-hint .story-speaker-portrait{flex:none;width:64px;height:64px}
+.s5-adventure .s5-places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.s5-adventure .s5-place{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px 10px 14px;border-radius:20px;border:3px solid var(--v-edge,#e4d8c5);background:#fff}
+.s5-adventure .s5-place img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px}
+.s5-adventure .s5-place img.pair{aspect-ratio:1/1;max-width:62%;align-self:center;object-fit:cover}
+.s5-adventure .s5-place img.pair.girl{object-position:0 0}
+.s5-adventure .s5-place img.pair.boy{object-position:100% 0}
+.s5-adventure .s5-place h3{margin:0;font:700 1.08rem/1.5 Kufi}
+.s5-adventure .s5-place p{margin:0}
+.s5-adventure .s5-place .s5-state{font-weight:700}
+.s5-adventure .s5-place.open{border-color:var(--v-brand,#143a52);box-shadow:0 0 0 4px #f4c34266}
+.s5-adventure .s5-place.lit{border-color:#2f8a4b}
+.s5-adventure .s5-place.lit .s5-state{color:#226b39}
+.s5-adventure .s5-place.soon img,.s5-adventure .s5-place.closed img{filter:grayscale(.75) brightness(.92)}
+.s5-adventure .s5-place.soon .s5-state,.s5-adventure .s5-place.closed .s5-state{color:#5b6670}
+.s5-adventure .s5-place.gate{grid-column:1/-1;flex-direction:row;align-items:center}
+.s5-adventure .s5-place.gate img{width:min(36%,260px)}
+.s5-adventure .s5-place.gate img.pair{width:min(24%,180px);max-width:none}
+.s5-adventure .s5-num{position:absolute;top:16px;inset-inline-start:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--v-brand,#143a52);color:#fff;font-weight:700}
+.s5-adventure .s5-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+.s5-adventure .s5-back{font-weight:700}
+.s5-adventure .s5-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.s5-adventure .s5-tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--v-edge,#e4d8c5);background:#fff;font:700 1rem Kufi;color:inherit;cursor:pointer}
+.s5-adventure .s5-tabs button[aria-current=step]{background:var(--v-brand,#143a52);border-color:var(--v-brand,#143a52);color:#fff}
+.s5-adventure .s5-tabs button:disabled{opacity:.5;cursor:not-allowed}
+.s5-adventure .s5-task{margin:0 0 10px;font:700 clamp(1.15rem,2.4vw,1.4rem)/1.7 Kufi}
+.s5-adventure .s5-how{margin:10px 0 6px;color:#3c4a55}
+.s5-adventure .s5-scene{position:relative;width:100%;border-radius:22px;overflow:hidden;border:3px solid var(--v-edge,#e4d8c5);background:#e9dcc4}
+.s5-adventure .s5-scene svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:pointer}
+.s5-adventure .s5-veil{fill:#fffaf0;opacity:.28}
+.s5-adventure .s5-scene.lit .s5-veil{opacity:0}
+.s5-adventure .s5-pt{fill:#fff;stroke:var(--v-brand,#143a52)}
+.s5-adventure .s5-pt.picked{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-pt.fixed{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-badge{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:3}
+.s5-adventure .s5-label{fill:#fff;font-family:Kufi,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+.s5-adventure .s5-seg{stroke:var(--v-brand,#143a52);stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-draft{stroke:var(--v-brand,#143a52);stroke-width:calc(7px * var(--s5-zoom,1));stroke-dasharray:14 12;stroke-linecap:round;opacity:.8}
+.s5-adventure .s5-ray{stroke:#d98a00;stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-head-ray{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:2}
+.s5-adventure .s5-lantern{fill:#fff4cc;stroke:#8a5a00;stroke-width:4;stroke-dasharray:8 6}
+.s5-adventure .s5-lantern.lit{fill:#ffd54a;stroke-dasharray:none;filter:drop-shadow(0 0 18px #ffcc33)}
+.s5-adventure .s5-lantern-mark{font-size:38px;text-anchor:middle}
+.s5-adventure .s5-handle{fill:#fff;stroke:var(--v-brand,#143a52);stroke-width:5;stroke-dasharray:6 5;cursor:grab}
+.s5-adventure .s5-cue{fill:none;stroke:#d93829;stroke-width:5;stroke-dasharray:10 8}
+.s5-adventure .s5-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.s5-adventure .s5-ptbtn{min-height:48px;padding:6px 18px;border-radius:14px;border:2px solid var(--v-brand,#143a52);background:#fff;font:700 1.05rem Kufi;color:var(--v-brand,#143a52);cursor:pointer}
+.s5-adventure .s5-ptbtn[aria-pressed=true]{background:var(--v-accent,#f4c342)}
+.s5-adventure .s5-ptbtn:disabled{opacity:.55;cursor:default}
+.s5-adventure .s5-feedback{min-height:1.8em;margin:10px 0 0;font-size:1.1rem;line-height:1.8;font-weight:700}
+.s5-adventure .s5-feedback.ok{color:#1f6b36}
+.s5-adventure .s5-feedback.ok::before{content:'✓ '}
+.s5-adventure .s5-feedback.warn{color:#8a4b00}
+.s5-adventure .s5-feedback.warn::before{content:'↻ '}
+.s5-adventure .s5-hint{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:16px;background:#eef6ff;border:2px solid #b9d4f2}
+.s5-adventure .s5-hint[hidden]{display:none}
+.s5-adventure .s5-place-done{margin:14px 0 0;padding:12px 16px;border-radius:18px;background:#e9f7ee;border:3px solid #2f8a4b;font-weight:700}
+.s5-adventure .s5-place-done p{margin:0 0 6px}
+.s5-adventure .s5-place-done .s5-count{display:inline-flex}
+.s5-adventure button:focus-visible,.s5-adventure a:focus-visible{outline:4px solid var(--v-accent,#f4c342);outline-offset:3px}
+body.reduce-motion .s5-adventure *{transition:none!important;animation:none!important}
+@media (max-width:560px){.s5-adventure .s5-place.gate{flex-direction:column}.s5-adventure .s5-place.gate img{width:100%}}
