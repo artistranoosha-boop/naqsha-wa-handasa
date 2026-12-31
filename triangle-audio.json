@@ -282,6 +282,36 @@
       "speaker": "teacher",
       "file": "assets/audio/l04-angle-2-2.mp3",
       "available": false
+    },
+    "story-heritage-frame-bird": {
+      "speaker": "bird",
+      "text": "لنصنع وحدة تطريز مثلّثة!",
+      "file": "assets/audio/l04-story-heritage-frame-bird.mp3",
+      "available": false
+    },
+    "story-heritage-frame-teacher": {
+      "speaker": "teacher",
+      "text": "ركّب الأضلاع الثلاثة لتغلق النقشة.",
+      "file": "assets/audio/l04-story-heritage-frame-teacher.mp3",
+      "available": false
+    },
+    "story-angle-result-acute": {
+      "speaker": "teacher",
+      "text": "زواياه الثلاث حادّة، لذلك نسمّيه مثلثًا حادّ الزوايا.",
+      "file": "assets/audio/l04-story-angle-result-acute.mp3",
+      "available": false
+    },
+    "story-angle-result-right": {
+      "speaker": "teacher",
+      "text": "له زاوية قائمة، لذلك نسمّيه مثلثًا قائم الزاوية.",
+      "file": "assets/audio/l04-story-angle-result-right.mp3",
+      "available": false
+    },
+    "story-angle-result-obtuse": {
+      "speaker": "teacher",
+      "text": "له زاوية منفرجة، لذلك نسمّيه مثلثًا منفرج الزاوية.",
+      "file": "assets/audio/l04-story-angle-result-obtuse.mp3",
+      "available": false
     }
   },
   "voice_descriptions": {
