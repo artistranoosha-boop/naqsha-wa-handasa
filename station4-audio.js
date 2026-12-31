@@ -95,9 +95,9 @@ document.addEventListener('core-speaking',e=>{if(e.detail==='station-geometry-04
 // 5. A new scene, question or task brought by the learner is read once it shows.
 let acted=0;document.addEventListener('pointerdown',()=>{acted=Date.now()},true);document.addEventListener('keydown',()=>{acted=Date.now()},true);
 let last=null;const born=Date.now();
-// What the screen says now: its headings, its lines and its task.
+// What the screen says now: its title, its lines and its task.
 function state(){const root=document.querySelector('.tri-lesson');if(!root)return null;
- const head=location.hash+'|'+[...root.querySelectorAll('h2,h3,[aria-current="step"]')].filter(e=>!e.closest('dialog')).map(e=>e.textContent).join('|');
+ const head=location.hash+'|'+[...root.querySelectorAll('h2,[aria-current="step"]')].filter(e=>!e.closest('dialog')).map(e=>e.textContent).join('|');
  const items=lines().map(b=>b.dataset.triAudio),k=task();if(k)items.push(k);return {head,items,sig:head+'#'+items.join(',')}}
 function changes(){if(!here()){last=null;return}const now=state();if(!now)return;const before=last;last=now;
  if(!before||before.sig===now.sig||Date.now()-born<4000||Date.now()-acted>3000||!listening())return;
