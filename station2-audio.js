@@ -6,9 +6,9 @@ const TEXT={"l02-goals-identify":"أحدد رأس الزاوية وضلعيها.
 const strip=s=>String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[^\u0621-\u064A0-9]+/g,'');
 const PLAIN=Object.fromEntries(Object.entries(TEXT).map(([k,t])=>[k,strip(t)]));
 const has=k=>!!window.MadarCoreAudio?.has(k);
-// The station's scenes ask storySafeClip before they play; a station-2 line is ready once its recording is reviewed.
+// The scenes of stations 2 and 3 ask storySafeClip before they play; a line is ready once its recording is reviewed.
 const base=window.storySafeClip;
-window.storySafeClip=c=>{if(typeof base==='function'&&base(c))return true;const m=/^assets\/audio\/((?:l02-|mastery-l2-)[\w-]+)\.mp3$/.exec(c?.file||'');return !!m&&has(m[1])};
+window.storySafeClip=c=>{if(typeof base==='function'&&base(c))return true;const m=/^assets\/audio\/((?:l02-|mastery-l2-|l03-|mastery-l3-)[\w-]+)\.mp3$/.exec(c?.file||'');return !!m&&has(m[1])};
 // Buttons that read one sentence on screen get that sentence's recording; the scenes' other buttons keep their own player.
 const BUTTONS={'[data-af-action=listen]':'l02-formative-','[data-ac-listen]':'l02-summary-'};
 const SCENES='[data-window-action=listen-feedback],[data-af-action=listen-feedback],[data-vertex-action=listen],[data-sides-action=listen],[data-right-action=listen],[data-acute-action=listen],[data-obtuse-action=listen],[data-ending-action=listen],[data-window-action=listen],[data-story-action=listen],[data-story-action=single]';
