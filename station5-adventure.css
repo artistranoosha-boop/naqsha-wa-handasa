@@ -231,3 +231,7 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 .s5-adventure.s5-task-view .s5-grip:focus-visible{outline:4px solid #13294b;outline-offset:4px;border-radius:8px}
 .s5-adventure.s5-task-view .s5-aim .button[hidden]{display:none}
 .s5-adventure.s5-task-view .s5-next strong{color:#1f5a33}
+
+/* the tatreez star: the sign of a lit place (in the task's last line, on the map mark and in the list) */
+.s5-adventure .s5-star{display:inline-block;width:1.15em;height:1.15em;margin-inline-end:.3em;vertical-align:-.2em;fill:#c8202f}
+.s5-adventure .s5-star .s5-star-heart{fill:#e0a526}

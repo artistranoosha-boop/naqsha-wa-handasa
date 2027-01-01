@@ -155,12 +155,14 @@ const FORMS={start:['ابدأ','ابدئي'],go:['تابع','تابعي'],review
   'اختاري المكان المضيء، وجرّبي المهام، واطلبي تلميح شمس عند الحاجة. أَعِيدي النور إلى الأماكن الأربعة، ثم انتقلي إلى تحدّي بوابة التراث.']};
 const form=k=>FORMS[k][companion()==='girl'?1:0];
 const SHORT=['طريق البلدة القديمة','ساحة النوافذ','مشغل البلاط','ميناء الكوكب'];
-function statusOf(i){const st=placeState(i),n=i===0?state.places.oldTown.stages.filter(x=>x.done).length:0;return st==='lit'?{cls:'lit',icon:'✓',text:'مضيء'}:st==='open'?{cls:'open',icon:'✦',text:n?ar(n)+' من ٣ مهام':'متاح الآن'}:st==='soon'?{cls:'soon',icon:'⏳',text:'قيد الإعداد'}:{cls:'locked',icon:'🔒',text:'مقفل',why:'يُفتح بعد إضاءة '+PLACES[i-1].name}}
+// The sign of a lit place: the eight-point tatreez star of the map's embroidered band (red petals, a gold heart).
+const STAR='<svg class="s5-star" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false">'+[0,45,90,135,180,225,270,315].map(a=>'<path d="M0 -1.6 L2.3 -6.6 L0 -11.4 L-2.3 -6.6 Z" transform="rotate('+a+')"/>').join('')+'<rect x="-1.5" y="-1.5" width="3" height="3" transform="rotate(45)" class="s5-star-heart"/></svg>';
+function statusOf(i){const st=placeState(i),n=i===0?state.places.oldTown.stages.filter(x=>x.done).length:0;return st==='lit'?{cls:'lit',icon:'✓',text:'مضيء',star:true}:st==='open'?{cls:'open',icon:'✦',text:n?ar(n)+' من ٣ مهام':'متاح الآن'}:st==='soon'?{cls:'soon',icon:'⏳',text:'قيد الإعداد'}:{cls:'locked',icon:'🔒',text:'مقفل',why:'يُفتح بعد إضاءة '+PLACES[i-1].name}}
 function ctaText(){const o=state.places.oldTown;return (o.complete?form('review'):o.stages.some(s=>s.done||s.attempts)?form('go'):form('start'))+': طريق البلدة القديمة'}
 function markHTML(){const c=companion()||'boy',m=MARKS[c];
- return PLACES.map((p,i)=>{const s=statusOf(i),[x,y]=m[p.id];return '<span class="s5-mark '+s.cls+'" data-s5-mark="'+p.id+'" style="--x:'+x+'%;--y:'+y+'%;--i:'+i+'"><b>'+ar(i+1)+'</b><span class="s5-mark-name">'+SHORT[i]+'</span><span class="s5-mark-state"><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</span></span>'}).join('')+
+ return PLACES.map((p,i)=>{const s=statusOf(i),[x,y]=m[p.id];return '<span class="s5-mark '+s.cls+'" data-s5-mark="'+p.id+'" style="--x:'+x+'%;--y:'+y+'%;--i:'+i+'"><b>'+ar(i+1)+'</b><span class="s5-mark-name">'+(s.star?STAR:'')+SHORT[i]+'</span><span class="s5-mark-state"><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</span></span>'}).join('')+
  '<span class="s5-mark gate closed" data-s5-mark="gate" style="--x:'+m.gate[0]+'%;--y:'+m.gate[1]+'%;--i:4"><b>'+ar(5)+'</b><span class="s5-mark-name">'+GATE.name+'</span><span class="s5-mark-state"><i aria-hidden="true">🔒</i> مغلقة</span></span>'}
-function legendHTML(){return PLACES.map((p,i)=>{const s=statusOf(i);return '<li class="'+s.cls+'"><b aria-hidden="true">'+ar(i+1)+'</b><span><strong>'+p.name+'</strong>'+(s.why?' <small>'+s.why+'</small>':'')+'</span><em><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</em></li>'}).join('')+
+function legendHTML(){return PLACES.map((p,i)=>{const s=statusOf(i);return '<li class="'+s.cls+'"><b aria-hidden="true">'+ar(i+1)+'</b><span><strong>'+(s.star?STAR:'')+p.name+'</strong>'+(s.why?' <small>'+s.why+'</small>':'')+'</span><em><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</em></li>'}).join('')+
  '<li class="closed gate"><b aria-hidden="true">'+ar(5)+'</b><span><strong>'+GATE.name+'</strong> <small>تُفتح بعد إضاءة الأماكن الأربعة</small></span><em><i aria-hidden="true">🔒</i> مغلقة</em></li>'}
 function countHTML(n){return '<span>'+ar(n)+' من ٤ أماكن مضيئة</span><span class="s5-lamps" aria-hidden="true">'+[0,1,2,3].map(i=>'<i class="'+(i<n?'on':'')+'">'+(i<n?'✓':'')+'</i>').join('')+'</span>'}
 // Both pictures are fetched once, so a companion switch shows the new one at once, without a blank frame.
@@ -349,7 +351,7 @@ function solvedView(fresh){const {i,k}=current();feedback(k+'-done','ok');const 
   if(readyStage(i+1)){n.innerHTML='<button type="button" class="button" data-s5-go>المهمة التالية: '+next.tab+'</button>';n.querySelector('[data-s5-go]').onclick=()=>goStage(i+1)}
   else n.textContent='المهمة التالية «'+next.tab+'» — قيد الإعداد.'}
  else{const o=state.places.oldTown,d=o.stages.filter(x=>x.done).length;n.hidden=false;
-  n.innerHTML=(o.complete?'<strong>✓ أضاء طريق البلدة القديمة.</strong> ':'المهام المنجزة: '+ar(d)+' من ٣. ')+'<button type="button" class="button" data-s5-back>العودة إلى الخريطة</button>';n.querySelector('[data-s5-back]').onclick=()=>{live?.stop?.();drawMap()}}
+  n.innerHTML=(o.complete?'<strong class="s5-litline">'+STAR+' أَضَاءَ طَرِيقُ الْبَلْدَةِ الْقَدِيمَةِ.</strong> ':'الْمَهَامُّ الْمُنْجَزَةُ: '+ar(d)+' مِنْ ٣. ')+'<button type="button" class="button" data-s5-back>العودة إلى الخريطة</button>';n.querySelector('[data-s5-back]').onclick=()=>{live?.stop?.();drawMap()}}
  retryBtn();if(fresh&&i===0)(n.querySelector('[data-s5-go]')||$('[data-s5-map]'))?.focus({preventScroll:true})}
 // The success is saved the moment the two ends are joined, once, before any motion; the conclusion waits for the bridge.
 function solve(){const {o,s}=current();if(s.done)return false;
