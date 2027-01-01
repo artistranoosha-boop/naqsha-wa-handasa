@@ -22,13 +22,12 @@ const GATE={id:'gate',name:'بوابة التراث',concept:'دمج المفا�
 /* ---------- النصوص (من مواصفات المحطة الخامسة؛ المعلَّمة «جديد» في التوثيق كُتبت هنا وتحتاج مراجعة) ---------- */
 const T={
  'map-welcome':'خَفَتَ نُورُ كَوْكَبِنَا! هَلْ نُعِيدُهُ مَعًا بِمَا تَعَلَّمْنَاهُ مِنَ الْهَنْدَسَةِ؟',
- 's1-task':'صِل بين النقطتين لتصلح الطريق.',
- 's1-how':'اسحب من أ إلى ب، أو انقر النقطتين بالتتابع.',
- 's1-hint':'للقطعة المستقيمة طرفان محدّدان.',
- 's1-done':'أحسنت! كوّنت قطعة مستقيمة لها طرفان محدّدان.',
- 's1-empty':'ابدأ من النقطة أ أو ب، ثم صِل إلى النقطة الأخرى.',
- 's1-short':'توقّف الخط قبل النقطة الأخرى. للقطعة طرفان: أ و ب.',
- 's1-same':'هذه النقطة نفسها. صِل إلى النقطة الأخرى.',
+ 's1-task':'صِلْ بَيْنَ النُّقْطَتَيْنِ لِتُصْلِحَ الطَّرِيقَ.',
+ 's1-how':'اسحب بين النقطتين، أو اخترهما بالنقر بأي ترتيب. بلوحة المفاتيح: انتقل إلى كل نقطة واضغط Enter أو المسافة.',
+ 's1-hint1':'اُنْظُرْ إِلَى النُّقْطَتَيْنِ عِنْدَ طَرَفَيِ الْمَمَرِّ.',
+ 's1-hint2':'اِبْدَأْ مِنْ إِحْدَى النُّقْطَتَيْنِ، ثُمَّ صِلْ إِلَى الْأُخْرَى.',
+ 's1-done':'أَحْسَنْتَ! كَوَّنْتَ قِطْعَةً مُسْتَقِيمَةً لَهَا طَرَفَانِ مُحَدَّدَانِ.',
+ 's1-retry':'لَمْ تَصِلِ الْقِطْعَةُ بَيْنَ الطَّرَفَيْنِ بَعْدُ. جَرِّبْ مَرَّةً أُخْرَى.',
  's2-task':'وجّه الضوء نحو الفانوس.',
  's2-how':'اسحب في المشهد لتدير الضوء، أو استعمل زرّي التدوير. النقطة أ ثابتة.',
  's2-hint':'يبدأ الضوء من النقطة أ. أدِره حتى يمرّ بالفانوس ويمتدّ بعده.',
@@ -44,7 +43,15 @@ const T={
  'place-done':'أحسنت! أصلحت الطريق وأضأت الفوانيس. أضاء طريق البلدة القديمة.',
  'saved-bad':'تعذّر قراءة تقدّم المغامرة المحفوظ، فبدأنا من جديد.',
  'save-off':'لا يمكن حفظ التقدّم على هذا الجهاز الآن، ويمكنك متابعة اللعب.'};
-const STAGES=[{id:'segment',tab:'أصِل الطريق',title:'القطعة المستقيمة'},{id:'ray',tab:'أضيء المصباح',title:'الشعاع'},{id:'line',tab:'أكمل الامتداد',title:'المستقيم'}];
+// Feminine address for the explorer girl (from Segment-Texts.json).
+const TF={'s1-task':'صِلِي بَيْنَ النُّقْطَتَيْنِ لِتُصْلِحِي الطَّرِيقَ.',
+ 's1-how':'اسحبي بين النقطتين، أو اختاريهما بالنقر بأي ترتيب. بلوحة المفاتيح: انتقلي إلى كل نقطة واضغطي Enter أو المسافة.',
+ 's1-hint1':'اُنْظُرِي إِلَى النُّقْطَتَيْنِ عِنْدَ طَرَفَيِ الْمَمَرِّ.',
+ 's1-hint2':'اِبْدَئِي مِنْ إِحْدَى النُّقْطَتَيْنِ، ثُمَّ صِلِي إِلَى الْأُخْرَى.',
+ 's1-done':'أَحْسَنْتِ! كَوَّنْتِ قِطْعَةً مُسْتَقِيمَةً لَهَا طَرَفَانِ مُحَدَّدَانِ.',
+ 's1-retry':'لَمْ تَصِلِ الْقِطْعَةُ بَيْنَ الطَّرَفَيْنِ بَعْدُ. جَرِّبِي مَرَّةً أُخْرَى.'};
+const say=k=>(companion()==='girl'&&TF[k])||T[k];
+const STAGES=[{id:'segment',tab:'أصِل الطريق',title:'أَصِلُ الطَّرِيقَ',ready:true},{id:'ray',tab:'أضيء المصباح',title:'الشعاع',ready:false},{id:'line',tab:'أكمل الامتداد',title:'المستقيم',ready:false}];
 
 /* ---------- الهندسة: إحداثيات المشهد (viewBox 1000×560) ---------- */
 const W=1000,H=560,PAD=18;
@@ -72,7 +79,7 @@ function checkLine(ext){const g=G.s3,{near}=lineEnds(),full=dist(g.A,near);if(!(
 window.S5Geometry={W,H,G,exit,checkSegment,checkRay,checkLine,lineEnds};
 
 /* ---------- الحفظ: مساحة منفصلة، ويُتحقَّق منها عند القراءة ---------- */
-const blankStage=()=>({done:false,attempts:0,hint:false,draft:null});
+const blankStage=()=>({done:false,attempts:0,hint:false,hints:0,draft:null});
 const blank=()=>({version:VERSION,places:{oldTown:{current:0,stages:STAGES.map(blankStage),complete:false,piece:false}},pieces:[]});
 const isNum=(n,lo,hi)=>typeof n==='number'&&Number.isFinite(n)&&n>=lo&&n<=hi;
 function validDraft(i,d){if(d===null)return true;if(!d||typeof d!=='object')return false;
@@ -85,7 +92,8 @@ function read(raw){
   if(!raw||typeof raw!=='object'||raw.version!==VERSION)throw 0;
   const p=raw.places?.oldTown;if(!p||typeof p!=='object'||!Array.isArray(p.stages)||p.stages.length!==3)throw 0;
   const stages=p.stages.map((s,i)=>{if(!s||typeof s!=='object'||typeof s.done!=='boolean'||typeof s.hint!=='boolean'||!isNum(s.attempts,0,9999)||!validDraft(i,s.draft??null))throw 0;
-   return {done:s.done,attempts:Math.floor(s.attempts),hint:s.hint,draft:s.draft??null}});
+   if(s.hints!==undefined&&!isNum(s.hints,0,2))throw 0;
+   return {done:s.done,attempts:Math.floor(s.attempts),hint:s.hint,hints:s.hints===undefined?(s.hint?1:0):Math.floor(s.hints),draft:s.draft??null}});
   const complete=stages.every(s=>s.done);
   const pieces=Array.isArray(raw.pieces)?[...new Set(raw.pieces.filter(x=>x==='oldTown'))]:[];
   // A piece is only ever there for a place whose three stages are solved.
@@ -98,17 +106,20 @@ window.S5Store={read,blank,KEY};
 
 /* ---------- الصوت: مشغّل واحد؛ يُلغى عند تغيير الشاشة ---------- */
 // The recordings are not made yet: each key below is listed in STATION-5-ADVENTURE.md. Until a key is in core-audio.js nothing plays.
-const AUDIO={'map-welcome':'s5-map-welcome-teacher','s1-task':'s5-old-s1-task-teacher','s1-hint':'s5-old-s1-hint-bird','s1-done':'s5-old-s1-done-teacher','s1-empty':'s5-old-s1-empty-teacher','s1-short':'s5-old-s1-short-teacher','s1-same':'s5-old-s1-same-teacher',
+const AUDIO={'map-welcome':'s5-map-welcome-teacher','s1-task':'s5-road-segment-instruction','s1-hint1':'s5-road-segment-hint1','s1-hint2':'s5-road-segment-hint2','s1-done':'s5-road-segment-correct','s1-retry':'s5-road-segment-retry',
  's2-task':'s5-old-s2-task-teacher','s2-hint':'s5-old-s2-hint-bird','s2-done':'s5-old-s2-done-teacher','s2-back':'s5-old-s2-back-teacher','s2-miss':'s5-old-s2-miss-teacher',
  's3-task':'s5-old-s3-task-teacher','s3-hint':'s5-old-s3-hint-bird','s3-done':'s5-old-s3-done-teacher','s3-empty':'s5-old-s3-empty-teacher','s3-short':'s5-old-s3-short-teacher','place-done':'s5-old-place-done-teacher'};
 window.S5Audio=AUDIO;window.S5Texts={T,STAGES,PLACES,GATE};
 const core=()=>window.MadarCoreAudio;
-const recorded=k=>!!(AUDIO[k]&&core()?.has?.(AUDIO[k]));
+// The task recordings come in the learner's form of address: <key>-boy / <key>-girl.
+const GENDERED=new Set(['s1-task','s1-hint1','s1-hint2','s1-done','s1-retry']);
+const clip=k=>AUDIO[k]&&(GENDERED.has(k)?AUDIO[k]+'-'+(companion()==='girl'?'girl':'boy'):AUDIO[k]);
+const recorded=k=>!!(clip(k)&&core()?.has?.(clip(k)));
 const soundOn=()=>preferences.sound!==false;
 const listenMode=()=>preferences.reading==='listen'&&soundOn();
 function stopVoice(){try{core()?.stop?.()}catch{}}
 // The learner's own action (a check, a hint) speaks when sound is on; a task speaks by itself only in «أستمع وأتابع النص».
-function voice(k,auto=false){stopVoice();if(!soundOn()||!recorded(k))return;if(auto&&!listenMode())return;core().play(AUDIO[k])}
+function voice(k,auto=false){stopVoice();if(!soundOn()||!recorded(k))return;if(auto&&!listenMode())return;core().play(clip(k))}
 const prevStop=window.stopAudio;if(typeof prevStop==='function')window.stopAudio=function(){const r=prevStop.apply(this,arguments);if(mounted?.isConnected)stopVoice();return r};
 
 /* ---------- الواجهة ---------- */
@@ -153,7 +164,7 @@ function mount(root){
  if(r.bad)persist();
  view='map';intro.done=false;drawMap();
 }
-function refresh(){if(!mounted?.isConnected)return;if(view==='map')syncMap();else drawPlace()}
+function refresh(){if(!mounted?.isConnected)return;if(view==='map')syncMap();else syncPlace()}
 
 function drawMap(){
  stopVoice();stopMotion();view='map';warm();const n=litCount(),c=companion(),m=c?MARKS[c].shams:[88,64,18.6];
@@ -198,7 +209,7 @@ function syncMap(){
 }
 // One watcher for the companion (set by the chooser or by «تعلّمي بطريقتي»); it is removed when the map is left.
 let watcher=null,lastWho=null;
-function watchCompanion(){unwatch();lastWho=companion();watcher=new MutationObserver(()=>{const c=companion();if(c!==lastWho){lastWho=c;if(view==='map'&&mounted?.isConnected)syncMap()}});watcher.observe(document.body,{attributes:true,attributeFilter:['data-companion']})}
+function watchCompanion(){unwatch();lastWho=companion();watcher=new MutationObserver(()=>{const c=companion();if(c!==lastWho){lastWho=c;if(mounted?.isConnected)(view==='map'?syncMap:syncPlace)()}});watcher.observe(document.body,{attributes:true,attributeFilter:['data-companion']})}
 function unwatch(){watcher?.disconnect();watcher=null}
 
 // «كيف ألعب؟»: a small panel that closes by its button, by Escape or by a tap outside, and gives focus back to its button.
@@ -255,47 +266,67 @@ function sfx(kind,i=0){if(!soundOn()||speaking)return;
   else if(kind==='tap')tone('sine',660,0,.08,.05);
  }catch{}}
 
-function openPlace(){stopMotion();unwatch();helpOff?.();sfx('tap');const o=state.places.oldTown;if(!o.complete){const k=o.stages.findIndex(s=>!s.done);o.current=k<0?0:k}view='place';drawPlace(true)}
+// Only the tasks that are built open; the first unsolved ready task is shown.
+const readyStage=i=>!!STAGES[i]?.ready;
+function openPlace(){stopMotion();unwatch();helpOff?.();sfx('tap');const o=state.places.oldTown;const k=o.stages.findIndex((s,i)=>!s.done&&readyStage(i));o.current=k<0?0:k;view='place';drawPlace(true)}
 
-let live=null;// the interaction of the stage on screen
+const SCENE={girl:{src:'assets/adventure/old-town-segment-girl.webp',alt:'ممر حجري في البلدة القديمة يقطعه مجرى ماء، وعلى طرفيه نقطتان: أ و ب. المعلّمة والطفلة المستكشفة تنظران إليه، وشمس يطير فوقه.'},
+ boy:{src:'assets/adventure/old-town-segment-boy.webp',alt:'ممر حجري في البلدة القديمة يقطعه مجرى ماء، وعلى طرفيه نقطتان: أ و ب. المعلّمة والطفل المستكشف ينظران إليه، وشمس يطير فوقه.'}};
+// The two ends of the missing piece of the road, in each picture's own pixels (1536×1024), on one straight line.
+const ROAD={girl:{A:{x:1000,y:750},B:{x:708,y:750}},boy:{A:{x:1000,y:750},B:{x:708,y:750}}};
+const SW=1536,SH=1024;
+let live=null,fbKey='';// the interaction of the task on screen, and the feedback shown
 function drawPlace(focus=false){
- stopVoice();const o=state.places.oldTown,i=o.current,s=o.stages[i],st=STAGES[i],k='s'+(i+1);
- mounted.innerHTML='<article class="s5-adventure s5-place-view" aria-labelledby="s5-stage-title">'+
- '<header class="s5-head"><span class="s5-kicker">المهمة الأولى: طريق البلدة القديمة</span><h2 id="s5-stage-title" tabindex="-1">'+ar(i+1)+' من ٣ · '+st.title+'</h2>'+
- '<button type="button" class="button secondary s5-mapbtn" data-s5-map>خريطة المغامرة</button></header>'+
- '<nav class="s5-tabs" aria-label="مراحل طريق البلدة القديمة">'+STAGES.map((x,j)=>{const ok=o.stages[j].done,open=j===0||o.stages[j-1].done;return '<button type="button" data-s5-stage="'+j+'"'+(j===i?' aria-current="step"':'')+(open?'':' disabled')+'>'+(ok?'✓ ':'')+x.tab+'</button>'}).join('')+'</nav>'+
- saveLine()+'<div class="s5-work"><p class="s5-task" id="s5-task">'+T[k+'-task']+'</p>'+
- '<div class="s5-scene" data-s5-scene></div>'+
- '<p class="s5-how">'+T[k+'-how']+'</p><div class="s5-alt" data-s5-alt></div>'+
- '<p class="s5-feedback" data-s5-feedback role="status" aria-live="polite"></p>'+
- '<div class="s5-hint" data-s5-hint'+(s.hint?'':' hidden')+'>'+speaker('bird')+'<p><strong>تلميح من شمس:</strong> '+T[k+'-hint']+'</p></div>'+
- '<div class="s5-actions"><button type="button" class="button" data-s5-check>تحقّق</button><button type="button" class="button secondary" data-s5-retry>أجرّب من جديد</button><button type="button" class="button secondary" data-s5-hint-btn>'+(s.hint?'أعد التلميح':'تلميح من شمس')+'</button></div></div></article>';
- $('[data-s5-map]').onclick=()=>drawMap();
- mounted.querySelectorAll('[data-s5-stage]').forEach(b=>b.onclick=()=>{o.current=Number(b.dataset.s5Stage);persist();drawPlace(true)});
- $('[data-s5-check]').onclick=check;$('[data-s5-retry]').onclick=retry;$('[data-s5-hint-btn]').onclick=hint;
- live=[stageSegment,stageRay,stageLine][i]($('[data-s5-scene]'),$('[data-s5-alt]'),s);
- if(s.done)solvedView();
- if(note){feedback(note,'info');note=''}
- if(focus){mounted.querySelector('h2')?.focus({preventScroll:true})}
+ stopVoice();const o=state.places.oldTown,i=o.current,s=o.stages[i],st=STAGES[i],k='s'+(i+1),c=companion()||'boy';
+ mounted.innerHTML='<article class="s5-adventure s5-task-view" aria-labelledby="s5-stage-title">'+
+ '<section class="s5-panel">'+
+  '<p class="s5-kicker-row"><span class="h-kicker s5-kicker">طريق البلدة القديمة<span class="s5-sep">·</span>المهمة '+ar(i+1)+' من ٣</span></p>'+
+  '<h2 id="s5-stage-title" tabindex="-1">'+st.title+'</h2>'+
+  '<p class="s5-welcome" data-s5-task>'+say(k+'-task')+'</p>'+
+  '<p class="s5-how" data-s5-how-text>'+say(k+'-how')+'</p>'+
+  saveLine()+
+  '<p class="s5-feedback" data-s5-feedback role="status" aria-live="polite"></p>'+
+  '<div class="s5-hint" data-s5-hint hidden>'+speaker('bird')+'<div><strong>تلميح من شمس</strong><p data-s5-h1 hidden></p><p data-s5-h2 hidden></p></div></div>'+
+  '<div class="h-actions s5-cta"><button type="button" class="button secondary" data-s5-hint-btn></button><button type="button" class="button secondary" data-s5-retry>أجرّب من جديد</button></div>'+
+  '<p class="s5-next" data-s5-next hidden></p>'+
+  '<ol class="s5-steps" aria-label="مهام طريق البلدة القديمة">'+STAGES.map((x,j)=>{const ok=o.stages[j].done;return '<li class="'+(ok?'ok':j===i?'now':readyStage(j)?'':'soon')+'"><b aria-hidden="true">'+(ok?'✓':ar(j+1))+'</b>'+x.tab+' <small>'+(ok?'أُنجزت':j===i?'الآن':readyStage(j)?'':'قيد الإعداد')+'</small></li>'}).join('')+'</ol>'+
+  '<p class="s5-backrow"><button type="button" class="button secondary" data-s5-map>العودة إلى الخريطة</button></p>'+
+ '</section>'+
+ '<figure class="s5-scenefig"><div class="s5-road" data-s5-road><img class="s5-roadimg" data-s5-roadimg data-want="'+c+'" src="'+SCENE[c].src+'" alt="'+SCENE[c].alt+'" width="1536" height="1024" decoding="async"></div></figure>'+
+ '</article>';
+ $('[data-s5-map]').onclick=()=>{live?.stop?.();drawMap()};
+ $('[data-s5-retry]').onclick=retry;$('[data-s5-hint-btn]').onclick=hint;
+ fbKey='';showHints(s);
+ live=stageRoad($('[data-s5-road]'),s);
+ if(s.done)solvedView(false);
+ if(note){$('[data-s5-feedback]').textContent=note;note=''}
+ watchCompanion();
+ if(focus)mounted.querySelector('h2')?.focus({preventScroll:true});
  if(!s.done)voice(k+'-task',true);
 }
-function feedback(text,kind){const f=$('[data-s5-feedback]');f.textContent=text||'';f.className='s5-feedback '+(text?kind:'')}
+// Companion switch during the task: picture, points and address change in place; the drawing, hints and success stay, and nothing is spoken again.
+function syncPlace(){const c=companion(),img=$('[data-s5-roadimg]');if(!c||!img)return;const {s,k}=current();
+ if(img.dataset.want!==c){img.dataset.want=c;const pre=new Image();pre.src=SCENE[c].src;(pre.decode?pre.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(img.isConnected&&companion()===c){img.src=SCENE[c].src;img.alt=SCENE[c].alt}})}
+ $('[data-s5-task]').textContent=say(k+'-task');$('[data-s5-how-text]').textContent=say(k+'-how');
+ if(fbKey)$('[data-s5-feedback]').textContent=say(fbKey);showHints(s);live?.place?.()}
+function feedback(key,kind){fbKey=key||'';const f=$('[data-s5-feedback]');f.textContent=key?say(key):'';f.className='s5-feedback '+(key?kind:'')}
 function current(){const o=state.places.oldTown;return {o,i:o.current,s:o.stages[o.current],k:'s'+(o.current+1)}}
-function hint(){const {s,k}=current();s.hint=true;persist();const h=$('[data-s5-hint]');h.hidden=false;$('[data-s5-hint-btn]').textContent='أعد التلميح';voice(k+'-hint')}
-function retry(){const {s}=current();s.draft=null;if(!s.done){persist()}drawPlace();feedback('','')}
-function solvedView(){const {s,k}=current();live?.solved?.();feedback(T[k+'-done'],'ok');$('[data-s5-check]').hidden=true;$('[data-s5-retry]').hidden=true;
- const o=state.places.oldTown,i=o.current,next=i<2?'<button type="button" class="button" data-s5-next>المرحلة التالية</button>':'<button type="button" class="button" data-s5-map2>العودة إلى الخريطة</button>';
- $('.s5-actions').insertAdjacentHTML('afterbegin',next);const moved=$('[data-s5-next],[data-s5-map2]');const a=document.activeElement;if(!a||a===document.body||a.matches('[data-s5-check],[data-s5-retry]'))moved?.focus({preventScroll:true});$('[data-s5-next]')&&($('[data-s5-next]').onclick=()=>{o.current=i+1;persist();drawPlace(true)});$('[data-s5-map2]')&&($('[data-s5-map2]').onclick=()=>drawMap())}
-function check(){
- const {o,i,s,k}=current();if(s.done)return;const result=live.result();
- if(result!=='empty'&&result!=='same')s.attempts++;
- if(result==='done'){s.done=true;// success is recorded once; a review does not award again
-  const placeDone=o.stages.every(x=>x.done);if(placeDone&&!o.complete){o.complete=true}
-  if(o.complete&&!state.pieces.includes('oldTown')){state.pieces.push('oldTown');o.piece=true}
-  persist();solvedView();
-  if(placeDone&&i===2){celebrate();voice('place-done')}else voice(k+'-done');return}
- persist();feedback(T[k+'-'+result],'warn');voice(k+'-'+result);live.point?.(result)}
-function celebrate(){const w=$('.s5-work');w.insertAdjacentHTML('beforeend','<div class="s5-place-done" role="status"><p>'+T['place-done']+'</p><p class="s5-count">'+ar(litCount())+' من ٤ أماكن مضيئة</p></div>');$('[data-s5-scene]').classList.add('lit')}
+// Hints come one at a time (first a look, then how to start); both stay on screen and can be heard again.
+function showHints(s){const {k}=current(),n=s.hints||0,box=$('[data-s5-hint]'),b=$('[data-s5-hint-btn]');
+ box.hidden=!n;const h1=$('[data-s5-h1]'),h2=$('[data-s5-h2]');h1.hidden=n<1;h2.hidden=n<2;h1.textContent=say(k+'-hint1');h2.textContent=say(k+'-hint2');
+ b.textContent=n===0?'تلميح من شمس':n===1?'تلميح آخر':'أعد التلميح'}
+function hint(){const {s,k}=current(),n=s.hints||0;if(n<2){s.hints=n+1;s.hint=true;persist()}showHints(s);voice(k+'-hint'+Math.max(1,s.hints))}
+// Trying again clears the drawing only; a task already solved stays solved.
+function retry(){const {s}=current();s.draft=null;persist();feedback('','');live?.reset()}
+function solvedView(fresh){const {o,i,k}=current();feedback(k+'-done','ok');
+ const n=$('[data-s5-next]'),next=STAGES[i+1];if(next){n.hidden=false;n.textContent=readyStage(i+1)?'':'المهمة التالية «'+next.tab+'» قيد الإعداد.'}
+ const li=mounted.querySelectorAll('.s5-steps li')[i];if(li){li.className='ok';li.querySelector('b').textContent='✓';li.querySelector('small').textContent='أُنجزت'}
+ if(fresh)$('[data-s5-map]')?.focus({preventScroll:true})}
+function solve(){const {o,s,k}=current();if(s.done){feedback(k+'-done','ok');return}
+ s.done=true;s.attempts++;// success is recorded once; the place lights only when its three tasks are solved
+ if(o.stages.every(x=>x.done)&&!o.complete){o.complete=true;if(!state.pieces.includes('oldTown')){state.pieces.push('oldTown');o.piece=true}}
+ persist();solvedView(true);voice(k+'-done')}
+function miss(){const {s,k}=current();if(!s.done){s.attempts++;persist()}feedback(k+'-retry','warn');voice(k+'-retry')}
 
 /* ---------- رسم المشهد ---------- */
 const NS='http://www.w3.org/2000/svg';
@@ -310,26 +341,45 @@ function point(g,p,label,cls=''){g.append(el('circle',{cx:p.x,cy:p.y,r:17*Z,clas
 function arrowHead(g,tip,u,cls){const a=Math.atan2(u.y,u.x),s=24*Math.min(Z,1.8),p=[[0,0],[-s,-s*.55],[-s,s*.55]].map(([x,y])=>[tip.x+x*Math.cos(a)-y*Math.sin(a),tip.y+x*Math.sin(a)+y*Math.cos(a)]);g.append(el('polygon',{points:p.map(q=>q.join(',')).join(' '),class:cls}))}
 const NAME={A:'أ',B:'ب'};
 
-// المرحلة ١: أصِل الطريق — سحب من نقطة إلى الأخرى، أو نقر النقطتين بالتتابع.
-function stageSegment(host,alt,s){
- const g0=G.s1,{svg,g,pt,zoom}=svgScene(host,'ممر في البلدة القديمة فيه نقطتان: أ و ب');Z=zoom();let d=s.draft?{...s.draft}:null,drag=false,cursor=null;
- const near=p=>['A','B'].find(k=>dist(p,g0[k])<=g0.snap*Z)||null;
- function save(){s.draft=d;persist()}
- function draw(){g.replaceChildren();const from=d?.from&&g0[d.from],to=d?.to&&d.to!==d.from?g0[d.to]:null,end=to||(drag&&cursor)||d?.end;
-  if(from&&end)g.append(el('line',{x1:from.x,y1:from.y,x2:end.x,y2:end.y,class:to?'s5-seg':'s5-draft'}));
-  ['A','B'].forEach(k=>point(g,g0[k],NAME[k],d?.from===k&&!to?'picked':''));
-  alt.querySelectorAll('[data-s5-pt]').forEach(b=>b.setAttribute('aria-pressed',String(d?.from===b.dataset.s5Pt&&!to)))}
- function pick(k){if(s.done)return;feedback('','');if(!d||d.to){d={from:k,to:null,end:null}}else if(d.from===k){d={from:k,to:k,end:null}}else d={from:d.from,to:k,end:null};save();draw();if(d.to===d.from){d={from:k,to:null,end:null};feedback(T['s1-same'],'warn');save();draw()}}
- svg.addEventListener('pointerdown',e=>{if(s.done)return;const k=near(pt(e));if(!k)return;e.preventDefault();drag=true;d={from:k,to:null,end:null};cursor=pt(e);try{svg.setPointerCapture(e.pointerId)}catch{}feedback('','');draw()});
- svg.addEventListener('pointermove',e=>{if(!drag)return;cursor=pt(e);draw()});
- const up=e=>{if(!drag)return;drag=false;const p=pt(e),k=near(p);if(k&&k===d.from&&dist(p,g0[k])<6){draw();return}// a tap on the start point keeps it picked
-  if(k&&k!==d.from)d.to=k;else if(k===d.from)d={from:k,to:null,end:null};else d.end={x:Math.round(p.x),y:Math.round(p.y)};save();draw()};
- svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{drag=false;draw()});
- alt.innerHTML='<span>أو انقر:</span>'+['A','B'].map(k=>'<button type="button" class="s5-ptbtn" data-s5-pt="'+k+'" aria-pressed="false">النقطة '+NAME[k]+'</button>').join('');
- alt.querySelectorAll('[data-s5-pt]').forEach(b=>b.onclick=()=>pick(b.dataset.s5Pt));
- draw();
- return {result:()=>checkSegment(d),solved(){alt.querySelectorAll('button').forEach(b=>b.disabled=true);host.classList.add('solved')},
-  point(r){if(r==='short'&&d?.from){const other=d.from==='A'?'B':'A';g.append(el('circle',{cx:g0[other].x,cy:g0[other].y,r:30,class:'s5-cue'}))}}}}
+// المرحلة ١: أصِل الطريق — نقطتان أ و ب عند طرفَي الجزء الناقص من الممر.
+// سحب من أي نقطة إلى الأخرى، أو نقر النقطتين بأي ترتيب، أو Enter/المسافة عليهما. عند الوصل الصحيح تُثبَّت القطعة ويُبنى الجسر.
+function stageRoad(host,s){
+ host.insertAdjacentHTML('beforeend','<svg class="s5-roadsvg" viewBox="0 0 '+SW+' '+SH+'" aria-hidden="true" focusable="false"><g data-bridge></g><g data-lines></g></svg>'+
+  ['A','B'].map(k=>'<button type="button" class="s5-pt2" data-s5-pt="'+k+'" aria-pressed="false" aria-label="النقطة '+NAME[k]+'"><span aria-hidden="true">'+NAME[k]+'</span></button>').join(''));
+ const svg=host.querySelector('svg'),lines=svg.querySelector('[data-lines]'),bridge=svg.querySelector('[data-bridge]');
+ const btn={A:host.querySelector('[data-s5-pt="A"]'),B:host.querySelector('[data-s5-pt="B"]')};
+ const P=()=>ROAD[companion()||'boy'];
+ let picked=s.draft?.from&&!s.draft.to?s.draft.from:null,drag=null,skipClick=false;
+ const toScene=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*SW,y:(e.clientY-r.top)/r.height*SH}};
+ const hitR=()=>{const r=svg.getBoundingClientRect();return Math.max(44,26*SW/Math.max(1,r.width))};// at least about 26 screen pixels
+ const over=p=>['A','B'].find(k=>dist(p,P()[k])<=hitR())||null;
+ function place(){const q=P();for(const k of ['A','B']){btn[k].style.left=q[k].x/SW*100+'%';btn[k].style.top=q[k].y/SH*100+'%'}draw()}
+ function draw(){const q=P();lines.replaceChildren();bridge.replaceChildren();
+  if(s.done){const y=q.A.y+4,x1=Math.min(q.A.x,q.B.x),x2=Math.max(q.A.x,q.B.x),h=66,w=x2-x1;
+   const g=el('g',{class:'s5-bridge'});g.append(el('rect',{x:x1,y:y-h/2,width:w,height:h,rx:6,class:'s5-slab'}));
+   for(let j=1;j<5;j++)g.append(el('line',{x1:x1+w*j/5,y1:y-h/2+4,x2:x1+w*j/5,y2:y+h/2-4,class:'s5-joint'}));
+   g.append(el('rect',{x:x1,y:y+h/2-12,width:w,height:14,rx:4,class:'s5-slab-edge'}));bridge.append(g);
+   lines.append(el('line',{x1:q.A.x,y1:q.A.y,x2:q.B.x,y2:q.B.y,class:'s5-seg2'}))}
+  else if(drag?.moved){const a=q[drag.from];lines.append(el('line',{x1:a.x,y1:a.y,x2:drag.at.x,y2:drag.at.y,class:'s5-draft2'}))}
+  for(const k of ['A','B']){btn[k].setAttribute('aria-pressed',String(picked===k&&!s.done));btn[k].classList.toggle('picked',picked===k&&!s.done);btn[k].disabled=false}}
+ function keep(){s.draft=picked?{from:picked,to:null,end:null}:null;persist()}
+ function connect(){picked=null;drag=null;s.draft=null;draw();host.classList.add('s5-built');solve();draw();
+  const g=bridge.querySelector('.s5-bridge');if(g&&!reduced()){g.classList.add('s5-grow');const q=P();g.style.transformOrigin=(Math.min(q.A.x,q.B.x))+'px '+q.A.y+'px'}}
+ // Tap or keyboard: the first point is picked, the other one connects. The same point again does not count.
+ function choose(k){if(s.done){feedback('s1-done','ok');return}
+  if(!picked){picked=k;feedback('','');keep();draw();return}
+  if(picked===k){picked=null;keep();draw();miss();return}
+  connect()}
+ for(const k of ['A','B']){const b=btn[k];
+  b.addEventListener('click',()=>{if(skipClick){skipClick=false;return}choose(k)});
+  b.addEventListener('pointerdown',e=>{if(s.done||e.button>0)return;drag={from:k,id:e.pointerId,start:{x:e.clientX,y:e.clientY},at:P()[k],moved:false};try{b.setPointerCapture(e.pointerId)}catch{}});
+  b.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.moved&&Math.hypot(e.clientX-drag.start.x,e.clientY-drag.start.y)<10)return;if(!drag.moved){drag.moved=true;picked=null;feedback('','')}e.preventDefault();drag.at=toScene(e);draw()});
+  const end=e=>{if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(!d.moved){draw();return}skipClick=true;setTimeout(()=>{skipClick=false},0);
+   const t=over(toScene(e));if(t&&t!==d.from)connect();else{draw();miss()}};// a short or same-point drag records nothing
+  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId){drag=null;draw()}});}
+ place();
+ return {place,reset(){picked=null;drag=null;draw()},stop(){drag=null}};
+}
 
 // المرحلة ٢: أضِئ المصباح — يدير الطفل اتجاه الضوء حول النقطة أ الثابتة.
 function stageRay(host,alt,s){
