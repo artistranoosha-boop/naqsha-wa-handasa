@@ -197,3 +197,24 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
  .s5-adventure.s5-task-view h2{margin:4px 0 6px}
  .s5-adventure.s5-task-view .s5-cta .button{flex:1 1 auto}
 }
+
+/* task 2: the lamp, its ray and the lantern */
+.s5-adventure.s5-task-view .s5-ray2{stroke:#0b56b8;stroke-width:11;stroke-linecap:round}
+.s5-adventure.s5-task-view .s5-head2{fill:#0b56b8}
+.s5-adventure.s5-task-view .s5-beam{mix-blend-mode:screen}
+.s5-adventure.s5-task-view .s5-origin{fill:#f3b81f;stroke:#fff;stroke-width:6}
+.s5-adventure.s5-task-view .s5-glowg{opacity:0;transition:opacity .4s ease-out}
+.s5-adventure.s5-task-view .s5-road.s5-lit .s5-glowg{opacity:1}
+.s5-adventure.s5-task-view .s5-glass{fill:#ffd964;opacity:.55;mix-blend-mode:screen}
+.s5-adventure.s5-task-view .s5-alabel,.s5-adventure.s5-task-view .s5-litmark{position:absolute;transform:translate(-50%,-50%);padding:0 .45em;border-radius:10px;background:#fff;box-shadow:0 2px 6px #0d3b5a33;font:700 max(15px,1.5cqi)/1.6 Kufi;color:#13294b;pointer-events:none;white-space:nowrap}
+.s5-adventure.s5-task-view .s5-litmark{background:#eaf7ee;color:#1f5a33;border:1px solid #8fcea4}
+.s5-adventure.s5-task-view .s5-litmark[hidden]{display:none}
+.s5-adventure.s5-task-view .s5-knob{position:absolute;transform:translate(-50%,-50%);width:max(44px,4.4cqi);aspect-ratio:1;padding:0;border:max(3px,.35cqi) solid #0b56b8;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0d3b5a55;cursor:grab;touch-action:none;z-index:2}
+.s5-adventure.s5-task-view .s5-knob::before{content:"";position:absolute;inset:28%;border-radius:50%;background:#0b56b8}
+.s5-adventure.s5-task-view .s5-knob:focus-visible{outline:4px solid #13294b;outline-offset:4px}
+.s5-adventure.s5-task-view .s5-aim{display:flex;align-items:center;gap:10px;margin-top:10px}
+.s5-adventure.s5-task-view .s5-aim .button{min-height:48px;padding:8px 16px;margin:0;flex:none}
+.s5-adventure.s5-task-view .s5-aim input{flex:1;min-width:0;height:44px;accent-color:#0b56b8;cursor:pointer}
+.s5-adventure.s5-task-view .s5-aim input:focus-visible{outline:3px solid #13294b;outline-offset:2px}
+.s5-adventure.s5-task-view .s5-next .button{margin:0}
+@media (prefers-reduced-motion:reduce){.s5-adventure.s5-task-view .s5-glowg{transition:none}}
