@@ -1,120 +1,74 @@
-/* مغامرة المحطة الخامسة — كل القواعد تحت .s5-adventure حتى لا تمس بقية الموقع.
-   التخطيط على الصور المرجعية: لوحة المهمة يمينًا والمشهد يسارًا على الشاشات العريضة، وعمود واحد على الهاتف. */
+/* مغامرة المحطة الخامسة — كل القواعد تحت .s5-adventure حتى لا تمس بقية الموقع. */
 .s5-adventure{display:block;color:var(--v-ink,#1b2a36)}
-.s5-adventure .s5-layout{display:grid;gap:14px 18px;grid-template-columns:1fr;grid-template-areas:"top" "stage" "bottom"}
-.s5-adventure .s5-top{grid-area:top}
-.s5-adventure .s5-stage{grid-area:stage}
-.s5-adventure .s5-bottom{grid-area:bottom}
-@media (min-width:860px){
- .s5-adventure .s5-layout{grid-template-columns:minmax(270px,31%) 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top stage" "bottom stage";align-items:start}
-}
-.s5-adventure .s5-panel{display:flex;flex-direction:column;gap:12px}
-.s5-adventure .s5-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.s5-adventure .s5-pill{align-self:flex-start;padding:5px 14px;border-radius:999px;background:#fff7e0;border:2px solid #ecd28a;font:700 .95rem/1.5 Kufi}
-.s5-adventure h2{margin:0;font:700 clamp(1.35rem,2.8vw,1.9rem)/1.45 Kufi}
-.s5-adventure h2.s5-step{align-self:flex-start;padding:4px 16px;border-radius:999px;background:#eef5fd;border:2px solid #c7dbf2;font-size:1.1rem}
-.s5-adventure .s5-count{align-self:flex-start;display:flex;align-items:center;gap:10px;margin:0;padding:6px 14px;border-radius:999px;background:#fff;border:2px solid var(--v-edge,#e4d8c5);font-weight:700}
+.s5-adventure .s5-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}
+.s5-adventure .s5-head h2{flex:1 1 260px;margin:0;font:700 clamp(1.25rem,2.6vw,1.6rem)/1.5 Kufi}
+.s5-adventure .s5-kicker{flex-basis:100%;font:700 .95rem/1.4 Kufi;color:var(--v-brand,#143a52);opacity:.85}
+.s5-adventure .s5-count{display:flex;align-items:center;gap:10px;margin:0;padding:6px 14px;border-radius:999px;background:var(--v-soft,#fff7e6);border:2px solid var(--v-edge,#e4d8c5);font-weight:700}
 .s5-adventure .s5-dots{display:inline-flex;gap:5px}
-.s5-adventure .s5-dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--v-brand,#143a52);background:#fff}
+.s5-adventure .s5-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--v-brand,#143a52);background:#fff}
 .s5-adventure .s5-dots i.on{background:var(--v-accent,#f4c342)}
-.s5-adventure .s5-note{margin:0;padding:8px 14px;border-radius:14px;background:#fff3d6;border:2px solid #e8c56c}
-.s5-adventure .s5-note[hidden]{display:none}
-.s5-adventure .s5-bubble{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:#fffaf0;border:3px solid #f0d488}
-.s5-adventure .s5-bubble p{margin:0;font:700 1.12rem/1.75 Kufi}
-.s5-adventure .s5-bubble img,.s5-adventure .s5-bubble .story-speaker-portrait{flex:none;width:58px;height:58px}
-.s5-adventure .s5-sub{margin:0;color:#4d5b66}
+.s5-adventure .s5-note{margin:0 0 12px;padding:8px 14px;border-radius:14px;background:#fff3d6;border:2px solid #e8c56c}
+.s5-adventure .s5-teacher{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:10px 14px;border-radius:18px;background:var(--v-soft,#fff7e6)}
+.s5-adventure .s5-teacher p,.s5-adventure .s5-hint p{margin:0;font-size:1.1rem;line-height:1.8}
+.s5-adventure .s5-teacher img,.s5-adventure .s5-hint img,.s5-adventure .s5-teacher .story-speaker-portrait,.s5-adventure .s5-hint .story-speaker-portrait{flex:none;width:64px;height:64px}
+.s5-adventure .s5-places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.s5-adventure .s5-place{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px 10px 14px;border-radius:20px;border:3px solid var(--v-edge,#e4d8c5);background:#fff}
+.s5-adventure .s5-place img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px}
+.s5-adventure .s5-place img.pair{aspect-ratio:1/1;max-width:62%;align-self:center;object-fit:cover}
+.s5-adventure .s5-place img.pair.girl{object-position:0 0}
+.s5-adventure .s5-place img.pair.boy{object-position:100% 0}
+.s5-adventure .s5-place h3{margin:0;font:700 1.08rem/1.5 Kufi}
+.s5-adventure .s5-place p{margin:0}
+.s5-adventure .s5-place .s5-state{font-weight:700}
+.s5-adventure .s5-place.open{border-color:var(--v-brand,#143a52);box-shadow:0 0 0 4px #f4c34266}
+.s5-adventure .s5-place.lit{border-color:#2f8a4b}
+.s5-adventure .s5-place.lit .s5-state{color:#226b39}
+.s5-adventure .s5-place.soon img,.s5-adventure .s5-place.closed img{filter:grayscale(.75) brightness(.92)}
+.s5-adventure .s5-place.soon .s5-state,.s5-adventure .s5-place.closed .s5-state{color:#5b6670}
+.s5-adventure .s5-place.gate{grid-column:1/-1;flex-direction:row;align-items:center}
+.s5-adventure .s5-place.gate img{width:min(36%,260px)}
+.s5-adventure .s5-place.gate img.pair{width:min(24%,180px);max-width:none}
+.s5-adventure .s5-num{position:absolute;top:16px;inset-inline-start:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--v-brand,#143a52);color:#fff;font-weight:700}
+.s5-adventure .s5-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
 .s5-adventure .s5-back{font-weight:700}
-.s5-adventure .s5-big{width:100%;min-height:56px;font-size:1.25rem}
-.s5-adventure .s5-actions{display:flex;flex-direction:column;gap:10px}
-.s5-adventure .s5-actions .button{width:100%}
-/* the scene */
-.s5-adventure .s5-stage{display:flex;flex-direction:column;gap:10px}
-.s5-adventure .s5-frame{position:relative;display:flex;flex-direction:column}
-.s5-adventure .s5-box{position:relative}
-.s5-adventure .s5-legend{display:none;margin:0;padding:0;list-style:none;gap:6px}
-.s5-adventure .s5-legend li{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:#fffaf0;border:2px solid #ecd28a;font-weight:700}
-.s5-adventure .s5-legend li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f4c342}
-.s5-adventure .s5-legend li span{margin-inline-start:auto;font-size:.92rem;color:#4d5b66}
-.s5-adventure .s5-legend li.lit span{color:#226b39}
-.s5-adventure .s5-legend li.soon,.s5-adventure .s5-legend li.closed{background:#f2f4f6;border-color:#dde3e8}
-.s5-adventure .s5-scene{position:relative;width:100%;border-radius:22px;overflow:hidden;border:3px solid #ecd28a;background:#eef7fc}
+.s5-adventure .s5-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.s5-adventure .s5-tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--v-edge,#e4d8c5);background:#fff;font:700 1rem Kufi;color:inherit;cursor:pointer}
+.s5-adventure .s5-tabs button[aria-current=step]{background:var(--v-brand,#143a52);border-color:var(--v-brand,#143a52);color:#fff}
+.s5-adventure .s5-tabs button:disabled{opacity:.5;cursor:not-allowed}
+.s5-adventure .s5-task{margin:0 0 10px;font:700 clamp(1.15rem,2.4vw,1.4rem)/1.7 Kufi}
+.s5-adventure .s5-how{margin:10px 0 6px;color:#3c4a55}
+.s5-adventure .s5-scene{position:relative;width:100%;border-radius:22px;overflow:hidden;border:3px solid var(--v-edge,#e4d8c5);background:#e9dcc4}
 .s5-adventure .s5-scene svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:pointer}
-.s5-adventure .s5-label{position:absolute;z-index:2;top:3%;left:50%;transform:translateX(-50%);max-width:70%;margin:0;padding:4px 18px;border-radius:999px;background:#fffaf0;border:3px solid #ecd28a;font:700 clamp(1rem,2vw,1.3rem)/1.6 Kufi;text-align:center;pointer-events:none;box-shadow:0 3px 8px #143a5214}
-.s5-adventure .s5-people{position:absolute;left:0;bottom:0;width:29%;aspect-ratio:1;background:url(assets/heritage/explorers.webp) 0 0/200% 100% no-repeat;pointer-events:none}
-.s5-adventure .s5-people.boy{background-position:100% 0}
-.s5-adventure .s5-shams{position:absolute;left:46%;top:18%;width:11%;aspect-ratio:1;pointer-events:none}
-.s5-adventure .s5-shams span{display:block;width:100%;height:100%;background:url(assets/heritage/shams-wings.webp) 0 0/300% 100% no-repeat;transform:scaleX(-1)}
-.s5-adventure .s5-shams.aside{left:79%;top:49%}
-.s5-adventure .s5-map-stage{position:relative}
-.s5-adventure .s5-map-stage .s5-people{width:31%}
-.s5-adventure .s5-shams.on-map{left:71%;top:63%;width:12%}
-.s5-adventure .s5-task-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.s5-adventure .s5-under{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#3c4a55}
-.s5-adventure .s5-alt{display:flex;flex-wrap:wrap;gap:8px}
-.s5-adventure .s5-ptbtn{min-height:46px;padding:6px 16px;border-radius:14px;border:2px solid var(--v-brand,#143a52);background:#fff;font:700 1rem Kufi;color:var(--v-brand,#143a52);cursor:pointer}
+.s5-adventure .s5-veil{fill:#fffaf0;opacity:.28}
+.s5-adventure .s5-scene.lit .s5-veil{opacity:0}
+.s5-adventure .s5-pt{fill:#fff;stroke:var(--v-brand,#143a52)}
+.s5-adventure .s5-pt.picked{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-pt.fixed{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-badge{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:3}
+.s5-adventure .s5-label{fill:#fff;font-family:Kufi,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+.s5-adventure .s5-seg{stroke:var(--v-brand,#143a52);stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-draft{stroke:var(--v-brand,#143a52);stroke-width:calc(7px * var(--s5-zoom,1));stroke-dasharray:14 12;stroke-linecap:round;opacity:.8}
+.s5-adventure .s5-ray{stroke:#d98a00;stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-head-ray{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:2}
+.s5-adventure .s5-lantern{fill:#fff4cc;stroke:#8a5a00;stroke-width:4;stroke-dasharray:8 6}
+.s5-adventure .s5-lantern.lit{fill:#ffd54a;stroke-dasharray:none;filter:drop-shadow(0 0 18px #ffcc33)}
+.s5-adventure .s5-lantern-mark{font-size:38px;text-anchor:middle}
+.s5-adventure .s5-handle{fill:#fff;stroke:var(--v-brand,#143a52);stroke-width:5;stroke-dasharray:6 5;cursor:grab}
+.s5-adventure .s5-cue{fill:none;stroke:#d93829;stroke-width:5;stroke-dasharray:10 8}
+.s5-adventure .s5-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.s5-adventure .s5-ptbtn{min-height:48px;padding:6px 18px;border-radius:14px;border:2px solid var(--v-brand,#143a52);background:#fff;font:700 1.05rem Kufi;color:var(--v-brand,#143a52);cursor:pointer}
 .s5-adventure .s5-ptbtn[aria-pressed=true]{background:var(--v-accent,#f4c342)}
 .s5-adventure .s5-ptbtn:disabled{opacity:.55;cursor:default}
-@media (max-width:600px){
- .s5-adventure .s5-label{position:static;order:-1;transform:none;max-width:none;margin:0 0 8px;box-shadow:none}
- .s5-adventure .s5-legend{display:grid}
-}
-/* scene drawing */
-.s5-adventure .s5-dusk{fill:#1d2b47;transition:opacity .6s}
-.s5-adventure .s5-pt{fill:#fff;stroke:var(--v-brand,#143a52)}
-.s5-adventure .s5-pt.picked,.s5-adventure .s5-pt.fixed{fill:var(--v-accent,#f4c342)}
-.s5-adventure .s5-badge{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:3}
-.s5-adventure .s5-label-t{fill:#fff;font-family:Kufi,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:middle}
-.s5-adventure .s5-seg{stroke:var(--v-brand,#143a52);stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
-.s5-adventure .s5-draft{stroke:var(--v-brand,#143a52);stroke-width:calc(7px * var(--s5-zoom,1));stroke-dasharray:14 12;stroke-linecap:round;opacity:.85}
-.s5-adventure .s5-guide{stroke:var(--v-brand,#143a52);stroke-width:calc(4px * var(--s5-zoom,1));stroke-dasharray:10 12;opacity:.45}
-.s5-adventure .s5-ray{stroke:#f2a900;stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
-.s5-adventure .s5-head-ray{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:2}
-.s5-adventure .s5-start{fill:none;stroke:#f4c342;stroke-width:6}
-.s5-adventure .s5-cue{fill:none;stroke:#d93829;stroke-width:5;stroke-dasharray:10 8}
-.s5-adventure .s5-handle{fill:#fff;stroke:var(--v-brand,#143a52);stroke-width:5;stroke-dasharray:6 5;cursor:grab}
-.s5-adventure .s5-lamp-cap{fill:#4a3a2a}
-.s5-adventure .s5-lamp-glass{fill:#a9b3b9;stroke:#4a3a2a;stroke-width:3}
-.s5-adventure .s5-lantern.on .s5-lamp-glass{fill:#ffd54a}
-.s5-adventure .s5-halo{fill:#ffe27a;opacity:.45}
-/* the map */
-.s5-adventure .s5-map-svg{display:block;width:100%;height:auto}
-.s5-adventure .s5-road{fill:none;stroke:#e6c25a;stroke-width:10;stroke-linecap:round;stroke-dasharray:3 15}
-.s5-adventure .s5-road.done{stroke:#f4b400;stroke-width:12;stroke-dasharray:none}
-.s5-adventure .s5-medal-ring{fill:#fffaf0;stroke:#c9b48c;stroke-width:4}
-.s5-adventure .s5-medal.open .s5-medal-ring{stroke:#f4c342;stroke-width:8}
-.s5-adventure .s5-medal.lit .s5-medal-ring{stroke:#2f8a4b;stroke-width:6}
-.s5-adventure .s5-glow{fill:#ffe58a;opacity:.6}
-.s5-adventure .s5-medal.soon .s5-medal-ring,.s5-adventure .s5-medal.closed .s5-medal-ring{fill:#eef0f2}
-.s5-adventure .s5-medal.soon .s5-icon,.s5-adventure .s5-medal.closed .s5-icon{opacity:.45}
-.s5-adventure .s5-num{fill:#f4c342;stroke:var(--v-brand,#143a52);stroke-width:2}
-.s5-adventure .s5-num-t{fill:var(--v-brand,#143a52);font:700 18px Kufi,sans-serif;text-anchor:middle;dominant-baseline:middle}
-.s5-adventure .s5-ok{fill:#2f8a4b}
-.s5-adventure .s5-ok-t{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.s5-adventure .s5-lock{fill:#7b8790}
-.s5-adventure .s5-tag{fill:#fffaf0;stroke:#e0cfa8;stroke-width:2}
-.s5-adventure .s5-tag-t{fill:var(--v-ink,#1b2a36);font:700 17px Kufi,sans-serif;text-anchor:middle;dominant-baseline:middle}
-.s5-adventure .s5-medal.soon .s5-tag-t,.s5-adventure .s5-medal.closed .s5-tag-t{fill:#5f6a73}
-.s5-adventure .s5-medal[role=button]{cursor:pointer}
-.s5-adventure .s5-medal:focus{outline:none}
-.s5-adventure .s5-medal:focus-visible .s5-medal-ring{stroke:var(--v-brand,#143a52);stroke-width:9}
-/* feedback, hint and stage buttons */
-.s5-adventure .s5-feedback{min-height:1.8em;margin:0;font-size:1.1rem;line-height:1.8;font-weight:700}
-.s5-adventure .s5-feedback:empty{display:none}
+.s5-adventure .s5-feedback{min-height:1.8em;margin:10px 0 0;font-size:1.1rem;line-height:1.8;font-weight:700}
 .s5-adventure .s5-feedback.ok{color:#1f6b36}
 .s5-adventure .s5-feedback.ok::before{content:'✓ '}
 .s5-adventure .s5-feedback.warn{color:#8a4b00}
 .s5-adventure .s5-feedback.warn::before{content:'↻ '}
-.s5-adventure .s5-hint{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px;border-radius:18px;background:#eef6ff;border:2px solid #c7dbf2}
-.s5-adventure .s5-hint-title{min-height:40px;padding:4px 18px;border-radius:999px;border:2px solid #9fc0e6;background:#fff;font:700 1rem Kufi;color:var(--v-brand,#143a52);cursor:pointer}
-.s5-adventure .s5-hint p{margin:0;font-size:1.08rem;line-height:1.8;text-align:center}
-.s5-adventure .s5-hint p[hidden]{display:none}
-.s5-adventure .s5-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:20px;background:#f2f5f9;border:2px solid #dde5ee}
-.s5-adventure .s5-tabs button{position:relative;min-height:58px;padding:6px 8px;border-radius:15px;border:0;background:transparent;font:700 .98rem/1.4 Kufi;color:inherit;cursor:pointer}
-.s5-adventure .s5-tabs button[aria-current=step]{background:var(--v-accent,#f4c342);box-shadow:0 2px 6px #143a5222}
-.s5-adventure .s5-tabs button:disabled{opacity:.5;cursor:not-allowed}
-.s5-adventure .s5-tick{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2f8a4b;color:#fff;font-style:normal;font-size:.8rem;border:2px solid #fff}
-.s5-adventure .s5-place-done{padding:12px 16px;border-radius:18px;background:#e9f7ee;border:3px solid #2f8a4b;font-weight:700}
+.s5-adventure .s5-hint{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:16px;background:#eef6ff;border:2px solid #b9d4f2}
+.s5-adventure .s5-hint[hidden]{display:none}
+.s5-adventure .s5-place-done{margin:14px 0 0;padding:12px 16px;border-radius:18px;background:#e9f7ee;border:3px solid #2f8a4b;font-weight:700}
 .s5-adventure .s5-place-done p{margin:0 0 6px}
 .s5-adventure .s5-place-done .s5-count{display:inline-flex}
 .s5-adventure button:focus-visible,.s5-adventure a:focus-visible{outline:4px solid var(--v-accent,#f4c342);outline-offset:3px}
 body.reduce-motion .s5-adventure *{transition:none!important;animation:none!important}
+@media (max-width:560px){.s5-adventure .s5-place.gate{flex-direction:column}.s5-adventure .s5-place.gate img{width:100%}}

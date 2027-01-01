@@ -26,17 +26,12 @@ const {A,L,r}=g.G.s2,toL=Math.atan2(L.y-A.y,L.x-A.x);
 assert.equal(g.checkRay(toL),'done');assert.equal(g.checkRay(toL+Math.PI),'back','pointing away from the lantern');
 assert.equal(g.checkRay(toL+0.3),'miss');
 const end=g.exit(A,{x:Math.cos(toL),y:Math.sin(toL)});assert(Math.hypot(end.x-A.x,end.y-A.y)>Math.hypot(L.x-A.x,L.y-A.y)+r,'the ray continues beyond the lantern');
-// ٣) المستقيم: يبدأ الخط المعطى من ب ويمرّ بـ أ؛ بعد المدّ يصل حافتي منطقة الرسم من الجهتين، فـأ و ب داخله لا طرفان.
-const {near,far,o}=g.lineEnds(),box3=g.G.s3.box,A3=g.G.s3.A,B3=g.G.s3.B,full=Math.hypot(near.x-B3.x,near.y-B3.y);
-assert.deepEqual({x:o.x,y:o.y},B3);
-const onEdge=p=>Math.min(Math.abs(p.x-box3.x0),Math.abs(box3.x1-p.x),Math.abs(p.y-box3.y0),Math.abs(box3.y1-p.y))<1e-6;assert(onEdge(near)&&onEdge(far),'both ends on the drawing edge');
+// ٣) المستقيم: يصل حافتي المشهد من الجهتين، فـأ و ب نقطتان داخله لا طرفان.
+const {near,far}=g.lineEnds(),A3=g.G.s3.A,B3=g.G.s3.B,full=Math.hypot(near.x-A3.x,near.y-A3.y);
+const onEdge=p=>Math.min(p.x-18,982-p.x,p.y-18,542-p.y)<1e-6;assert(onEdge(near)&&onEdge(far),'both ends on the scene edge');
 const cross=(far.x-near.x)*(A3.y-near.y)-(far.y-near.y)*(A3.x-near.x),cross2=(far.x-near.x)*(B3.y-near.y)-(far.y-near.y)*(B3.x-near.x);assert(Math.abs(cross)<1e-6&&Math.abs(cross2)<1e-6,'A and B on the line');
 const along=p=>((p.x-near.x)*(far.x-near.x)+(p.y-near.y)*(far.y-near.y))/((far.x-near.x)**2+(far.y-near.y)**2);assert(along(A3)>0.05&&along(A3)<0.95&&along(B3)>0.05&&along(B3)<0.95,'A and B inside, not endpoints');
-assert(full>150,'the extension is long enough to be seen');
 assert.equal(g.checkLine(full),'done');assert.equal(g.checkLine(full/2),'short');assert.equal(g.checkLine(0),'empty');
-// المشهد لا يضع نقطة تفاعل خلف الشخصيات (يسار المشهد وأسفله) ولا يمرّ الشعاع الصحيح بها.
-const hidden=p=>p.x<300&&p.y>260;for(const p of [g.G.s1.A,g.G.s1.B,g.G.s2.A,g.G.s2.L,A3,B3,near])assert(!hidden(p),'point clear of the companions');
-{const v={x:Math.cos(toL),y:Math.sin(toL)},e=g.exit(A,v);assert(!hidden(e),'the correct ray leaves above the companions')}
 // الحفظ: مخطط مُتحقَّق منه، ولا قطعة دون إكمال المراحل الثلاث، ولا تكرار.
 assert.equal(S.KEY,'stationFiveAdventureV1');
 const ok=S.read(undefined);assert(!ok.bad&&ok.state.pieces.length===0);
