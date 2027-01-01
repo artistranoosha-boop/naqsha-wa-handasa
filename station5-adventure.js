@@ -21,7 +21,7 @@ const GATE={id:'gate',name:'بوابة التراث',concept:'دمج المفا�
 
 /* ---------- النصوص (من مواصفات المحطة الخامسة؛ المعلَّمة «جديد» في التوثيق كُتبت هنا وتحتاج مراجعة) ---------- */
 const T={
- 'map-teacher':'سنستخدم ما تعلّمناه لنُعيد النور إلى كوكبنا!',
+ 'map-welcome':'خَفَتَ نُورُ كَوْكَبِنَا! هَلْ نُعِيدُهُ مَعًا بِمَا تَعَلَّمْنَاهُ مِنَ الْهَنْدَسَةِ؟',
  's1-task':'صِل بين النقطتين لتصلح الطريق.',
  's1-how':'اسحب من أ إلى ب، أو انقر النقطتين بالتتابع.',
  's1-hint':'للقطعة المستقيمة طرفان محدّدان.',
@@ -98,7 +98,7 @@ window.S5Store={read,blank,KEY};
 
 /* ---------- الصوت: مشغّل واحد؛ يُلغى عند تغيير الشاشة ---------- */
 // The recordings are not made yet: each key below is listed in STATION-5-ADVENTURE.md. Until a key is in core-audio.js nothing plays.
-const AUDIO={'map-teacher':'s5-map-teacher','s1-task':'s5-old-s1-task-teacher','s1-hint':'s5-old-s1-hint-bird','s1-done':'s5-old-s1-done-teacher','s1-empty':'s5-old-s1-empty-teacher','s1-short':'s5-old-s1-short-teacher','s1-same':'s5-old-s1-same-teacher',
+const AUDIO={'map-welcome':'s5-map-welcome-teacher','s1-task':'s5-old-s1-task-teacher','s1-hint':'s5-old-s1-hint-bird','s1-done':'s5-old-s1-done-teacher','s1-empty':'s5-old-s1-empty-teacher','s1-short':'s5-old-s1-short-teacher','s1-same':'s5-old-s1-same-teacher',
  's2-task':'s5-old-s2-task-teacher','s2-hint':'s5-old-s2-hint-bird','s2-done':'s5-old-s2-done-teacher','s2-back':'s5-old-s2-back-teacher','s2-miss':'s5-old-s2-miss-teacher',
  's3-task':'s5-old-s3-task-teacher','s3-hint':'s5-old-s3-hint-bird','s3-done':'s5-old-s3-done-teacher','s3-empty':'s5-old-s3-empty-teacher','s3-short':'s5-old-s3-short-teacher','place-done':'s5-old-place-done-teacher'};
 window.S5Audio=AUDIO;window.S5Texts={T,STAGES,PLACES,GATE};
@@ -117,35 +117,144 @@ const $=s=>mounted.querySelector(s);
 function persist(){write(state);const n=mounted?.querySelector('[data-s5-save]');if(n){n.hidden=!saveFailed;n.textContent=saveFailed?T['save-off']:''}}
 function litCount(){return state.pieces.length}
 function placeState(i){if(i===0)return state.places.oldTown.complete?'lit':'open';return 'soon'}
-// Paired pictures hold the girl on the left half and the boy on the right; show the learner's companion only.
-const picture=p=>'<img src="'+p.img+'" alt="" loading="lazy"'+(p.pair?' class="pair '+(preferences.companion==='girl'?'girl':'boy')+'"':'')+'>';
 const saveLine=()=>'<p class="s5-note" data-s5-save role="status"'+(saveFailed?'>'+T['save-off']:' hidden>')+'</p>';
 const speaker=p=>typeof storySpeakerPortrait==='function'?storySpeakerPortrait(p):'';
 
+/* ---------- خريطة المغامرة (شاشة الدخول) ---------- */
+// The two approved map pictures, one per companion. Place marks sit on each picture in its own percentages,
+// so a later re-framed picture only needs its own row here.
+const MAP={
+ girl:{src:'assets/adventure/adventure-map-girl.webp',alt:'المعلّمة والطفلة المستكشفة وشمس أمام كوكب الهندسة، وعليه خمسة أماكن يصل بينها طريق ذهبي.'},
+ boy:{src:'assets/adventure/adventure-map-boy.webp',alt:'المعلّمة والطفل المستكشف وشمس أمام كوكب الهندسة، وعليه خمسة أماكن يصل بينها طريق ذهبي.'}};
+const MARKS={
+ girl:{oldTown:[64.5,81.5],windows:[74,51],tiles:[42.5,60.5],port:[33.5,36.5],gate:[61.7,25.6],shams:[88,64,18.6]},
+ boy:{oldTown:[64.5,81.5],windows:[74,51],tiles:[42.5,60.5],port:[33.5,36.5],gate:[61.7,25.6],shams:[88,64,18.6]}};
+const companion=()=>['girl','boy'].includes(preferences?.companion)?preferences.companion:null;
+// Address follows the chosen companion, as elsewhere on the site.
+const FORMS={start:['ابدأ','ابدئي'],go:['تابع','تابعي'],review:['راجع','راجعي'],
+ help:['اختر المكان المضيء، وجرّب المهام، واطلب تلميح شمس عند الحاجة. أَعِدِ النور إلى الأماكن الأربعة، ثم انتقل إلى تحدّي بوابة التراث.',
+  'اختاري المكان المضيء، وجرّبي المهام، واطلبي تلميح شمس عند الحاجة. أَعِيدي النور إلى الأماكن الأربعة، ثم انتقلي إلى تحدّي بوابة التراث.']};
+const form=k=>FORMS[k][companion()==='girl'?1:0];
+const SHORT=['طريق البلدة القديمة','ساحة النوافذ','مشغل البلاط','ميناء الكوكب'];
+function statusOf(i){const st=placeState(i);return st==='lit'?{cls:'lit',icon:'✓',text:'مضيء'}:st==='open'?{cls:'open',icon:'✦',text:'متاح الآن'}:{cls:'soon',icon:'⏳',text:'قريبًا'}}
+function ctaText(){const o=state.places.oldTown;return (o.complete?form('review'):o.stages.some(s=>s.done||s.attempts)?form('go'):form('start'))+': طريق البلدة القديمة'}
+function markHTML(){const c=companion()||'boy',m=MARKS[c];
+ return PLACES.map((p,i)=>{const s=statusOf(i),[x,y]=m[p.id];return '<span class="s5-mark '+s.cls+'" data-s5-mark="'+p.id+'" style="--x:'+x+'%;--y:'+y+'%;--i:'+i+'"><b>'+ar(i+1)+'</b><span class="s5-mark-name">'+SHORT[i]+'</span><span class="s5-mark-state"><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</span></span>'}).join('')+
+ '<span class="s5-mark gate closed" data-s5-mark="gate" style="--x:'+m.gate[0]+'%;--y:'+m.gate[1]+'%;--i:4"><b>'+ar(5)+'</b><span class="s5-mark-name">'+GATE.name+'</span><span class="s5-mark-state"><i aria-hidden="true">🔒</i> مغلقة</span></span>'}
+function legendHTML(){return PLACES.map((p,i)=>{const s=statusOf(i);return '<li class="'+s.cls+'"><b aria-hidden="true">'+ar(i+1)+'</b><span><strong>'+p.name+'</strong></span><em><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</em></li>'}).join('')+
+ '<li class="closed gate"><b aria-hidden="true">'+ar(5)+'</b><span><strong>'+GATE.name+'</strong> <small>تُفتح بعد إضاءة الأماكن الأربعة</small></span><em><i aria-hidden="true">🔒</i> مغلقة</em></li>'}
+function countHTML(n){return '<span>'+ar(n)+' من ٤ أماكن مضيئة</span><span class="s5-lamps" aria-hidden="true">'+[0,1,2,3].map(i=>'<i class="'+(i<n?'on':'')+'">'+(i<n?'✓':'')+'</i>').join('')+'</span>'}
+// Both pictures are fetched once, so a companion switch shows the new one at once, without a blank frame.
+const preload={};function warm(){for(const c of ['girl','boy'])if(!preload[c]){const im=new Image();im.decoding='async';im.src=MAP[c].src;preload[c]=im}}
+
 function mount(root){
- mounted=root;const r=read(madarState.labs?.[KEY]);state=r.state;note=r.bad?T['saved-bad']:'';
+ mounted=root;hearSpeech();const r=read(madarState.labs?.[KEY]);state=r.state;note=r.bad?T['saved-bad']:'';
  if(r.bad)persist();
- view='map';drawMap();
+ view='map';intro.done=false;drawMap();
 }
-function refresh(){if(mounted?.isConnected)(view==='map'?drawMap:drawPlace)()}
+function refresh(){if(!mounted?.isConnected)return;if(view==='map')syncMap();else drawPlace()}
 
 function drawMap(){
- stopVoice();view='map';const n=litCount(),o=state.places.oldTown;
- const cta=o.complete?'راجع طريق البلدة القديمة':(o.stages.some(s=>s.done||s.attempts)?'تابع: طريق البلدة القديمة':'ابدأ: طريق البلدة القديمة');
+ stopVoice();stopMotion();view='map';warm();const n=litCount(),c=companion(),m=c?MARKS[c].shams:[88,64,18.6];
  mounted.innerHTML='<article class="s5-adventure s5-map-view" aria-labelledby="s5-title">'+
- '<header class="s5-head"><span class="s5-kicker">المحطة الخامسة · المراجعة الشاملة</span><h2 id="s5-title" tabindex="-1">مغامرة استعادة نور كوكب الهندسة</h2>'+
- '<p class="s5-count" aria-label="'+ar(n)+' من ٤ أماكن مضيئة"><span>'+ar(n)+' من ٤ أماكن مضيئة</span><span class="s5-dots" aria-hidden="true">'+[0,1,2,3].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</span></p></header>'+
- (note?'<p class="s5-note" role="status">'+esc(note)+'</p>':'')+saveLine()+
- '<div class="s5-teacher">'+speaker('teacher')+'<p>'+T['map-teacher']+'</p></div>'+
- '<ol class="s5-places">'+PLACES.map((p,i)=>{const st=placeState(i);return '<li class="s5-place '+st+'"><span class="s5-num" aria-hidden="true">'+ar(i+1)+'</span>'+picture(p)+'<div><h3>'+p.name+'</h3><p>'+p.concept+'</p><p class="s5-state">'+(st==='lit'?'✓ مضيء: '+p.effect:st==='open'?'متاح الآن':'قيد الإعداد')+'</p></div>'+
-  (st==='soon'?'':'<button type="button" class="button '+(st==='lit'?'secondary':'')+'" data-s5-open="'+p.id+'">'+(st==='lit'?'راجع المكان':'ادخل المكان')+'</button>')+'</li>'}).join('')+
- '<li class="s5-place gate closed"><span class="s5-num" aria-hidden="true">'+ar(5)+'</span>'+picture(GATE)+'<div><h3>'+GATE.name+'</h3><p>'+GATE.concept+'</p><p class="s5-state">مغلقة: تُفتح بعد إضاءة الأماكن الأربعة</p></div></li></ol>'+
- '<div class="s5-actions"><button type="button" class="button" data-s5-open="oldTown">'+cta+'</button><a class="s5-back" href="#world/geometry">العودة إلى الكوكب</a></div></article>';
- mounted.querySelectorAll('[data-s5-open]').forEach(b=>b.onclick=()=>openPlace());
- voice('map-teacher',true);
+ '<section class="s5-panel">'+
+  '<p class="s5-kicker">المحطة الخامسة<span class="s5-sep">·</span>المراجعة الشاملة</p>'+
+  '<h2 id="s5-title" tabindex="-1">مغامرة استعادة نور كوكب الهندسة</h2>'+
+  '<p class="s5-welcome">'+T['map-welcome']+'</p>'+
+  '<p class="s5-count" data-s5-count aria-live="polite">'+countHTML(n)+'</p>'+
+  (note?'<p class="s5-note" role="status">'+esc(note)+'</p>':'')+saveLine()+
+  '<div class="s5-cta"><button type="button" class="button s5-start" data-s5-open>'+ctaText()+'</button>'+
+  '<button type="button" class="button secondary s5-howbtn" data-s5-how aria-expanded="false" aria-controls="s5-how">كيف ألعب؟</button>'+
+  '<div class="s5-howbox" id="s5-how" role="dialog" aria-modal="false" aria-labelledby="s5-how-title" hidden><h3 id="s5-how-title" tabindex="-1">كيف ألعب؟</h3><p data-s5-help>'+form('help')+'</p><button type="button" class="button secondary" data-s5-how-close>حسنًا</button></div>'+
+  '<a class="s5-back" href="#world/geometry">العودة إلى كوكب الهندسة</a></div>'+
+ '</section>'+
+ '<figure class="s5-mapfig">'+
+  '<div class="s5-stage" data-s5-mapstage>'+
+   (c?'<img class="s5-mapimg" data-s5-mapimg data-who="'+c+'" data-want="'+c+'" src="'+MAP[c].src+'" alt="'+MAP[c].alt+'" width="1402" height="1122" decoding="async">':'<div class="s5-pending">اختر رفيق مغامرتك من «تعلّمي بطريقتي» لتظهر الخريطة.</div>')+
+   '<span class="s5-halo" aria-hidden="true"></span><span class="s5-sparks" aria-hidden="true">'+[[24,14],[90,30],[18,48],[96,78],[52,4]].map(([x,y],i)=>'<i style="--x:'+x+'%;--y:'+y+'%;--d:'+i+'"></i>').join('')+'</span>'+
+   '<span class="s5-veil" data-s5-veil aria-hidden="true" style="--x:'+m[0]+'%;--y:'+m[1]+'%;--w:'+m[2]+'%"></span>'+
+   '<span class="s5-flyer" data-s5-flyer aria-hidden="true"><span></span></span>'+
+   '<div class="s5-marks" aria-hidden="true" data-s5-marks>'+markHTML()+'</div>'+
+  '</div>'+
+  '<figcaption><ol class="s5-legend" aria-label="أماكن المغامرة وحالتها" data-s5-legend>'+legendHTML()+'</ol></figcaption>'+
+ '</figure></article>';
+ $('[data-s5-open]').onclick=()=>openPlace();
+ // The lit place on the picture opens it too, for a child who taps the picture; keyboard and readers use the button.
+ $('[data-s5-mark="oldTown"]').onclick=()=>openPlace();
+ setupHelp();watchCompanion();startMotion();
+ voice('map-welcome',true);
 }
+// Companion switch while the map is open: swap picture, alt text, marks and address in place;
+// no redraw, no replayed intro, no narration.
+function syncMap(){
+ const c=companion(),img=$('[data-s5-mapimg]');
+ if(!c||!img){if(c&&!img)drawMap();return}
+ if(img.dataset.want!==c){img.dataset.want=c;const src=MAP[c].src,swap=()=>{if(img.isConnected&&companion()===c){img.src=src;img.alt=MAP[c].alt;img.dataset.who=c}};
+  const pre=preload[c];(pre?.decode?pre.decode().catch(()=>{}):Promise.resolve()).then(swap)}
+ mounted.querySelectorAll('[data-s5-mark]').forEach(el=>{const q=MARKS[c][el.dataset.s5Mark];if(q){el.style.setProperty('--x',q[0]+'%');el.style.setProperty('--y',q[1]+'%')}});
+ const sh=MARKS[c].shams,v=$('[data-s5-veil]');v.style.setProperty('--x',sh[0]+'%');v.style.setProperty('--y',sh[1]+'%');v.style.setProperty('--w',sh[2]+'%');
+ $('[data-s5-open]').textContent=ctaText();$('[data-s5-help]').textContent=form('help');
+}
+// One watcher for the companion (set by the chooser or by «تعلّمي بطريقتي»); it is removed when the map is left.
+let watcher=null,lastWho=null;
+function watchCompanion(){unwatch();lastWho=companion();watcher=new MutationObserver(()=>{const c=companion();if(c!==lastWho){lastWho=c;if(view==='map'&&mounted?.isConnected)syncMap()}});watcher.observe(document.body,{attributes:true,attributeFilter:['data-companion']})}
+function unwatch(){watcher?.disconnect();watcher=null}
 
-function openPlace(){const o=state.places.oldTown;if(!o.complete){const k=o.stages.findIndex(s=>!s.done);o.current=k<0?0:k}view='place';drawPlace(true)}
+// «كيف ألعب؟»: a small panel that closes by its button, by Escape or by a tap outside, and gives focus back to its button.
+let helpOff=null;
+function setupHelp(){helpOff?.();const btn=$('[data-s5-how]'),box=$('#s5-how');
+ const close=(back=true)=>{if(box.hidden)return;box.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus({preventScroll:true})};
+ const open=()=>{box.hidden=false;btn.setAttribute('aria-expanded','true');box.querySelector('h3').focus({preventScroll:true});sfx('tap')};
+ btn.onclick=()=>box.hidden?open():close();box.querySelector('[data-s5-how-close]').onclick=()=>close();
+ const key=e=>{if(e.key==='Escape'&&!box.hidden){e.preventDefault();close()}};
+ const out=e=>{if(!box.hidden&&!box.contains(e.target)&&!btn.contains(e.target))close(false)};
+ document.addEventListener('keydown',key);document.addEventListener('pointerdown',out);
+ helpOff=()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',out);helpOff=null}}
+
+/* ---------- حركة الخريطة وأصواتها ---------- */
+// The planet emerges once, the place marks pop in one by one, then Shams leaves his spot, circles the planet and lands back.
+// After that only a slow breathing glow stays, and it stops when the map is off screen. «تقليل الحركة» shows the map still.
+const intro={done:false};let io=null,anims=[],timers=[];
+const reduced=()=>{const p=preferences||{};return !!p.reduce||['reduced','off'].includes(p.motion)||matchMedia('(prefers-reduced-motion: reduce)').matches};
+function startMotion(){const stage=$('[data-s5-mapstage]');if(!stage)return;
+ if(reduced()||!companion()){stage.classList.add('s5-still');intro.done=true;return}
+ if(!intro.done)stage.classList.add('s5-waiting');
+ io=new IntersectionObserver(es=>{const e=es[es.length-1],on=e.isIntersecting&&e.intersectionRatio>=.3;stage.classList.toggle('s5-off',!on);if(on&&!intro.done)playIntro(stage)},{threshold:[0,.3,.6]});io.observe(stage)}
+function stopMotion(){io?.disconnect();io=null;anims.forEach(a=>{try{a.cancel()}catch{}});anims=[];timers.forEach(clearTimeout);timers=[]}
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function playIntro(stage){intro.done=true;stage.classList.remove('s5-waiting');stage.classList.add('s5-emerge');sfx('emerge');
+ stage.querySelectorAll('.s5-mark').forEach((m,i)=>later(()=>sfx('pop',i),620+i*170));
+ later(()=>flyShams(stage),1700)}
+// Shams' orbit: an ellipse round the planet; in the far half he is behind the planet and hidden.
+function flyShams(stage){
+ const f=stage.querySelector('[data-s5-flyer]'),v=stage.querySelector('[data-s5-veil]'),c=companion();if(!f||!c||reduced())return;
+ const [hx,hy,hw]=MARKS[c].shams,cx=56,cy=44,rx=36,ry=40,a0=Math.atan2((hy-cy)/ry,(hx-cx)/rx),N=48,frames=[];
+ for(let k=0;k<=N;k++){const t=k/N,a=a0+t*2*Math.PI,x=k===0||k===N?hx:cx+rx*Math.cos(a),y=k===0||k===N?hy:cy+ry*Math.sin(a);
+  const deg=((a*180/Math.PI)%360+360)%360,hidden=deg>100&&deg<205,edge=(deg>88&&deg<=100)||(deg>=205&&deg<218);
+  const dx=-Math.sin(a),face=dx<0?-1:1,size=hw*1.2*(hidden?.55:(.78+.22*Math.max(0,-Math.sin(a))));
+  frames.push({left:x+'%',top:y+'%',width:size+'%',opacity:k===0||k===N?1:hidden?0:edge?.35:1,transform:'translate(-50%,-50%) scaleX('+face+')',offset:t})}
+ v.classList.add('on');f.classList.add('on');sfx('wings');
+ const a=f.animate(frames,{duration:5200,easing:'linear',fill:'forwards'});anims.push(a);
+ a.onfinish=()=>{sfx('land');f.classList.remove('on');v.classList.remove('on');a.cancel()}}
+
+// Short sounds made in the browser, no files and no credits. They follow «الصوت مفعّل» and stay quiet while a recording plays.
+let ac=null,speaking=false,heard=false;
+function hearSpeech(){if(heard)return;heard=true;document.addEventListener('core-speaking',e=>{speaking=!!e.detail})}
+function sfx(kind,i=0){if(!soundOn()||speaking)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{return}
+ const c=ac,t0=c.currentTime+.02,out=c.createGain();out.gain.value=.5;out.connect(c.destination);
+ const tone=(type,f,at,dur,vol,to)=>{const o=c.createOscillator(),g=c.createGain(),t=t0+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur*.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)};
+ const air=(at,dur,vol,from,to,flutter)=>{const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<n;j++){const env=Math.sin(Math.PI*j/n),fl=flutter?.55+.45*Math.sin(2*Math.PI*flutter*j/c.sampleRate):1;d[j]=(Math.random()*2-1)*env*fl}
+  const s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain(),t=t0+at;s.buffer=b;bp.type='bandpass';bp.Q.value=1;bp.frequency.setValueAtTime(from,t);bp.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.value=vol;s.connect(bp).connect(g).connect(out);s.start(t)};
+ try{
+  if(kind==='emerge'){air(0,1,.32,300,2200);tone('sine',196,0,.9,.16,588);[784,988,1175].forEach((f,j)=>tone('triangle',f,.5+j*.1,.5,.05))}
+  else if(kind==='pop'){const f=520*Math.pow(1.122,i);tone('sine',f,0,.16,.14,f*1.9);tone('triangle',f*2,.03,.1,.03)}
+  else if(kind==='wings')air(0,.7,.22,900,1800,16);
+  else if(kind==='land'){tone('sine',1568,0,.22,.06);tone('sine',2093,.09,.32,.05)}
+  else if(kind==='tap')tone('sine',660,0,.08,.05);
+ }catch{}}
+
+function openPlace(){stopMotion();unwatch();helpOff?.();sfx('tap');const o=state.places.oldTown;if(!o.complete){const k=o.stages.findIndex(s=>!s.done);o.current=k<0?0:k}view='place';drawPlace(true)}
 
 let live=null;// the interaction of the stage on screen
 function drawPlace(focus=false){
@@ -261,5 +370,5 @@ function stageLine(host,alt,s){
  return {result:()=>checkLine(ext),solved(){alt.querySelectorAll('button').forEach(b=>b.disabled=true);ext=full;draw();host.classList.add('solved')},
   point(){const n=near;g.append(el('circle',{cx:n.x,cy:n.y,r:30,class:'s5-cue'}))}}}
 
-window.Station5Adventure={mount,refresh,stop:stopVoice,narrate(){if(!mounted?.isConnected||!listenMode())return false;const k=view==='map'?'map-teacher':current().k+'-task';if(!recorded(k))return false;voice(k,true);return true}};
+window.Station5Adventure={mount,refresh,stop(){stopVoice();stopMotion();unwatch();helpOff?.()},narrate(){if(!mounted?.isConnected||!listenMode())return false;const k=view==='map'?'map-welcome':current().k+'-task';if(!recorded(k))return false;voice(k,true);return true}};
 })();

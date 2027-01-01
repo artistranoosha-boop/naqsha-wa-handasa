@@ -13,7 +13,9 @@ assert(shell.includes("...(li===4?['#adventure/4']:[])"),'only station 5 gets th
 assert(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(game+route+css),'no external URLs');
 for(const m of game.matchAll(/assets\/[\w\/-]+\.webp/g))assert(fs.existsSync(__dirname+'/'+m[0]),m[0]);
 // التنسيق معزول تحت .s5-adventure.
-for(const rule of css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/@media[^{]*\{/g,'').split('}')){const sel=rule.split('{')[0].trim();if(!sel)continue;for(const part of sel.split(','))assert(/\.s5-adventure\b/.test(part),'scoped: '+part)}
+// Animation names are prefixed s5- too.
+for(const k of css.matchAll(/@keyframes\s+([\w-]+)/g))assert(k[1].startsWith('s5-'),'keyframes: '+k[1]);
+for(const rule of css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/@keyframes\s+[\w-]+\{(?:[^{}]*\{[^}]*\})*\s*\}/g,'').replace(/@media[^{]*\{/g,'').split('}')){const sel=rule.split('{')[0].trim();if(!sel)continue;for(const part of sel.split(','))assert(/\.s5-adventure\b/.test(part),'scoped: '+part)}
 // تحميل الملف في صندوق معزول.
 let saved=null;const box={madarState:{completed:[],quizzes:{},drafts:{},labs:{}},preferences:{sound:true,reading:'self'},store:{set(){return true}},saveMadar(){saved=JSON.parse(JSON.stringify(box.madarState))}};box.window=box;
 vm.createContext(box);vm.runInContext(game,box);
