@@ -116,7 +116,8 @@ let mounted=null,state=null,view='map',note='';
 const $=s=>mounted.querySelector(s);
 function persist(){write(state);const n=mounted?.querySelector('[data-s5-save]');if(n){n.hidden=!saveFailed;n.textContent=saveFailed?T['save-off']:''}}
 function litCount(){return state.pieces.length}
-function placeState(i){if(i===0)return state.places.oldTown.complete?'lit':'open';return 'soon'}
+// The places open in order: each one after the one before it is lit. A place not built yet says so once it is its turn.
+function placeState(i){if(i===0)return state.places.oldTown.complete?'lit':'open';const before=placeState(i-1);if(before!=='lit')return 'locked';return PLACES[i].ready?'open':'soon'}
 const saveLine=()=>'<p class="s5-note" data-s5-save role="status"'+(saveFailed?'>'+T['save-off']:' hidden>')+'</p>';
 const speaker=p=>typeof storySpeakerPortrait==='function'?storySpeakerPortrait(p):'';
 
@@ -136,12 +137,12 @@ const FORMS={start:['ابدأ','ابدئي'],go:['تابع','تابعي'],review
   'اختاري المكان المضيء، وجرّبي المهام، واطلبي تلميح شمس عند الحاجة. أَعِيدي النور إلى الأماكن الأربعة، ثم انتقلي إلى تحدّي بوابة التراث.']};
 const form=k=>FORMS[k][companion()==='girl'?1:0];
 const SHORT=['طريق البلدة القديمة','ساحة النوافذ','مشغل البلاط','ميناء الكوكب'];
-function statusOf(i){const st=placeState(i);return st==='lit'?{cls:'lit',icon:'✓',text:'مضيء'}:st==='open'?{cls:'open',icon:'✦',text:'متاح الآن'}:{cls:'soon',icon:'⏳',text:'قريبًا'}}
+function statusOf(i){const st=placeState(i);return st==='lit'?{cls:'lit',icon:'✓',text:'مضيء'}:st==='open'?{cls:'open',icon:'✦',text:'متاح الآن'}:st==='soon'?{cls:'soon',icon:'⏳',text:'قيد الإعداد'}:{cls:'locked',icon:'🔒',text:'مقفل',why:'يُفتح بعد إضاءة '+PLACES[i-1].name}}
 function ctaText(){const o=state.places.oldTown;return (o.complete?form('review'):o.stages.some(s=>s.done||s.attempts)?form('go'):form('start'))+': طريق البلدة القديمة'}
 function markHTML(){const c=companion()||'boy',m=MARKS[c];
  return PLACES.map((p,i)=>{const s=statusOf(i),[x,y]=m[p.id];return '<span class="s5-mark '+s.cls+'" data-s5-mark="'+p.id+'" style="--x:'+x+'%;--y:'+y+'%;--i:'+i+'"><b>'+ar(i+1)+'</b><span class="s5-mark-name">'+SHORT[i]+'</span><span class="s5-mark-state"><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</span></span>'}).join('')+
  '<span class="s5-mark gate closed" data-s5-mark="gate" style="--x:'+m.gate[0]+'%;--y:'+m.gate[1]+'%;--i:4"><b>'+ar(5)+'</b><span class="s5-mark-name">'+GATE.name+'</span><span class="s5-mark-state"><i aria-hidden="true">🔒</i> مغلقة</span></span>'}
-function legendHTML(){return PLACES.map((p,i)=>{const s=statusOf(i);return '<li class="'+s.cls+'"><b aria-hidden="true">'+ar(i+1)+'</b><span><strong>'+p.name+'</strong></span><em><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</em></li>'}).join('')+
+function legendHTML(){return PLACES.map((p,i)=>{const s=statusOf(i);return '<li class="'+s.cls+'"><b aria-hidden="true">'+ar(i+1)+'</b><span><strong>'+p.name+'</strong>'+(s.why?' <small>'+s.why+'</small>':'')+'</span><em><i aria-hidden="true">'+s.icon+'</i> '+s.text+'</em></li>'}).join('')+
  '<li class="closed gate"><b aria-hidden="true">'+ar(5)+'</b><span><strong>'+GATE.name+'</strong> <small>تُفتح بعد إضاءة الأماكن الأربعة</small></span><em><i aria-hidden="true">🔒</i> مغلقة</em></li>'}
 function countHTML(n){return '<span>'+ar(n)+' من ٤ أماكن مضيئة</span><span class="s5-lamps" aria-hidden="true">'+[0,1,2,3].map(i=>'<i class="'+(i<n?'on':'')+'">'+(i<n?'✓':'')+'</i>').join('')+'</span>'}
 // Both pictures are fetched once, so a companion switch shows the new one at once, without a blank frame.
@@ -158,15 +159,15 @@ function drawMap(){
  stopVoice();stopMotion();view='map';warm();const n=litCount(),c=companion(),m=c?MARKS[c].shams:[88,64,18.6];
  mounted.innerHTML='<article class="s5-adventure s5-map-view" aria-labelledby="s5-title">'+
  '<section class="s5-panel">'+
-  '<p class="s5-kicker">المحطة الخامسة<span class="s5-sep">·</span>المراجعة الشاملة</p>'+
+  '<p class="s5-kicker-row"><span class="h-kicker s5-kicker">المحطة الخامسة<span class="s5-sep">·</span>المراجعة الشاملة</span></p>'+
   '<h2 id="s5-title" tabindex="-1">مغامرة استعادة نور كوكب الهندسة</h2>'+
   '<p class="s5-welcome">'+T['map-welcome']+'</p>'+
   '<p class="s5-count" data-s5-count aria-live="polite">'+countHTML(n)+'</p>'+
   (note?'<p class="s5-note" role="status">'+esc(note)+'</p>':'')+saveLine()+
-  '<div class="s5-cta"><button type="button" class="button s5-start" data-s5-open>'+ctaText()+'</button>'+
-  '<button type="button" class="button secondary s5-howbtn" data-s5-how aria-expanded="false" aria-controls="s5-how">كيف ألعب؟</button>'+
+  '<div class="h-actions s5-cta"><button type="button" class="button s5-start" data-s5-open>'+ctaText()+'</button>'+
+  '<button type="button" class="button secondary s5-howbtn" data-s5-how aria-expanded="false" aria-controls="s5-how">كيف ألعب؟</button></div>'+
   '<div class="s5-howbox" id="s5-how" role="dialog" aria-modal="false" aria-labelledby="s5-how-title" hidden><h3 id="s5-how-title" tabindex="-1">كيف ألعب؟</h3><p data-s5-help>'+form('help')+'</p><button type="button" class="button secondary" data-s5-how-close>حسنًا</button></div>'+
-  '<a class="s5-back" href="#world/geometry">العودة إلى كوكب الهندسة</a></div>'+
+  '<p class="s5-backrow"><a class="s5-back" href="#world/geometry">العودة إلى كوكب الهندسة</a></p>'+
  '</section>'+
  '<figure class="s5-mapfig">'+
   '<div class="s5-stage" data-s5-mapstage>'+

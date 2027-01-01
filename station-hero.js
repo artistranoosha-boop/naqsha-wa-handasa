@@ -26,6 +26,8 @@ function speaker(){
 function render(){
  const i=current(),who=companion();
  hero.dataset.shStation=String(i);
+ // Station 5 opens straight on its adventure entry screen, which carries its own title and start button.
+ hero.hidden=i===4;hero.style.display=i===4?'none':'';document.body.classList.toggle('sh-adventure-station',i===4);
  hero.querySelector('[data-sh-ordinal]').textContent=ORDINAL[i];
  hero.querySelector('[data-sh-hook]').textContent=HOOK[i];
  art.style.backgroundImage='url("assets/stations/'+ART[i]+'.webp")';

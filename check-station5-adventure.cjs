@@ -4,11 +4,13 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const read=f=>fs.readFileSync(__dirname+'/'+f,'utf8');
 const activity=read('activity.html'),game=read('station5-adventure.js'),route=read('station5-adventure-route.js'),css=read('station5-adventure.css'),shell=read('scroll-shell.js');
-// تُحمَّل المغامرة عند فتح مسارها فقط، وتظهر في المحطة الخامسة وحدها تحت «التطبيق».
+// تُحمَّل المغامرة عند فتح مسارها فقط، وهي المحطة الخامسة كلها: لا أقسام أخرى ولا اختبار في عرضها.
 assert(/station5-adventure-route\.js\?v=\d+/.test(activity),'route hook is loaded');
 assert(!/station5-adventure\.(js|css)/.test(activity.replace(/station5-adventure-route\.js/g,'')),'game files load on demand only');
 assert(route.includes("'#adventure/4'"));
-assert(shell.includes("...(li===4?['#adventure/4']:[])"),'only station 5 gets the adventure section');
+assert(shell.includes("return li===4?['#adventure/4']:"),'station 5 is the adventure alone');
+assert(!/li===4\?\[[^\]]*#test/.test(shell),'station 5 shows no test');
+assert(read('station-hero.js').includes('hero.hidden=i===4'),'station 5 opens on the adventure entry');
 // لا روابط خارجية، والصور موجودة.
 assert(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(game+route+css),'no external URLs');
 for(const m of game.matchAll(/assets\/[\w\/-]+\.webp/g))assert(fs.existsSync(__dirname+'/'+m[0]),m[0]);
