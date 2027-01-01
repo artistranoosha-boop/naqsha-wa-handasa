@@ -98,7 +98,7 @@ function currentRoute(){
 function context(){
  const r=currentRoute();
  const m=/^#lesson\/geometry\/(\d)/.exec(r)||/^#(?:test|results|answers)\/(\d)/.exec(r);
- const station=/^#(?:naming|lighthouse)\//.test(r)?0:m?Number(m[1]):null;
+ const station=/^#(?:naming|lighthouse)\//.test(r)?0:r==='#adventure/4'?4:m?Number(m[1]):null;
  let test=/^#test\//.test(r);
  try{test=test||!!document.querySelector('dialog.h-mastery-dialog[open]')||[...document.querySelectorAll('iframe')].some(f=>{try{return !!f.contentDocument?.querySelector('dialog.h-mastery-dialog[open]')}catch{return false}})}catch{}
  return {station,test};

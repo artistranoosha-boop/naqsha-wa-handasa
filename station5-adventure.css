@@ -1,0 +1,147 @@
+/* مغامرة المحطة الخامسة — كل القواعد تحت .s5-adventure حتى لا تمس بقية الموقع. */
+.s5-adventure{display:block;color:var(--v-ink,#1b2a36)}
+.s5-adventure .s5-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}
+.s5-adventure .s5-head h2{flex:1 1 260px;margin:0;font:700 clamp(1.25rem,2.6vw,1.6rem)/1.5 Kufi}
+.s5-adventure .s5-kicker{flex-basis:100%;font:700 .95rem/1.4 Kufi;color:var(--v-brand,#143a52);opacity:.85}
+.s5-adventure .s5-count{display:flex;align-items:center;gap:10px;margin:0;padding:6px 14px;border-radius:999px;background:var(--v-soft,#fff7e6);border:2px solid var(--v-edge,#e4d8c5);font-weight:700}
+.s5-adventure .s5-note{margin:0 0 12px;padding:8px 14px;border-radius:14px;background:#fff3d6;border:2px solid #e8c56c}
+.s5-adventure .s5-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+.s5-adventure .s5-back{font-weight:700}
+.s5-adventure .s5-hint p{margin:0;font-size:1.1rem;line-height:1.8}
+.s5-adventure .s5-hint img,.s5-adventure .s5-hint .story-speaker-portrait{flex:none;width:64px;height:64px}
+.s5-adventure .s5-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.s5-adventure .s5-tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--v-edge,#e4d8c5);background:#fff;font:700 1rem Kufi;color:inherit;cursor:pointer}
+.s5-adventure .s5-tabs button[aria-current=step]{background:var(--v-brand,#143a52);border-color:var(--v-brand,#143a52);color:#fff}
+.s5-adventure .s5-tabs button:disabled{opacity:.5;cursor:not-allowed}
+.s5-adventure .s5-task{margin:0 0 10px;font:700 clamp(1.15rem,2.4vw,1.4rem)/1.7 Kufi}
+.s5-adventure .s5-how{margin:10px 0 6px;color:#3c4a55}
+.s5-adventure .s5-scene{position:relative;width:100%;border-radius:22px;overflow:hidden;border:3px solid var(--v-edge,#e4d8c5);background:#e9dcc4}
+.s5-adventure .s5-scene svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:pointer}
+.s5-adventure .s5-veil{fill:#fffaf0;opacity:.28}
+.s5-adventure .s5-scene.lit .s5-veil{opacity:0}
+.s5-adventure .s5-pt{fill:#fff;stroke:var(--v-brand,#143a52)}
+.s5-adventure .s5-pt.picked{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-pt.fixed{fill:var(--v-accent,#f4c342)}
+.s5-adventure .s5-badge{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:3}
+.s5-adventure .s5-label{fill:#fff;font-family:Kufi,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+.s5-adventure .s5-seg{stroke:var(--v-brand,#143a52);stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-draft{stroke:var(--v-brand,#143a52);stroke-width:calc(7px * var(--s5-zoom,1));stroke-dasharray:14 12;stroke-linecap:round;opacity:.8}
+.s5-adventure .s5-ray{stroke:#d98a00;stroke-width:calc(9px * var(--s5-zoom,1));stroke-linecap:round}
+.s5-adventure .s5-head-ray{fill:var(--v-brand,#143a52);stroke:#fff;stroke-width:2}
+.s5-adventure .s5-lantern{fill:#fff4cc;stroke:#8a5a00;stroke-width:4;stroke-dasharray:8 6}
+.s5-adventure .s5-lantern.lit{fill:#ffd54a;stroke-dasharray:none;filter:drop-shadow(0 0 18px #ffcc33)}
+.s5-adventure .s5-lantern-mark{font-size:38px;text-anchor:middle}
+.s5-adventure .s5-handle{fill:#fff;stroke:var(--v-brand,#143a52);stroke-width:5;stroke-dasharray:6 5;cursor:grab}
+.s5-adventure .s5-cue{fill:none;stroke:#d93829;stroke-width:5;stroke-dasharray:10 8}
+.s5-adventure .s5-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.s5-adventure .s5-ptbtn{min-height:48px;padding:6px 18px;border-radius:14px;border:2px solid var(--v-brand,#143a52);background:#fff;font:700 1.05rem Kufi;color:var(--v-brand,#143a52);cursor:pointer}
+.s5-adventure .s5-ptbtn[aria-pressed=true]{background:var(--v-accent,#f4c342)}
+.s5-adventure .s5-ptbtn:disabled{opacity:.55;cursor:default}
+.s5-adventure .s5-feedback{min-height:1.8em;margin:10px 0 0;font-size:1.1rem;line-height:1.8;font-weight:700}
+.s5-adventure .s5-feedback.ok{color:#1f6b36}
+.s5-adventure .s5-feedback.ok::before{content:'✓ '}
+.s5-adventure .s5-feedback.warn{color:#8a4b00}
+.s5-adventure .s5-feedback.warn::before{content:'↻ '}
+.s5-adventure .s5-hint{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 14px;border-radius:16px;background:#eef6ff;border:2px solid #b9d4f2}
+.s5-adventure .s5-hint[hidden]{display:none}
+.s5-adventure button:focus-visible,.s5-adventure a:focus-visible{outline:4px solid var(--v-accent,#f4c342);outline-offset:3px}
+body.reduce-motion .s5-adventure *{transition:none!important;animation:none!important}
+
+/* ---------- شاشة الدخول: خريطة المغامرة ---------- */
+/* Panel on the right, picture on the left at about two thirds (RTL grid: the first column is the right one). */
+.s5-adventure.s5-map-view{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,2fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+/* The same presentation as the home screen: words straight on the page, no card, no frame. */
+.s5-adventure.s5-map-view .s5-panel{min-width:0;padding:clamp(8px,1.6vw,20px) 4px}
+.s5-adventure.s5-map-view .s5-kicker-row{margin:0 0 6px}
+.s5-adventure.s5-map-view .s5-kicker{font-size:1.05rem}
+.s5-adventure.s5-map-view .s5-sep{display:inline-block;margin:0 .55em;font-family:system-ui,sans-serif;font-weight:900;color:#c9962a}
+.s5-adventure.s5-map-view h2{margin:16px 0 12px;font:clamp(1.8rem,2.8vw,2.7rem)/1.65 Kufi;color:var(--v-ink,#13294b)}
+.s5-adventure.s5-map-view .s5-welcome{margin:12px 0 16px;padding:12px 18px;border:1px solid var(--v-edge,#e4d8c5);border-radius:24px;background:var(--v-soft,#fff7e6);font-size:1.3rem;line-height:2}
+.s5-adventure.s5-map-view .s5-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 4px;font-weight:700;color:var(--v-ink,#13294b)}
+.s5-adventure.s5-map-view .s5-cta{margin-block:18px 8px}
+.s5-adventure.s5-map-view .s5-backrow{margin:6px 0 0}
+.s5-adventure.s5-map-view .s5-back{display:inline-block;padding:8px 4px;font-weight:700}
+.s5-adventure.s5-map-view .s5-stage{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1402/1122}
+/* the picture melts into the page grid at its edges, as the home planet does */
+.s5-adventure.s5-map-view .s5-mapimg{-webkit-mask-image:linear-gradient(to right,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 5%,#000 91%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 5%,#000 91%,#0000);mask-composite:intersect}
+/* a thin band of Palestinian cross-stitch along the top of the panel */
+.s5-adventure.s5-map-view .s5-lamps{display:inline-flex;gap:6px}
+.s5-adventure.s5-map-view .s5-lamps i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--v-ink,#13294b);background:#fff;font:700 .8rem/1 system-ui,sans-serif;font-style:normal;color:#13294b}
+.s5-adventure.s5-map-view .s5-lamps i.on{background:radial-gradient(circle at 40% 35%,#fff6c8,#f4c342 70%);box-shadow:0 0 10px #f4c342aa}
+.s5-adventure.s5-map-view .s5-howbox{padding:14px 16px;border-radius:20px;background:#f3f9ff;border:2px solid #9cc7f0;box-shadow:0 10px 24px #0d3b5a1f}
+.s5-adventure.s5-map-view .s5-howbox h3{margin:0 0 6px;font:700 1.05rem/1.5 Kufi;color:#13294b}
+.s5-adventure.s5-map-view .s5-howbox p{margin:0 0 10px;line-height:1.95}
+.s5-adventure.s5-map-view .s5-howbox .button{min-height:44px}
+
+.s5-adventure.s5-map-view .s5-mapfig{margin:0;min-width:0}
+.s5-adventure.s5-map-view .s5-mapimg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transform-origin:56% 46%}
+.s5-adventure.s5-map-view .s5-pending{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font:700 1.15rem/1.8 Kufi;color:#13294b}
+
+/* place marks: real text on the picture, placed in the picture's own percentages */
+.s5-adventure.s5-map-view .s5-marks{position:absolute;inset:0;pointer-events:none}
+.s5-adventure.s5-map-view .s5-mark{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;padding:.28em .8em .28em .35em;border-radius:999px;background:#fffdf6f2;border:2px solid #efcf74;box-shadow:0 4px 12px #0d3b5a26;font:700 calc(.5rem + .72cqi)/1.5 Kufi;color:#13294b}
+.s5-adventure.s5-map-view .s5-mark b{display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b8,#f1bd3b 75%);color:#13294b;font-size:.95em}
+.s5-adventure.s5-map-view .s5-mark-state{font-weight:400;font-size:.88em;color:#4b5b6b}
+.s5-adventure.s5-map-view .s5-mark-state i{font-style:normal}
+.s5-adventure.s5-map-view .s5-mark.open{pointer-events:auto;cursor:pointer;background:linear-gradient(#1a78e0,#0b56b8);border-color:#f4c342;color:#fff}
+.s5-adventure.s5-map-view .s5-mark.open .s5-mark-state{color:#fff3c4}
+.s5-adventure.s5-map-view .s5-mark.open::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:3px solid #f4c342;opacity:0;animation:s5-ring 2.4s ease-out 2s infinite}
+.s5-adventure.s5-map-view .s5-mark.lit{border-color:#3d9a5a}
+.s5-adventure.s5-map-view .s5-mark.lit .s5-mark-state{color:#1f6b38}
+.s5-adventure.s5-map-view .s5-mark.soon,.s5-adventure.s5-map-view .s5-mark.closed,.s5-adventure.s5-map-view .s5-mark.locked{background:#fffdf6e6}
+
+/* the planet's light: a slow breathing glow and a few twinkles */
+.s5-adventure.s5-map-view .s5-halo{position:absolute;left:56%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff6c000 38%,#fff3b455 52%,#fff6c000 66%);pointer-events:none;opacity:0}
+.s5-adventure.s5-map-view .s5-sparks i{position:absolute;left:var(--x);top:var(--y);width:2.2%;aspect-ratio:1;background:radial-gradient(circle,#fff 0 18%,#ffe27a 30%,#ffe27a00 62%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;pointer-events:none}
+.s5-adventure.s5-map-view .s5-stage:not(.s5-still) .s5-halo{animation:s5-glow 7s ease-in-out infinite}
+.s5-adventure.s5-map-view .s5-stage:not(.s5-still) .s5-mapimg{animation:s5-breathe 10s ease-in-out infinite}
+.s5-adventure.s5-map-view .s5-stage:not(.s5-still) .s5-sparks i{animation:s5-twinkle 9s ease-in-out calc(var(--d)*1.7s) infinite}
+.s5-adventure.s5-map-view .s5-stage.s5-off *{animation-play-state:paused!important}
+
+/* the entry: the planet rises out of a soft light, then the marks pop in one by one */
+.s5-adventure.s5-map-view .s5-stage.s5-waiting .s5-mapimg,.s5-adventure.s5-map-view .s5-stage.s5-waiting .s5-mark{opacity:0}
+.s5-adventure.s5-map-view .s5-stage.s5-emerge .s5-mapimg{animation:s5-rise 1.1s cubic-bezier(.2,.9,.3,1) both,s5-breathe 10s ease-in-out 1.1s infinite}
+.s5-adventure.s5-map-view .s5-stage.s5-emerge .s5-mark{animation:s5-pop .5s cubic-bezier(.3,1.6,.5,1) calc(.62s + var(--i)*.17s) both}
+.s5-adventure.s5-map-view .s5-stage.s5-emerge::after{content:"";position:absolute;left:56%;top:46%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#fff6c8aa 30%,#fff6c800 62%);pointer-events:none;animation:s5-flash 1.2s ease-out both}
+
+/* Shams' flight: a light cloud covers his place while he circles, then he lands and the cloud clears */
+.s5-adventure.s5-map-view .s5-veil{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * 1.75);aspect-ratio:1.2;transform:translate(-46%,-54%);border-radius:50%;background:radial-gradient(closest-side,#fffdf4 0 44%,#fff3c6ee 60%,#ffeaa000 100%);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.s5-adventure.s5-map-view .s5-veil.on{opacity:1}
+.s5-adventure.s5-map-view .s5-flyer{position:absolute;display:none;aspect-ratio:1;pointer-events:none;z-index:2;filter:drop-shadow(0 8px 8px #0d3b5a40)}
+.s5-adventure.s5-map-view .s5-flyer.on{display:block}
+.s5-adventure.s5-map-view .s5-flyer span{display:block;width:100%;height:100%;background:url(assets/heritage/shams-wings.webp) 0 0/300% 100% no-repeat;animation:s5-flap .3s steps(1) infinite}
+
+@keyframes s5-rise{0%{opacity:0;transform:scale(.9) translateY(3%);filter:brightness(1.35) saturate(.7)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+@keyframes s5-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes s5-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes s5-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes s5-glow{0%,100%{opacity:.2}50%{opacity:.75}}
+@keyframes s5-twinkle{0%,70%,100%{opacity:0;transform:scale(.4) rotate(0)}80%{opacity:1;transform:scale(1) rotate(30deg)}}
+@keyframes s5-ring{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.18)}}
+@keyframes s5-flap{0%{background-position:0 0}33%{background-position:50% 0}66%{background-position:100% 0}}
+
+/* the list of places: read by screen readers on every screen, shown under the picture on narrow screens */
+.s5-adventure.s5-map-view .s5-legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;list-style:none}
+@media (max-width:760px){
+ .s5-adventure.s5-map-view{grid-template-columns:minmax(0,1fr)}
+ .s5-adventure.s5-map-view .s5-mapfig{order:-1}
+ .s5-adventure.s5-map-view .s5-mark{padding:0;border-width:2px;font-size:calc(.62rem + 1.2cqi)}
+ .s5-adventure.s5-map-view .s5-mark-name,.s5-adventure.s5-map-view .s5-mark-state{display:none}
+ .s5-adventure.s5-map-view .s5-mark b{width:2em;height:2em}
+ .s5-adventure.s5-map-view .s5-mark.open b{background:#fff}
+ .s5-adventure.s5-map-view .s5-legend{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:grid;gap:5px;margin:10px 0 0}
+ .s5-adventure.s5-map-view .s5-kicker{font-size:.92rem;padding:6px 14px}
+ .s5-adventure.s5-map-view h2{font-size:1.75rem}
+ .s5-adventure.s5-map-view .s5-legend li{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:16px;background:#fff;border:1px solid #efd592}
+ .s5-adventure.s5-map-view .s5-legend li>b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b8,#f1bd3b 75%);color:#13294b}
+ .s5-adventure.s5-map-view .s5-legend li>span{flex:1;min-width:0}
+ .s5-adventure.s5-map-view .s5-legend small{display:block;color:#4b5b6b}
+ .s5-adventure.s5-map-view .s5-legend em{flex:none;font-style:normal;font-weight:700;font-size:.92rem;color:#4b5b6b;max-width:9.5em;text-align:end}
+ .s5-adventure.s5-map-view .s5-legend em i{font-style:normal}
+ .s5-adventure.s5-map-view .s5-legend li.open{border:2px solid #1a78e0}
+ .s5-adventure.s5-map-view .s5-legend li.open em{color:#0b56b8}
+ .s5-adventure.s5-map-view .s5-legend li.lit em{color:#1f6b38}
+}
+@media (prefers-reduced-motion:reduce){.s5-adventure.s5-map-view *,.s5-adventure.s5-map-view *::after{animation:none!important;transition:none!important}}
+.s5-adventure.s5-map-view .s5-stage.s5-still *{animation:none!important}
+.s5-adventure.s5-map-view .s5-stage.s5-still::after{display:none}
