@@ -49,18 +49,18 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 
 /* ---------- شاشة الدخول: خريطة المغامرة ---------- */
 /* Panel on the right, picture on the left at about two thirds (RTL grid: the first column is the right one). */
-.s5-adventure.s5-map-view{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,2fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.s5-adventure.s5-map-view,.s5-adventure.s5-task-view{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,2fr);gap:clamp(16px,2.4vw,30px);align-items:start}
 /* The same presentation as the home screen: words straight on the page, no card, no frame. */
-.s5-adventure.s5-map-view .s5-panel{min-width:0;padding:clamp(8px,1.6vw,20px) 4px}
-.s5-adventure.s5-map-view .s5-kicker-row{margin:0 0 6px}
-.s5-adventure.s5-map-view .s5-kicker{font-size:1.05rem}
-.s5-adventure.s5-map-view .s5-sep{display:inline-block;margin:0 .55em;font-family:system-ui,sans-serif;font-weight:900;color:#c9962a}
-.s5-adventure.s5-map-view h2{margin:16px 0 12px;font:clamp(1.8rem,2.8vw,2.7rem)/1.65 Kufi;color:var(--v-ink,#13294b)}
-.s5-adventure.s5-map-view .s5-welcome{margin:12px 0 16px;padding:12px 18px;border:1px solid var(--v-edge,#e4d8c5);border-radius:24px;background:var(--v-soft,#fff7e6);font-size:1.3rem;line-height:2}
+.s5-adventure.s5-map-view .s5-panel,.s5-adventure.s5-task-view .s5-panel{min-width:0;padding:clamp(8px,1.6vw,20px) 4px}
+.s5-adventure.s5-map-view .s5-kicker-row,.s5-adventure.s5-task-view .s5-kicker-row{margin:0 0 6px}
+.s5-adventure.s5-map-view .s5-kicker,.s5-adventure.s5-task-view .s5-kicker{font-size:1.05rem}
+.s5-adventure.s5-map-view .s5-sep,.s5-adventure.s5-task-view .s5-sep{display:inline-block;margin:0 .55em;font-family:system-ui,sans-serif;font-weight:900;color:#c9962a}
+.s5-adventure.s5-map-view h2,.s5-adventure.s5-task-view h2{margin:16px 0 12px;font:clamp(1.8rem,2.8vw,2.7rem)/1.65 Kufi;color:var(--v-ink,#13294b)}
+.s5-adventure.s5-map-view .s5-welcome,.s5-adventure.s5-task-view .s5-welcome{margin:12px 0 16px;padding:12px 18px;border:1px solid var(--v-edge,#e4d8c5);border-radius:24px;background:var(--v-soft,#fff7e6);font-size:1.3rem;line-height:2}
 .s5-adventure.s5-map-view .s5-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 4px;font-weight:700;color:var(--v-ink,#13294b)}
-.s5-adventure.s5-map-view .s5-cta{margin-block:18px 8px}
-.s5-adventure.s5-map-view .s5-backrow{margin:6px 0 0}
-.s5-adventure.s5-map-view .s5-back{display:inline-block;padding:8px 4px;font-weight:700}
+.s5-adventure.s5-map-view .s5-cta,.s5-adventure.s5-task-view .s5-cta{margin-block:18px 8px}
+.s5-adventure.s5-map-view .s5-backrow,.s5-adventure.s5-task-view .s5-backrow{margin:6px 0 0}
+.s5-adventure.s5-map-view .s5-back,.s5-adventure.s5-task-view .s5-back{display:inline-block;padding:8px 4px;font-weight:700}
 .s5-adventure.s5-map-view .s5-stage{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1402/1122}
 /* the picture melts into the page grid at its edges, as the home planet does */
 .s5-adventure.s5-map-view .s5-mapimg{-webkit-mask-image:linear-gradient(to right,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 5%,#000 91%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 5%,#000 91%,#0000);mask-composite:intersect}
@@ -123,15 +123,16 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 /* the list of places: read by screen readers on every screen, shown under the picture on narrow screens */
 .s5-adventure.s5-map-view .s5-legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;list-style:none}
 @media (max-width:760px){
- .s5-adventure.s5-map-view{grid-template-columns:minmax(0,1fr)}
- .s5-adventure.s5-map-view .s5-mapfig{order:-1}
+ .s5-adventure.s5-map-view,.s5-adventure.s5-task-view{grid-template-columns:minmax(0,1fr)}
+ .s5-adventure.s5-map-view .s5-mapfig,.s5-adventure.s5-task-view .s5-scenefig{order:-1}
+ .s5-adventure.s5-task-view h2{font-size:1.75rem}
  .s5-adventure.s5-map-view .s5-mark{padding:0;border-width:2px;font-size:calc(.62rem + 1.2cqi)}
  .s5-adventure.s5-map-view .s5-mark-name,.s5-adventure.s5-map-view .s5-mark-state{display:none}
  .s5-adventure.s5-map-view .s5-mark b{width:2em;height:2em}
  .s5-adventure.s5-map-view .s5-mark.open b{background:#fff}
  .s5-adventure.s5-map-view .s5-legend{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:grid;gap:5px;margin:10px 0 0}
- .s5-adventure.s5-map-view .s5-kicker{font-size:.92rem;padding:6px 14px}
- .s5-adventure.s5-map-view h2{font-size:1.75rem}
+ .s5-adventure.s5-map-view .s5-kicker,.s5-adventure.s5-task-view .s5-kicker{font-size:.92rem;padding:6px 14px}
+ .s5-adventure.s5-map-view h2,.s5-adventure.s5-task-view h2{font-size:1.75rem}
  .s5-adventure.s5-map-view .s5-legend li{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:16px;background:#fff;border:1px solid #efd592}
  .s5-adventure.s5-map-view .s5-legend li>b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b8,#f1bd3b 75%);color:#13294b}
  .s5-adventure.s5-map-view .s5-legend li>span{flex:1;min-width:0}
@@ -145,3 +146,54 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 @media (prefers-reduced-motion:reduce){.s5-adventure.s5-map-view *,.s5-adventure.s5-map-view *::after{animation:none!important;transition:none!important}}
 .s5-adventure.s5-map-view .s5-stage.s5-still *{animation:none!important}
 .s5-adventure.s5-map-view .s5-stage.s5-still::after{display:none}
+
+/* ---------- مهمة «أصل الطريق» ---------- */
+.s5-adventure.s5-task-view .s5-feedback{min-height:0;margin:0 0 10px;padding:0;font-size:1.2rem;line-height:2}
+.s5-adventure.s5-task-view .s5-feedback.ok{padding:10px 16px;border-radius:20px;background:#eaf7ee;border:1px solid #8fcea4;color:#1f5a33}
+.s5-adventure.s5-task-view .s5-feedback.warn{padding:10px 16px;border-radius:20px;background:#fff5dc;border:1px solid #efcf74;color:#5a4410}
+.s5-adventure.s5-task-view .s5-hint{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px;padding:10px 14px;border-radius:20px;background:#f3f9ff;border:1px solid #bcd9f3}
+.s5-adventure.s5-task-view .s5-hint[hidden]{display:none}
+.s5-adventure.s5-task-view .s5-hint strong{display:block;font:1rem/1.6 Kufi;color:#13294b}
+.s5-adventure.s5-task-view .s5-hint p{margin:2px 0 0;font-size:1.12rem;line-height:1.95}
+.s5-adventure.s5-task-view .s5-hint img,.s5-adventure.s5-task-view .s5-hint .story-speaker-portrait{flex:none;width:56px;height:56px}
+.s5-adventure.s5-task-view .s5-cta{margin-block:12px 6px}
+.s5-adventure.s5-task-view .s5-next{margin:4px 0 8px;font-weight:700;color:#4b5b6b}
+
+/* the scene: the approved picture whole, with a thin interactive layer on it */
+.s5-adventure.s5-task-view .s5-scenefig{margin:0;min-width:0}
+.s5-adventure.s5-task-view .s5-road{position:relative;aspect-ratio:1536/1024;border-radius:24px;overflow:hidden;container-type:inline-size;background:#e9dcc4}
+.s5-adventure.s5-task-view .s5-roadimg{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.s5-adventure.s5-task-view .s5-roadsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.s5-adventure.s5-task-view .s5-seg2{stroke:#0b56b8;stroke-width:12;stroke-linecap:round}
+.s5-adventure.s5-task-view .s5-draft2{stroke:#0b56b8;stroke-width:10;stroke-linecap:round;stroke-dasharray:22 16;opacity:.85}
+/* the points: real buttons, at least 44 px to touch */
+.s5-adventure.s5-task-view .s5-pt2{position:absolute;transform:translate(-50%,-50%);width:max(44px,4.2cqi);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:none;z-index:2}
+/* the visible dot is smaller than the 44 px touch area, so the segment between the points stays visible on a phone */
+.s5-adventure.s5-task-view .s5-pt2::before{content:"";position:absolute;left:50%;top:50%;width:max(22px,3.2cqi);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:max(3px,.4cqi) solid #fff;background:radial-gradient(circle at 40% 35%,#ffd45c,#e39a00 70%);box-shadow:0 3px 8px #0d3b5a55;box-sizing:border-box}
+.s5-adventure.s5-task-view .s5-pt2 span{position:absolute;left:50%;bottom:calc(50% + max(14px,1.9cqi));transform:translateX(-50%);min-width:1.8em;padding:0 .35em;border-radius:10px;background:#fff;box-shadow:0 2px 6px #0d3b5a33;font:700 calc(.78rem + .55cqi)/1.5 Kufi;color:#13294b}
+.s5-adventure.s5-task-view .s5-pt2.picked::before{box-shadow:0 0 0 max(4px,.45cqi) #1a78e0,0 3px 8px #0d3b5a55}
+.s5-adventure.s5-task-view .s5-pt2:focus-visible{outline:4px solid #13294b;outline-offset:4px}
+
+/* task 1 v3: the focused scene, one instruction, a short row of buttons */
+.s5-adventure.s5-task-view{grid-template-columns:minmax(320px,1fr) minmax(0,2.2fr)}
+.s5-adventure.s5-task-view h2{margin:10px 0 8px}
+.s5-adventure.s5-task-view .s5-welcome{margin:8px 0 12px}
+.s5-adventure.s5-task-view .s5-cta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;margin-block:10px 4px}
+.s5-adventure.s5-task-view .s5-cta .button{width:auto;margin:0;min-height:48px;padding:10px 18px;font-size:1.02rem}
+.s5-adventure.s5-task-view .s5-feedback.ok::before,.s5-adventure.s5-task-view .s5-feedback.warn::before{float:right;margin-inline-end:.3em}
+.s5-adventure.s5-task-view .s5-cta .button[hidden]{display:none}
+.s5-adventure.s5-task-view .s5-feedback p{margin:0}
+.s5-adventure.s5-task-view .s5-feedback .s5-name{margin-top:4px;font-weight:400;font-size:1.08rem}
+.s5-adventure.s5-task-view .s5-feedback .s5-name[hidden]{display:none}
+.s5-adventure.s5-task-view .s5-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.s5-adventure.s5-task-view .s5-road{background:none}
+.s5-adventure.s5-task-view .s5-road:not(.s5-built) .s5-stone{display:none}
+.s5-adventure.s5-task-view .s5-wshadow{fill:#083d57;opacity:.3;filter:blur(7px)}
+.s5-adventure.s5-task-view .s5-pt2.picked::after{content:"";position:absolute;left:50%;top:50%;width:max(34px,4.6cqi);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:max(3px,.38cqi) dashed #13294b}
+@media (max-width:760px){
+ .s5-adventure.s5-task-view{grid-template-columns:minmax(0,1fr);gap:10px}
+ .s5-adventure.s5-task-view .s5-scenefig{order:-1}
+ .s5-adventure.s5-task-view .s5-road{border-radius:16px}
+ .s5-adventure.s5-task-view h2{margin:4px 0 6px}
+ .s5-adventure.s5-task-view .s5-cta .button{flex:1 1 auto}
+}
