@@ -353,18 +353,41 @@ function stageRoad(host,s){
  const toScene=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*SW,y:(e.clientY-r.top)/r.height*SH}};
  const hitR=()=>{const r=svg.getBoundingClientRect();return Math.max(44,26*SW/Math.max(1,r.width))};// at least about 26 screen pixels
  const over=p=>['A','B'].find(k=>dist(p,P()[k])<=hitR())||null;
- function place(){const q=P();for(const k of ['A','B']){btn[k].style.left=q[k].x/SW*100+'%';btn[k].style.top=q[k].y/SH*100+'%'}draw()}
- function draw(){const q=P();lines.replaceChildren();bridge.replaceChildren();
-  if(s.done){const y=q.A.y+4,x1=Math.min(q.A.x,q.B.x),x2=Math.max(q.A.x,q.B.x),h=66,w=x2-x1;
-   const g=el('g',{class:'s5-bridge'});g.append(el('rect',{x:x1,y:y-h/2,width:w,height:h,rx:6,class:'s5-slab'}));
-   for(let j=1;j<5;j++)g.append(el('line',{x1:x1+w*j/5,y1:y-h/2+4,x2:x1+w*j/5,y2:y+h/2-4,class:'s5-joint'}));
-   g.append(el('rect',{x:x1,y:y+h/2-12,width:w,height:14,rx:4,class:'s5-slab-edge'}));bridge.append(g);
-   lines.append(el('line',{x1:q.A.x,y1:q.A.y,x2:q.B.x,y2:q.B.y,class:'s5-seg2'}))}
+ function place(){bridge.replaceChildren();const q=P();for(const k of ['A','B']){btn[k].style.left=q[k].x/SW*100+'%';btn[k].style.top=q[k].y/SH*100+'%'}draw()}
+ // The bridge: a row of stone blocks in the look and colours of the rim stones in the picture (light top, darker face,
+ // the picture's own stone grain on them). Before: broken ends on both rims and a fallen stone in the water.
+ // After: the missing blocks drop into place one after another.
+ let uid=0;
+ function bridgeDefs(){const id='s5b'+(++uid)+Math.random().toString(36).slice(2,6),d=el('defs',{});
+  const grad=(gid,stops)=>{const g=el('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});stops.forEach(([o,c])=>g.append(el('stop',{offset:o,'stop-color':c})));return g};
+  d.append(grad(id+'t',[[0,'#f8ead0'],[.55,'#ead3ab'],[1,'#d8bb8e']]),grad(id+'f',[[0,'#caa57a'],[1,'#9d7b55']]));
+  const pat=el('pattern',{id:id+'p',patternUnits:'userSpaceOnUse',x:0,y:0,width:160,height:90});
+  pat.append(el('image',{href:SCENE[companion()||'boy'].src,x:-1040,y:-760,width:SW,height:SH,preserveAspectRatio:'none'}));d.append(pat);
+  return {d,top:'url(#'+id+'t)',face:'url(#'+id+'f)',grain:'url(#'+id+'p)'}}
+ function block(x,w,t,m,b,F,jag){const g=el('g',{class:'s5-block'}),pts=a=>a.map(p=>p.join(',')).join(' ');
+  // jag: a broken side ('l' or 'r') drawn with a rough edge
+  const top=jag==='r'?[[x,t],[x+w*.7,t],[x+w*.82,t+10],[x+w*.66,t+22],[x+w*.78,m],[x,m]]:jag==='l'?[[x+w,t],[x+w*.3,t],[x+w*.18,t+12],[x+w*.34,t+24],[x+w*.22,m],[x+w,m]]:null;
+  const face=jag==='r'?[[x,m],[x+w*.78,m],[x+w*.7,b-10],[x,b]]:jag==='l'?[[x+w,m],[x+w*.22,m],[x+w*.3,b-8],[x+w,b]]:null;
+  if(face){g.append(el('polygon',{points:pts(face),fill:F.face}),el('polygon',{points:pts(face),fill:F.grain,class:'s5-grain'}))}
+  else g.append(el('rect',{x,y:m-6,width:w,height:b-m+6,rx:7,fill:F.face}),el('rect',{x,y:m-6,width:w,height:b-m+6,rx:7,fill:F.grain,class:'s5-grain'}));
+  if(top){g.append(el('polygon',{points:pts(top),fill:F.top}),el('polygon',{points:pts(top),fill:F.grain,class:'s5-grain'}))}
+  else g.append(el('rect',{x,y:t,width:w,height:m-t,rx:9,fill:F.top}),el('rect',{x,y:t,width:w,height:m-t,rx:9,fill:F.grain,class:'s5-grain'}),el('line',{x1:x+8,y1:t+3,x2:x+w-8,y2:t+3,class:'s5-rim'}));
+  return g}
+ function buildBridge(){bridge.replaceChildren();const q=P(),F=bridgeDefs(),xl=Math.min(q.A.x,q.B.x)-10,xr=Math.max(q.A.x,q.B.x)+10,t=q.A.y-6,m=q.A.y+14,b=q.A.y+54,n=6,w=(xr-xl)/n;
+  bridge.append(F.d,el('rect',{x:xl+8,y:b-4,width:xr-xl-16,height:18,rx:9,class:'s5-wshadow'}));
+  const X=i=>xl+i*w;
+  // the fallen stone, half in the water, before the repair
+  const fallen=el('g',{class:'s5-fallen',transform:'rotate(-14 '+(X(3))+' '+(b+34)+')'});fallen.append(block(X(2.6),w*.9,b+14,b+36,b+58,F));fallen.append(el('rect',{x:X(2.4),y:b+44,width:w*1.4,height:40,class:'s5-waterline'}));bridge.append(fallen);
+  const mortar=el('rect',{x:xl+2,y:t+6,width:xr-xl-4,height:b-t-8,rx:6,class:'s5-mortar s5-stone'});mortar.style.setProperty('--d','.22s');bridge.append(mortar);
+  [1,2,3,4].forEach((i,j)=>{const g=block(X(i)+2,w-4,t,m,b,F);g.classList.add('s5-stone');g.style.setProperty('--d',(j*0.11)+'s');bridge.append(g)});
+  const br1=block(X(1)+2,w-4,t,m,b,F,'r'),br2=block(X(4.55)+2,w*.45-4,t,m,b,F,'l');br1.classList.add('s5-broken');br2.classList.add('s5-broken');
+  bridge.append(block(X(0),w-2,t,m,b,F),block(X(5)+2,w-2,t,m,b,F),br1,br2)}
+ function draw(){const q=P();lines.replaceChildren();if(!bridge.firstChild)buildBridge();host.classList.toggle('s5-built',!!s.done);
+  if(s.done)lines.append(el('line',{x1:q.A.x,y1:q.A.y,x2:q.B.x,y2:q.B.y,class:'s5-seg2'}));
   else if(drag?.moved){const a=q[drag.from];lines.append(el('line',{x1:a.x,y1:a.y,x2:drag.at.x,y2:drag.at.y,class:'s5-draft2'}))}
   for(const k of ['A','B']){btn[k].setAttribute('aria-pressed',String(picked===k&&!s.done));btn[k].classList.toggle('picked',picked===k&&!s.done);btn[k].disabled=false}}
  function keep(){s.draft=picked?{from:picked,to:null,end:null}:null;persist()}
- function connect(){picked=null;drag=null;s.draft=null;draw();host.classList.add('s5-built');solve();draw();
-  const g=bridge.querySelector('.s5-bridge');if(g&&!reduced()){g.classList.add('s5-grow');const q=P();g.style.transformOrigin=(Math.min(q.A.x,q.B.x))+'px '+q.A.y+'px'}}
+ function connect(){picked=null;drag=null;s.draft=null;if(!reduced())host.classList.add('s5-building');solve();draw();setTimeout(()=>host.classList.remove('s5-building'),900)}
  // Tap or keyboard: the first point is picked, the other one connects. The same point again does not count.
  function choose(k){if(s.done){feedback('s1-done','ok');return}
   if(!picked){picked=k;feedback('','');keep();draw();return}
