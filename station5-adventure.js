@@ -34,13 +34,12 @@ const T={
  's2-done':'أَحْسَنْتَ! تَغَيَّرَ اتِّجَاهُ الشُّعَاعِ، وَبَقِيَتْ نُقْطَةُ بِدَايَتِهِ ثَابِتَةً.',
  's2-retry':'الضَّوْءُ لَا يَمُرُّ بِالْفَانُوسِ بَعْدُ. غَيِّرِ اتِّجَاهَهُ قَلِيلًا.',
  's2-name':'لِلشُّعَاعِ نُقْطَةُ بِدَايَةٍ وَاحِدَةٌ، وَيَمْتَدُّ فِي اتِّجَاهٍ وَاحِدٍ. الْفَانُوسُ لَيْسَ نِهَايَةَ الشُّعَاعِ.',
- 's3-task':'أكمل الامتداد في الاتجاه الآخر.',
- 's3-how':'اسحب الطرف عند أ نحو حافة المشهد، أو استعمل زرّ المدّ.',
- 's3-hint':'المستقيم يمتدّ في الاتجاهين، وليس له نقطتا طرف.',
- 's3-done':'أحسنت! المستقيم يمتدّ في الاتجاهين، وليس له نقطتا طرف.',
- 's3-empty':'ابدأ من النقطة أ، وامدد الخط في الاتجاه الآخر.',
- 's3-short':'توقّف الامتداد قبل حافة المشهد. المستقيم لا ينتهي عند نقطة.',
- 'place-done':'أحسنت! أصلحت الطريق وأضأت الفوانيس. أضاء طريق البلدة القديمة.',
+ 's3-task':'أَكْمِلِ الِامْتِدَادَ فِي الِاتِّجَاهِ الْآخَرِ.',
+ 's3-hint1':'اُنْظُرْ إِلَى اتِّجَاهَيِ الِامْتِدَادِ.',
+ 's3-hint2':'هَلْ يَمْتَدُّ الشَّكْلُ فِي جِهَةٍ وَاحِدَةٍ أَمْ فِي جِهَتَيْنِ؟',
+ 's3-done':'أَحْسَنْتَ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.',
+ 's3-retry':'مَا زَالَ الِامْتِدَادُ نَاقِصًا فِي إِحْدَى الْجِهَتَيْنِ.',
+ 's3-name':'النُّقْطَتَانِ أَلِف وَبَاء تَقَعَانِ عَلَى الْمُسْتَقِيمِ، وَلَيْسَتَا طَرَفَيْهِ.',
  'saved-bad':'تعذّر قراءة تقدّم المغامرة المحفوظ، فبدأنا من جديد.',
  'save-off':'لا يمكن حفظ التقدّم على هذا الجهاز الآن، ويمكنك متابعة اللعب.'};
 // Feminine address for the explorer girl (from Segment-Texts.json).
@@ -53,9 +52,12 @@ const TF={'s1-task':'صِلِي بَيْنَ النُّقْطَتَيْنِ لِ
  's2-hint1':'رَاقِبِي نُقْطَةَ الْبِدَايَةِ أَثْنَاءَ تَحْرِيكِ الضَّوْءِ.',
  's2-hint2':'غَيِّرِي اتِّجَاهَ الضَّوْءِ حَتَّى يَمُرَّ بِالْفَانُوسِ.',
  's2-done':'أَحْسَنْتِ! تَغَيَّرَ اتِّجَاهُ الشُّعَاعِ، وَبَقِيَتْ نُقْطَةُ بِدَايَتِهِ ثَابِتَةً.',
- 's2-retry':'الضَّوْءُ لَا يَمُرُّ بِالْفَانُوسِ بَعْدُ. غَيِّرِي اتِّجَاهَهُ قَلِيلًا.'};
+ 's2-retry':'الضَّوْءُ لَا يَمُرُّ بِالْفَانُوسِ بَعْدُ. غَيِّرِي اتِّجَاهَهُ قَلِيلًا.',
+ 's3-task':'أَكْمِلِي الِامْتِدَادَ فِي الِاتِّجَاهِ الْآخَرِ.',
+ 's3-hint1':'اُنْظُرِي إِلَى اتِّجَاهَيِ الِامْتِدَادِ.',
+ 's3-done':'أَحْسَنْتِ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.'};
 const say=k=>(companion()==='girl'&&TF[k])||T[k];
-const STAGES=[{id:'segment',tab:'أصِل الطريق',title:'أَصِلُ الطَّرِيقَ',ready:true},{id:'ray',tab:'أضيء المصباح',title:'أُضِيءُ الْمِصْبَاحَ',ready:true},{id:'line',tab:'أكمل الامتداد',title:'المستقيم',ready:false}];
+const STAGES=[{id:'segment',tab:'أصِل الطريق',title:'أَصِلُ الطَّرِيقَ',ready:true},{id:'ray',tab:'أضيء المصباح',title:'أُضِيءُ الْمِصْبَاحَ',ready:true},{id:'line',tab:'أكمل الامتداد',title:'أُكْمِلُ الِامْتِدَادَ',ready:true}];
 
 /* ---------- الهندسة: إحداثيات المشهد (viewBox 1000×560) ---------- */
 const W=1000,H=560,PAD=18;
@@ -113,11 +115,11 @@ window.S5Store={read,blank,KEY};
 // The recordings are not made yet: each key below is listed in STATION-5-ADVENTURE.md. Until a key is in core-audio.js nothing plays.
 const AUDIO={'map-welcome':'s5-map-welcome-teacher','s1-task':'s5-road-segment-instruction','s1-hint1':'s5-road-segment-hint1','s1-hint2':'s5-road-segment-hint2','s1-done':'s5-road-segment-correct','s1-retry':'s5-road-segment-retry',
  's2-task':'s5-road-ray-instruction','s2-hint1':'s5-road-ray-hint1','s2-hint2':'s5-road-ray-hint2','s2-done':'s5-road-ray-correct','s2-retry':'s5-road-ray-retry','s2-name':'s5-road-ray-conclusion',
- 's3-task':'s5-old-s3-task-teacher','s3-hint':'s5-old-s3-hint-bird','s3-done':'s5-old-s3-done-teacher','s3-empty':'s5-old-s3-empty-teacher','s3-short':'s5-old-s3-short-teacher','place-done':'s5-old-place-done-teacher'};
+ 's3-task':'s5-road-line-instruction','s3-hint1':'s5-road-line-hint1','s3-hint2':'s5-road-line-hint2','s3-done':'s5-road-line-correct','s3-retry':'s5-road-line-retry','s3-name':'s5-road-line-conclusion'};
 window.S5Audio=AUDIO;window.S5Texts={T,STAGES,PLACES,GATE};
 const core=()=>window.MadarCoreAudio;
 // The task recordings come in the learner's form of address: <key>-boy / <key>-girl.
-const GENDERED=new Set(['s1-task','s1-hint1','s1-hint2','s1-done','s1-retry','s2-task','s2-hint1','s2-hint2','s2-done','s2-retry']);// s2-name is one shared recording
+const GENDERED=new Set(['s1-task','s1-hint1','s1-hint2','s1-done','s1-retry','s2-task','s2-hint1','s2-hint2','s2-done','s2-retry','s3-task','s3-hint1','s3-done']);// s2-name, s3-hint2, s3-retry, s3-name are shared// s2-name is one shared recording
 const clip=k=>AUDIO[k]&&(GENDERED.has(k)?AUDIO[k]+'-'+(companion()==='girl'?'girl':'boy'):AUDIO[k]);
 const recorded=k=>!!(clip(k)&&core()?.has?.(clip(k)));
 const soundOn=()=>preferences.sound!==false;
@@ -286,7 +288,13 @@ const RAYSCENE={girl:{src:'assets/adventure/ray-scene-girl.webp',alt:'ساحة �
  boy:{src:'assets/adventure/ray-scene-boy.webp',alt:'ساحة ترابية واسعة: على اليسار مصباح نحاسي ثابت فوق قاعدة حجرية، وعند عدسته النقطة أ، وعلى اليمين فانوس معلّق على عمود. المعلّمة والطفل المستكشف وشمس صغار في الخلفية تحت شجرة زيتون.'}};
 // The lens centre and the lantern glass, checked on each picture (they differ only in the companion).
 const RAY={girl:{...G.s2},boy:{...G.s2}};
-const sceneOf=i=>i===1?RAYSCENE:SCENE;
+const LINESCENE={girl:{src:'assets/adventure/line-scene-girl.webp',alt:'طريق مستقيم في سهل عشبي: نصفه الأيمن مرصوف بالحجارة ويخرج من يمين المشهد، ونصفه الأيسر ممر ترابي على الاستقامة نفسها. على الطريق خط فيه النقطتان أ و ب وسهم نحو اليمين. المعلّمة والطفلة المستكشفة وشمس صغار في الخلفية تحت شجرة زيتون.'},
+ boy:{src:'assets/adventure/line-scene-boy.webp',alt:'طريق مستقيم في سهل عشبي: نصفه الأيمن مرصوف بالحجارة ويخرج من يمين المشهد، ونصفه الأيسر ممر ترابي على الاستقامة نفسها. على الطريق خط فيه النقطتان أ و ب وسهم نحو اليمين. المعلّمة والطفل المستكشف وشمس صغار في الخلفية تحت شجرة زيتون.'}};
+// The road in each picture (1536×1024): its axis, top and bottom edges, where the paving stops, and the drawing's ends.
+// from: the left end of the drawn part (the handle); goal: where the extension mark is; right: the right arrow tip.
+const LINEROW={y:695,top:628,bot:763,paveX:768,from:780,goal:70,right:1490,A:1280,B:960};
+const LINE={girl:{...LINEROW},boy:{...LINEROW}};
+const sceneOf=i=>i===1?RAYSCENE:i===2?LINESCENE:SCENE;
 const SW=1536,SH=1024;
 let live=null,fbKey='';// the interaction of the task on screen, and the feedback shown
 function drawPlace(focus=false){
@@ -304,13 +312,13 @@ function drawPlace(focus=false){
   '<p class="s5-next" data-s5-next hidden></p>'+
   '<p class="s5-sr" data-s5-picked aria-live="polite"></p>'+
  '</section>'+
- '<figure class="s5-scenefig"><div class="s5-road" data-s5-road><img class="s5-roadimg" data-s5-roadimg data-want="'+c+'" src="'+sceneOf(i)[c].src+'" alt="'+sceneOf(i)[c].alt+'" width="1536" height="1024" decoding="async"></div>'+(i===1?'<div class="s5-aim" data-s5-aim><button type="button" class="button secondary" data-s5-turn="-1" aria-label="حرّك الضوء إلى الأسفل">أسفل ▼</button><input type="range" dir="rtl" min="0" max="64" step="1" data-s5-range aria-label="اتجاه الضوء"><button type="button" class="button secondary" data-s5-turn="1" aria-label="حرّك الضوء إلى الأعلى">أعلى ▲</button></div>':'')+'</figure>'+
+ '<figure class="s5-scenefig"><div class="s5-road" data-s5-road><img class="s5-roadimg" data-s5-roadimg data-want="'+c+'" src="'+sceneOf(i)[c].src+'" alt="'+sceneOf(i)[c].alt+'" width="1536" height="1024" decoding="async"></div>'+(i===2?'<div class="s5-aim" data-s5-aim><button type="button" class="button secondary" data-s5-extend>أَمُدُّ إلى اليسار ◀</button></div>':'')+(i===1?'<div class="s5-aim" data-s5-aim><button type="button" class="button secondary" data-s5-turn="-1" aria-label="حرّك الضوء إلى الأسفل">أسفل ▼</button><input type="range" dir="rtl" min="0" max="64" step="1" data-s5-range aria-label="اتجاه الضوء"><button type="button" class="button secondary" data-s5-turn="1" aria-label="حرّك الضوء إلى الأعلى">أعلى ▲</button></div>':'')+'</figure>'+
  '</article>';
  $('[data-s5-map]').onclick=()=>{live?.stop?.();drawMap()};
  $('[data-s5-retry]').onclick=retry;$('[data-s5-hint-btn]').onclick=hint;
  const pv=$('[data-s5-prev]');if(pv)pv.onclick=()=>goStage(i-1);
  fbKey='';showHints(s);warmScene();
- live=i===1?stageLamp($('[data-s5-road]'),s,$('[data-s5-aim]')):stageRoad($('[data-s5-road]'),s);
+ live=i===2?stageExtend($('[data-s5-road]'),s,$('[data-s5-aim]')):i===1?stageLamp($('[data-s5-road]'),s,$('[data-s5-aim]')):stageRoad($('[data-s5-road]'),s);
  if(s.done)solvedView(false);
  if(note){feedbackText(note);note=''}
  watchCompanion();
@@ -319,7 +327,7 @@ function drawPlace(focus=false){
 }
 function goStage(j){live?.stop?.();stopVoice();const o=state.places.oldTown;o.current=j;persist();drawPlace(true)}
 // Both scene pictures are fetched once, so a companion switch shows the other one without a blank frame.
-const preScene={};function warmScene(){for(const S of [SCENE,RAYSCENE])for(const c of ['girl','boy'])if(!preScene[S[c].src]){const im=new Image();im.decoding='async';im.src=S[c].src;preScene[S[c].src]=im}}
+const preScene={};function warmScene(){for(const S of [SCENE,RAYSCENE,LINESCENE])for(const c of ['girl','boy'])if(!preScene[S[c].src]){const im=new Image();im.decoding='async';im.src=S[c].src;preScene[S[c].src]=im}}
 // Companion switch during the task: picture, points and address change in place; the drawing, hints and success stay, and nothing is spoken again.
 function syncPlace(){const c=companion(),img=$('[data-s5-roadimg]');if(!c||!img)return;const {s,k,i}=current(),SC=sceneOf(i);
  if(img.dataset.want!==c){img.dataset.want=c;const pre=new Image();pre.src=SC[c].src;(pre.decode?pre.decode().catch(()=>{}):Promise.resolve()).then(()=>{if(img.isConnected&&companion()===c){img.src=SC[c].src;img.alt=SC[c].alt}})}
@@ -340,6 +348,8 @@ function solvedView(fresh){const {i,k}=current();feedback(k+'-done','ok');const 
  const n=$('[data-s5-next]'),next=STAGES[i+1];if(next){n.hidden=false;
   if(readyStage(i+1)){n.innerHTML='<button type="button" class="button" data-s5-go>المهمة التالية: '+next.tab+'</button>';n.querySelector('[data-s5-go]').onclick=()=>goStage(i+1)}
   else n.textContent='المهمة التالية «'+next.tab+'» — قيد الإعداد.'}
+ else{const o=state.places.oldTown,d=o.stages.filter(x=>x.done).length;n.hidden=false;
+  n.innerHTML=(o.complete?'<strong>✓ أضاء طريق البلدة القديمة.</strong> ':'المهام المنجزة: '+ar(d)+' من ٣. ')+'<button type="button" class="button" data-s5-back>العودة إلى الخريطة</button>';n.querySelector('[data-s5-back]').onclick=()=>{live?.stop?.();drawMap()}}
  retryBtn();if(fresh&&i===0)(n.querySelector('[data-s5-go]')||$('[data-s5-map]'))?.focus({preventScroll:true})}
 // The success is saved the moment the two ends are joined, once, before any motion; the conclusion waits for the bridge.
 function solve(){const {o,s}=current();if(s.done)return false;
@@ -426,6 +436,61 @@ function stageRoad(host,s){
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',cancel);b.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)setTimeout(()=>cancel(e),0)});}
  place();
  return {place,shown:()=>shown,reset(){if(build)finish(false);shown=false;picked=null;drag=null;const n=mounted.querySelector('[data-s5-picked]');if(n)n.textContent='';draw();retryBtn()},stop(){drag=null;if(build){const b=build;build=null;clearTimeout(b.t);b.anims.forEach(a=>{try{a.cancel()}catch{}})}}};
+}
+
+// المرحلة ٣: أُكْمِلُ الِامْتِدَادَ — الخط مرسوم من وسط الطريق إلى سهم اليمين، والامتداد إلى اليسار ناقص.
+// يُسحب مقبض الإكمال (مَعيَن) على محور الطريق فقط حتى علامة الامتداد، أو يُضغط «أَمُدُّ إلى اليسار».
+// أ و ب على الخط وليستا طرفين، ولا تتحرّكان. الامتداد لا يُحفظ مسودةً؛ النجاح يُحفظ فور الإكمال.
+function stageExtend(host,s,ctrl){
+ const id='s5l'+Math.random().toString(36).slice(2,7),COLS=6;
+ host.insertAdjacentHTML('beforeend','<svg class="s5-roadsvg" viewBox="0 0 '+SW+' '+SH+'" aria-hidden="true" focusable="false"><defs><clipPath id="'+id+'"><rect data-s5-paveclip/></clipPath></defs>'+
+  '<g data-s5-pave></g><path data-s5-goal class="s5-goal"/><g data-s5-lines></g></svg>'+
+  ['A','B'].map(k=>'<span class="s5-lpt" data-s5-lpt="'+k+'" role="img" aria-label="النقطة '+NAME[k]+' على الخط"><span aria-hidden="true">'+NAME[k]+'</span></span>').join('')+
+  '<button type="button" class="s5-grip" data-s5-grip aria-label="مقبض إكمال الامتداد: اسحبه إلى اليسار، أو اضغط السهم الأيسر"></button>');
+ const q=k=>host.querySelector(k),svg=q('svg'),lines=q('[data-s5-lines]'),pave=q('[data-s5-pave]'),grip=q('[data-s5-grip]'),btn=ctrl.querySelector('[data-s5-extend]');
+ const L=()=>LINE[companion()||'boy'];
+ // ext: how far the drawing reaches past its left end, as a share of the way to the extension mark (0…1)
+ let shown=!!s.done,ext=shown?1:0,drag=null,build=null,tEnd=0;
+ const xAt=e=>{const l=L();return l.from-(l.from-l.goal)*e};
+ const pct=(x,y)=>({left:x/SW*100+'%',top:y/SH*100+'%'});
+ function arrow(tipX,dirX,y){const b=tipX-dirX*34;return el('polygon',{points:[[tipX,y],[b,y-20],[b,y+20]].map(p=>p.join(',')).join(' '),class:'s5-head2'})}
+ function buildPave(){pave.replaceChildren();svg.querySelectorAll('defs clipPath:not(#'+id+')').forEach(c=>c.remove());const l=L(),src=LINESCENE[companion()||'boy'].src,w=l.paveX/COLS;
+  const cr=q('[data-s5-paveclip]');cr.setAttribute('x',0);cr.setAttribute('y',l.top);cr.setAttribute('width',l.paveX+2);cr.setAttribute('height',l.bot-l.top);
+  for(let j=0;j<COLS;j++){const g=el('g',{class:'s5-stone'}),cc=el('clipPath',{id:id+'c'+j});cc.append(el('rect',{x:l.paveX-(j+1)*w-1,y:l.top-2,width:w+2,height:l.bot-l.top+4}));svg.querySelector('defs').append(cc);
+   // the picture's own paving, moved left by the width of the paved half, in neighbouring groups from the middle outwards
+   const inner=el('g',{'clip-path':'url(#'+id+'c'+j+')'}),img=el('g',{'clip-path':'url(#'+id+')'});img.append(el('image',{href:src,x:-l.paveX+2,y:0,width:SW,height:SH,preserveAspectRatio:'none'}));inner.append(img);g.append(inner);pave.append(g)}}
+ function draw(){const l=L(),y=l.y;lines.replaceChildren();if(!pave.firstChild)buildPave();host.classList.toggle('s5-built',shown);
+  const left=shown?l.goal:xAt(ext);
+  lines.append(el('line',{x1:left+(shown?34:0),y1:y,x2:l.right-34,y2:y,class:'s5-ray2'}),arrow(l.right,1,y));
+  // beyond each arrow tip a short dotted run says the line goes on past the picture
+  lines.append(el('line',{x1:l.right+14,y1:y,x2:SW,y2:y,class:'s5-beyond'}));
+  if(shown){lines.append(arrow(l.goal,-1,y),el('line',{x1:0,y1:y,x2:l.goal-14,y2:y,class:'s5-beyond'}))}
+  else if(ext>0)lines.append(el('line',{x1:l.from,y1:y,x2:left,y2:y,class:'s5-draft2'}));
+  const g=q('[data-s5-goal]'),gx=l.goal+20;g.setAttribute('d','M'+(gx-26)+' '+y+' L'+gx+' '+(y-26)+' L'+(gx+26)+' '+y+' L'+gx+' '+(y+26)+' Z');g.style.display=shown?'none':'';
+  for(const k of ['A','B'])Object.assign(q('[data-s5-lpt="'+k+'"]').style,pct(l[k],y));
+  Object.assign(grip.style,pct(left,y));grip.hidden=shown;btn.disabled=shown;btn.hidden=shown}
+ function complete(){if(shown||build)return;drag=null;ext=1;feedback('','');solve();shown=true;draw();
+  if(reduced()){solvedNow();return}
+  const cols=[...pave.querySelectorAll('.s5-stone')];host.classList.add('s5-building');
+  build={anims:cols.map((g,j)=>g.animate([{opacity:0},{opacity:1}],{duration:220,delay:j*130,easing:'ease-out',fill:'backwards'})),t:setTimeout(()=>finish(true),(COLS-1)*130+260)}}
+ function finish(speak){const b=build;if(!b)return;build=null;clearTimeout(b.t);b.anims.forEach(a=>{try{a.finish()}catch{}});host.classList.remove('s5-building');if(speak)solvedNow();else solvedView(false)}
+ // A short pull, or letting go far from the road, clears the draft; only a real short pull says «ما زال ناقصًا», once.
+ function letGo(off){const e=ext;ext=0;draw();if(off||e<.08)return;if(fbKey!=='s3-retry')miss()}
+ const toScene=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*SW,y:(e.clientY-r.top)/r.height*SH}};
+ grip.addEventListener('pointerdown',e=>{if(shown||build||e.button>0)return;e.preventDefault();drag={id:e.pointerId};try{grip.setPointerCapture(e.pointerId)}catch{}});
+ grip.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;e.preventDefault();const p=toScene(e),l=L();
+  ext=Math.max(0,Math.min(1,(l.from-p.x)/(l.from-l.goal)));drag.off=Math.abs(p.y-l.y)>200;draw()});// the draft stays on the axis
+ grip.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;const off=drag.off;drag=null;const l=L();
+  if(!off&&xAt(ext)<=l.goal+70)complete();else letGo(off)});
+ const cancel=e=>{if(drag?.id!==e.pointerId)return;drag=null;ext=0;draw()};
+ grip.addEventListener('pointercancel',cancel);grip.addEventListener('lostpointercapture',e=>setTimeout(()=>cancel(e),0));
+ grip.addEventListener('keydown',e=>{if(shown)return;if(e.key==='ArrowLeft'){e.preventDefault();ext=Math.min(1,ext+.25);draw();if(ext>=1)complete()}
+  else if(e.key==='ArrowRight'){e.preventDefault();ext=Math.max(0,ext-.25);draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();complete()}});
+ btn.onclick=complete;
+ draw();
+ return {place(){if(build)finish(false);pave.replaceChildren();draw()},shown:()=>shown,
+  reset(){if(build)finish(false);shown=false;ext=0;drag=null;draw();retryBtn()},
+  stop(){drag=null;if(build){const b=build;build=null;clearTimeout(b.t);b.anims.forEach(a=>{try{a.cancel()}catch{}})}}};
 }
 
 // المرحلة ٢: أُضِيءُ الْمِصْبَاحَ — الضوء يبدأ من عدسة المصباح (أ) الثابتة، ويدور حولها فقط.
