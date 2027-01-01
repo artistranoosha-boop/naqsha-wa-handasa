@@ -29,7 +29,7 @@ assert.equal(g.checkSegment({from:'A',to:'A'}),'same');assert.equal(g.checkSegme
 const {A,L,r}=g.G.s2,toL=Math.atan2(L.y-A.y,L.x-A.x);
 assert.equal(g.checkRay(toL),'done');assert.equal(g.checkRay(toL+Math.PI),'back','pointing away from the lantern');
 assert.equal(g.checkRay(toL+0.3),'miss');
-const end=g.exit(A,{x:Math.cos(toL),y:Math.sin(toL)});assert(Math.hypot(end.x-A.x,end.y-A.y)>Math.hypot(L.x-A.x,L.y-A.y)+r,'the ray continues beyond the lantern');
+const end=g.exit(A,{x:Math.cos(toL),y:Math.sin(toL)},g.G.s2.w,g.G.s2.h);assert(Math.hypot(end.x-A.x,end.y-A.y)>Math.hypot(L.x-A.x,L.y-A.y)+r,'the ray continues beyond the lantern');
 // ٣) المستقيم: يصل حافتي المشهد من الجهتين، فـأ و ب نقطتان داخله لا طرفان.
 const {near,far}=g.lineEnds(),A3=g.G.s3.A,B3=g.G.s3.B,full=Math.hypot(near.x-A3.x,near.y-A3.y);
 const onEdge=p=>Math.min(p.x-18,982-p.x,p.y-18,542-p.y)<1e-6;assert(onEdge(near)&&onEdge(far),'both ends on the scene edge');
