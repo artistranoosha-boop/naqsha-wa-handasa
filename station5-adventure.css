@@ -115,7 +115,7 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 @keyframes s5-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
 @keyframes s5-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes s5-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
-@keyframes s5-glow{0%,100%{opacity:.2}50%{opacity:.75}}
+@keyframes s5-glow{0%,100%{opacity:calc(.2 + var(--lit,0) * .1)}50%{opacity:calc(.75 + var(--lit,0) * .06)}}
 @keyframes s5-twinkle{0%,70%,100%{opacity:0;transform:scale(.4) rotate(0)}80%{opacity:1;transform:scale(1) rotate(30deg)}}
 @keyframes s5-ring{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.18)}}
 @keyframes s5-flap{0%{background-position:0 0}33%{background-position:50% 0}66%{background-position:100% 0}}
@@ -235,3 +235,56 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 /* the tatreez star: the sign of a lit place (in the task's last line, on the map mark and in the list) */
 .s5-adventure .s5-star{display:inline-block;width:1.15em;height:1.15em;margin-inline-end:.3em;vertical-align:-.2em;fill:#c8202f}
 .s5-adventure .s5-star .s5-star-heart{fill:#e0a526}
+
+/* ---------- the reward card: a piece of the heritage gate's key ---------- */
+.s5-adventure .s5-keyicon{display:inline-block;width:1.6em;height:.8em;vertical-align:-.05em;fill:currentColor}
+.s5-adventure.s5-task-view .s5-rewardrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.s5-adventure.s5-task-view .s5-rewardbtn .s5-keyicon{fill:#ffe08a}
+.s5-adventure.s5-reward-view{width:100%;max-width:880px;margin-inline:auto;padding:4px 0 24px;box-sizing:border-box;justify-self:center}
+.s5-adventure.s5-reward-view .s5-rcard{position:relative;text-align:center;padding:clamp(18px,3.4vw,34px);border-radius:32px;background:linear-gradient(#fffdf6,#fff8e6);border:2px solid #e2b74d;box-shadow:0 6px 0 #ecd296,0 18px 46px #23496918}
+.s5-adventure.s5-reward-view .s5-rbadge{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 22px;border-radius:999px;background:linear-gradient(#fff6d6,#ffecb0);border:1px solid #e0b956;font-weight:700;color:#7a5410;box-shadow:inset 0 1px 0 #fff}
+.s5-adventure.s5-reward-view .s5-rbadge span{color:#1f6b38}
+.s5-adventure.s5-reward-view h2{margin:14px 0 10px;font:700 clamp(1.6rem,4vw,2.2rem)/1.5 Kufi;color:var(--v-ink,#13294b)}
+.s5-adventure.s5-reward-view h2:focus{outline:none}
+.s5-adventure.s5-reward-view h2:focus-visible{outline:3px solid #2f7ad9;outline-offset:4px;border-radius:10px}
+.s5-adventure.s5-reward-view .s5-rmsg{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto 14px;padding:10px 16px;border-radius:20px;background:#eaf4ff;border:2px solid #cfe2f7;text-align:start}
+.s5-adventure.s5-reward-view .s5-rmsg p{margin:0;font-size:1.15rem;line-height:1.9}
+.s5-adventure.s5-reward-view .s5-rmsg img,.s5-adventure.s5-reward-view .s5-rmsg .story-speaker-portrait{flex:none;width:62px;height:62px}
+.s5-adventure.s5-reward-view .s5-rstage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,22px);margin:0 auto 14px;padding:14px clamp(10px,2.4vw,26px) 10px;border-radius:26px;background:#e8f4ff;background-image:linear-gradient(#99bde133 1px,transparent 1px),linear-gradient(90deg,#99bde133 1px,transparent 1px);background-size:24px 24px;box-shadow:inset 0 2px 10px #1d4d7a14}
+.s5-adventure.s5-reward-view .s5-rkid{flex:none;width:auto;height:clamp(150px,22vw,210px);filter:drop-shadow(0 6px 6px #1d3b5a26)}
+.s5-adventure.s5-reward-view .s5-rkey{flex:1 1 auto;min-width:0;max-width:560px;align-self:center}
+.s5-adventure.s5-reward-view .s5-key{display:block;width:100%;height:auto;overflow:visible}
+.s5-adventure.s5-reward-view .s5-key-floor{fill:#1d4d7a;opacity:.1}
+.s5-adventure.s5-reward-view .s5-kp.on .s5-kp-body{fill:url(#s5-gold);stroke:#9a6212;stroke-width:3;stroke-linejoin:round;filter:url(#s5-kshadow)}
+.s5-adventure.s5-reward-view .s5-kp.on .s5-kp-shine{fill:url(#s5-shine);pointer-events:none}
+.s5-adventure.s5-reward-view .s5-kp.off .s5-kp-body{fill:#eef2f7;stroke:#8d9bad;stroke-width:3;stroke-dasharray:9 6;stroke-linejoin:round}
+.s5-adventure.s5-reward-view .s5-kp-star path{fill:#c8202f}
+.s5-adventure.s5-reward-view .s5-kp-star rect{fill:#fff3c4}
+.s5-adventure.s5-reward-view .s5-kp-tag circle{fill:#fff;stroke:#8d9bad;stroke-width:2}
+.s5-adventure.s5-reward-view .s5-kp.on .s5-kp-tag circle{fill:#fff8dc;stroke:#9a6212}
+.s5-adventure.s5-reward-view .s5-kp-tag text{font:700 16px Kufi,sans-serif;fill:#55657a;text-anchor:middle;dominant-baseline:middle}
+.s5-adventure.s5-reward-view .s5-kp.on .s5-kp-tag text{fill:#1f6b38}
+.s5-adventure.s5-reward-view .s5-kp-new{transform-box:fill-box;transform-origin:center}
+.s5-adventure.s5-reward-view .s5-rcount{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 20px;border-radius:16px;background:#edf5ff;border:2px solid #cfe2f7;font-weight:700;color:var(--v-ink,#13294b)}
+.s5-adventure.s5-reward-view .s5-rcount .s5-keyicon{fill:#c98418}
+.s5-adventure.s5-reward-view .s5-rtrack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.s5-adventure.s5-reward-view .s5-rtrack li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:14px;background:#f2f5f8;border:2px dashed #b9c5d3;color:#4b5b6b;font-size:.95rem}
+.s5-adventure.s5-reward-view .s5-rtrack li b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #b9c5d3;font-size:.9rem}
+.s5-adventure.s5-reward-view .s5-rtrack li small{font-size:.8rem}
+.s5-adventure.s5-reward-view .s5-rtrack li.on{background:linear-gradient(#fff6d2,#ffeab0);border:2px solid #d4a329;color:#5b3f0b;font-weight:700;box-shadow:0 3px 0 #e6c677}
+.s5-adventure.s5-reward-view .s5-rtrack li.on b{background:#1f6b38;border-color:#1f6b38;color:#fff}
+.s5-adventure.s5-reward-view .s5-rprog{margin:0 0 6px;font-size:1.15rem;line-height:1.8}
+.s5-adventure.s5-reward-view .s5-ractions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.s5-adventure.s5-reward-view .s5-ractions .button{min-height:48px;margin:0}
+.s5-adventure.s5-reward-view .s5-rsoon{cursor:not-allowed;opacity:.72}
+.s5-adventure.s5-map-view .s5-keybtn .s5-keyicon{fill:#c98418}
+/* the planet's light grows with the places lit (steady when still) */
+.s5-adventure.s5-map-view .s5-stage .s5-halo{opacity:calc(var(--lit,0) * .2)}
+@media (max-width:560px){
+ .s5-adventure.s5-reward-view .s5-rstage{flex-direction:column;align-items:center}
+ .s5-adventure.s5-reward-view .s5-rkid{height:130px}
+ .s5-adventure.s5-reward-view .s5-rkey{width:100%}
+ .s5-adventure.s5-reward-view .s5-rtrack{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .s5-adventure.s5-reward-view .s5-ractions{flex-direction:column;align-items:stretch}
+}
+.s5-adventure .s5-keybtn,.s5-adventure .s5-rewardbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}

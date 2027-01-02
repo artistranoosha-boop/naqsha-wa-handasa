@@ -40,6 +40,10 @@ const T={
  's3-done':'أَحْسَنْتَ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.',
  's3-retry':'مَا زَالَ الِامْتِدَادُ نَاقِصًا فِي إِحْدَى الْجِهَتَيْنِ.',
  's3-name':'النُّقْطَتَانِ أَلِف وَبَاء تَقَعَانِ عَلَى الْمُسْتَقِيمِ، وَلَيْسَتَا طَرَفَيْهِ.',
+ 'reward-intro':'أَحْسَنْتَ! أَعَدْتَ النُّورَ إِلَى طَرِيقِ الْبَلْدَةِ الْقَدِيمَةِ، وَحَصَلْتَ عَلَى الْقِطْعَةِ الْأُولَى مِنْ مِفْتَاحِ بَوَّابَةِ التُّرَاثِ!',
+ 'reward-progress':'كُلُّ مَكَانٍ تُكْمِلُهُ يُقَرِّبُكَ مِنْ فَتْحِ الْبَوَّابَةِ.',
+ 'reward-next':'هَلْ أَنْتَ مُسْتَعِدٌّ لِاكْتِشَافِ الزَّوَايَا فِي سَاحَةِ النَّوَافِذِ؟',
+ 'reward-review':'أَنْجَزْتَ مَهَامَّ طَرِيقِ الْبَلْدَةِ الْقَدِيمَةِ، وَقِطْعَةُ الْمِفْتَاحِ مَحْفُوظَةٌ فِي إِنْجَازَاتِكَ.',
  'saved-bad':'تعذّر قراءة تقدّم المغامرة المحفوظ، فبدأنا من جديد.',
  'save-off':'لا يمكن حفظ التقدّم على هذا الجهاز الآن، ويمكنك متابعة اللعب.'};
 // Feminine address for the explorer girl (from Segment-Texts.json).
@@ -55,7 +59,11 @@ const TF={'s1-task':'صِلِي بَيْنَ النُّقْطَتَيْنِ لِ
  's2-retry':'الضَّوْءُ لَا يَمُرُّ بِالْفَانُوسِ بَعْدُ. غَيِّرِي اتِّجَاهَهُ قَلِيلًا.',
  's3-task':'أَكْمِلِي الِامْتِدَادَ فِي الِاتِّجَاهِ الْآخَرِ.',
  's3-hint1':'اُنْظُرِي إِلَى اتِّجَاهَيِ الِامْتِدَادِ.',
- 's3-done':'أَحْسَنْتِ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.'};
+ 's3-done':'أَحْسَنْتِ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.',
+ 'reward-intro':'أَحْسَنْتِ! أَعَدْتِ النُّورَ إِلَى طَرِيقِ الْبَلْدَةِ الْقَدِيمَةِ، وَحَصَلْتِ عَلَى الْقِطْعَةِ الْأُولَى مِنْ مِفْتَاحِ بَوَّابَةِ التُّرَاثِ!',
+ 'reward-progress':'كُلُّ مَكَانٍ تُكْمِلِينَهُ يُقَرِّبُكِ مِنْ فَتْحِ الْبَوَّابَةِ.',
+ 'reward-next':'هَلْ أَنْتِ مُسْتَعِدَّةٌ لِاكْتِشَافِ الزَّوَايَا فِي سَاحَةِ النَّوَافِذِ؟',
+ 'reward-review':'أَنْجَزْتِ مَهَامَّ طَرِيقِ الْبَلْدَةِ الْقَدِيمَةِ، وَقِطْعَةُ الْمِفْتَاحِ مَحْفُوظَةٌ فِي إِنْجَازَاتِكِ.'};
 const say=k=>(companion()==='girl'&&TF[k])||T[k];
 const STAGES=[{id:'segment',tab:'أصِل الطريق',title:'أَصِلُ الطَّرِيقَ',ready:true},{id:'ray',tab:'أضيء المصباح',title:'أُضِيءُ الْمِصْبَاحَ',ready:true},{id:'line',tab:'أكمل الامتداد',title:'أُكْمِلُ الِامْتِدَادَ',ready:true}];
 
@@ -87,7 +95,7 @@ window.S5Geometry={W,H,G,exit,checkSegment,checkRay,checkLine,lineEnds};
 
 /* ---------- الحفظ: مساحة منفصلة، ويُتحقَّق منها عند القراءة ---------- */
 const blankStage=()=>({done:false,attempts:0,hint:false,hints:0,draft:null});
-const blank=()=>({version:VERSION,places:{oldTown:{current:0,stages:STAGES.map(blankStage),complete:false,piece:false}},pieces:[]});
+const blank=()=>({version:VERSION,places:{oldTown:{current:0,stages:STAGES.map(blankStage),complete:false,piece:false,seen:false}},pieces:[]});
 const isNum=(n,lo,hi)=>typeof n==='number'&&Number.isFinite(n)&&n>=lo&&n<=hi;
 function validDraft(i,d){if(d===null)return true;if(!d||typeof d!=='object')return false;
  if(i===0)return ['A','B'].includes(d.from)&&(d.to===null||['A','B'].includes(d.to))&&(d.end===null||(d.end&&isNum(d.end.x,0,W)&&isNum(d.end.y,0,H)));
@@ -102,24 +110,29 @@ function read(raw){
    if(s.hints!==undefined&&!isNum(s.hints,0,2))throw 0;
    return {done:s.done,attempts:Math.floor(s.attempts),hint:s.hint,hints:s.hints===undefined?(s.hint?1:0):Math.floor(s.hints),draft:s.draft??null}});
   const complete=stages.every(s=>s.done);
-  const pieces=Array.isArray(raw.pieces)?[...new Set(raw.pieces.filter(x=>x==='oldTown'))]:[];
-  // A piece is only ever there for a place whose three stages are solved.
-  return {state:{version:VERSION,places:{oldTown:{current:isNum(p.current,0,2)?Math.floor(p.current):0,stages,complete,piece:complete&&pieces.includes('oldTown')}},pieces:complete?pieces:[]},bad:false};
+  // The pieces are worked out from the places really completed, one per place, never counted up:
+  // a piece stored without its three tasks is dropped, and three tasks solved before the reward existed get their piece now.
+  const had=Array.isArray(raw.pieces)&&raw.pieces.includes('oldTown'),pieces=complete?['oldTown']:[];
+  const places={oldTown:{current:isNum(p.current,0,2)?Math.floor(p.current):0,stages,complete,piece:complete,seen:complete&&p.seen===true}};
+  // The other places have no activity yet: anything saved under their names is kept as it is, and earns nothing.
+  for(const id of ['windows','tiles','harbor'])if(raw.places[id]!==undefined)places[id]=raw.places[id];
+  return {state:{version:VERSION,places,pieces},bad:false,settled:complete&&!had};
  }catch{return {state:blank(),bad:true}}}
 let saveFailed=false;
 // saveMadar() hides a refused write, so its result is read back from store.set.
-function write(state){try{madarState.labs=madarState.labs||{};madarState.labs[KEY]=JSON.parse(JSON.stringify(state));saveMadar();saveFailed=store.set('madar-state',madarState)===false}catch{saveFailed=true}}
+function write(state){state.pieces=earned();try{madarState.labs=madarState.labs||{};madarState.labs[KEY]=JSON.parse(JSON.stringify(state));saveMadar();saveFailed=store.set('madar-state',madarState)===false}catch{saveFailed=true}}
 window.S5Store={read,blank,KEY};
 
 /* ---------- الصوت: مشغّل واحد؛ يُلغى عند تغيير الشاشة ---------- */
 // The recordings are not made yet: each key below is listed in STATION-5-ADVENTURE.md. Until a key is in core-audio.js nothing plays.
 const AUDIO={'map-welcome':'s5-map-welcome-teacher','s1-task':'s5-road-segment-instruction','s1-hint1':'s5-road-segment-hint1','s1-hint2':'s5-road-segment-hint2','s1-done':'s5-road-segment-correct','s1-retry':'s5-road-segment-retry',
  's2-task':'s5-road-ray-instruction','s2-hint1':'s5-road-ray-hint1','s2-hint2':'s5-road-ray-hint2','s2-done':'s5-road-ray-correct','s2-retry':'s5-road-ray-retry','s2-name':'s5-road-ray-conclusion',
- 's3-task':'s5-road-line-instruction','s3-hint1':'s5-road-line-hint1','s3-hint2':'s5-road-line-hint2','s3-done':'s5-road-line-correct','s3-retry':'s5-road-line-retry','s3-name':'s5-road-line-conclusion'};
+ 's3-task':'s5-road-line-instruction','s3-hint1':'s5-road-line-hint1','s3-hint2':'s5-road-line-hint2','s3-done':'s5-road-line-correct','s3-retry':'s5-road-line-retry','s3-name':'s5-road-line-conclusion',
+ 'reward-intro':'s5-oldtown-reward-intro','reward-progress':'s5-oldtown-reward-progress','reward-next':'s5-oldtown-reward-next','reward-review':'s5-oldtown-reward-review'};
 window.S5Audio=AUDIO;window.S5Texts={T,STAGES,PLACES,GATE};
 const core=()=>window.MadarCoreAudio;
 // The task recordings come in the learner's form of address: <key>-boy / <key>-girl.
-const GENDERED=new Set(['s1-task','s1-hint1','s1-hint2','s1-done','s1-retry','s2-task','s2-hint1','s2-hint2','s2-done','s2-retry','s3-task','s3-hint1','s3-done']);// s2-name, s3-hint2, s3-retry, s3-name are shared// s2-name is one shared recording
+const GENDERED=new Set(['s1-task','s1-hint1','s1-hint2','s1-done','s1-retry','s2-task','s2-hint1','s2-hint2','s2-done','s2-retry','s3-task','s3-hint1','s3-done','reward-intro','reward-progress','reward-next','reward-review']);// s2-name, s3-hint2, s3-retry, s3-name are shared// s2-name is one shared recording
 const clip=k=>AUDIO[k]&&(GENDERED.has(k)?AUDIO[k]+'-'+(companion()==='girl'?'girl':'boy'):AUDIO[k]);
 const recorded=k=>!!(clip(k)&&core()?.has?.(clip(k)));
 const soundOn=()=>preferences.sound!==false;
@@ -133,7 +146,10 @@ const prevStop=window.stopAudio;if(typeof prevStop==='function')window.stopAudio
 let mounted=null,state=null,view='map',note='';
 const $=s=>mounted.querySelector(s);
 function persist(){write(state);const n=mounted?.querySelector('[data-s5-save]');if(n){n.hidden=!saveFailed;n.textContent=saveFailed?T['save-off']:''}}
-function litCount(){return state.pieces.length}
+// The key of the heritage gate: one piece per place, in the places' order. Only the Old Town has its tasks yet.
+const PIECES=[{id:'oldTown',g:'reward-road',place:0},{id:'windows',g:'reward-windows',place:1},{id:'tiles',g:'reward-tiles',place:2},{id:'harbor',g:'reward-harbor',place:3}];
+function earned(){return state?.places?.oldTown?.complete?['oldTown']:[]}
+function litCount(){return earned().length}
 // The places open in order: each one after the one before it is lit. A place not built yet says so once it is its turn.
 function placeState(i){if(i===0)return state.places.oldTown.complete?'lit':'open';const before=placeState(i-1);if(before!=='lit')return 'locked';return PLACES[i].ready?'open':'soon'}
 const saveLine=()=>'<p class="s5-note" data-s5-save role="status"'+(saveFailed?'>'+T['save-off']:' hidden>')+'</p>';
@@ -150,7 +166,8 @@ const MARKS={
  boy:{oldTown:[64.5,81.5],windows:[74,51],tiles:[42.5,60.5],port:[33.5,36.5],gate:[61.7,25.6],shams:[88,64,18.6]}};
 const companion=()=>['girl','boy'].includes(preferences?.companion)?preferences.companion:null;
 // Address follows the chosen companion, as elsewhere on the site.
-const FORMS={start:['ابدأ','ابدئي'],go:['تابع','تابعي'],review:['راجع','راجعي'],
+const FORMS={start:['ابدأ','ابدئي'],go:['تابع','تابعي'],review:['راجع','راجعي'],reward:['شَاهِدْ مُكَافَأَتَكَ','شَاهِدِي مُكَافَأَتَكِ'],
+ title:['حَصَلْتَ عَلَى الْقِطْعَةِ الْأُولَى!','حَصَلْتِ عَلَى الْقِطْعَةِ الْأُولَى!'],
  help:['اختر المكان المضيء، وجرّب المهام، واطلب تلميح شمس عند الحاجة. أَعِدِ النور إلى الأماكن الأربعة، ثم انتقل إلى تحدّي بوابة التراث.',
   'اختاري المكان المضيء، وجرّبي المهام، واطلبي تلميح شمس عند الحاجة. أَعِيدي النور إلى الأماكن الأربعة، ثم انتقلي إلى تحدّي بوابة التراث.']};
 const form=k=>FORMS[k][companion()==='girl'?1:0];
@@ -170,10 +187,10 @@ const preload={};function warm(){for(const c of ['girl','boy'])if(!preload[c]){c
 
 function mount(root){
  mounted=root;hearSpeech();const r=read(madarState.labs?.[KEY]);state=r.state;note=r.bad?T['saved-bad']:'';
- if(r.bad)persist();
+ if(r.bad||r.settled)persist();
  view='map';intro.done=false;drawMap();
 }
-function refresh(){if(!mounted?.isConnected)return;if(view==='map')syncMap();else syncPlace()}
+function refresh(){if(!mounted?.isConnected)return;if(view==='map')syncMap();else if(view==='reward')syncReward();else syncPlace()}
 
 function drawMap(){
  stopVoice();stopMotion();view='map';warm();const n=litCount(),c=companion(),m=c?MARKS[c].shams:[88,64,18.6];
@@ -185,12 +202,12 @@ function drawMap(){
   '<p class="s5-count" data-s5-count aria-live="polite">'+countHTML(n)+'</p>'+
   (note?'<p class="s5-note" role="status">'+esc(note)+'</p>':'')+saveLine()+
   '<div class="h-actions s5-cta"><button type="button" class="button s5-start" data-s5-open>'+ctaText()+'</button>'+
-  '<button type="button" class="button secondary s5-howbtn" data-s5-how aria-expanded="false" aria-controls="s5-how">كيف ألعب؟</button></div>'+
+  (n?'<button type="button" class="button secondary s5-keybtn" data-s5-key>'+KEYICON+' مِفْتَاحُ بَوَّابَةِ التُّرَاثِ: '+ar(n)+' مِنْ ٤</button>':'')+'<button type="button" class="button secondary s5-howbtn" data-s5-how aria-expanded="false" aria-controls="s5-how">كيف ألعب؟</button></div>'+
   '<div class="s5-howbox" id="s5-how" role="dialog" aria-modal="false" aria-labelledby="s5-how-title" hidden><h3 id="s5-how-title" tabindex="-1">كيف ألعب؟</h3><p data-s5-help>'+form('help')+'</p><button type="button" class="button secondary" data-s5-how-close>حسنًا</button></div>'+
   '<p class="s5-backrow"><a class="s5-back" href="#world/geometry">العودة إلى كوكب الهندسة</a></p>'+
  '</section>'+
  '<figure class="s5-mapfig">'+
-  '<div class="s5-stage" data-s5-mapstage>'+
+  '<div class="s5-stage" data-s5-mapstage style="--lit:'+n+'">'+
    (c?'<img class="s5-mapimg" data-s5-mapimg data-who="'+c+'" data-want="'+c+'" src="'+MAP[c].src+'" alt="'+MAP[c].alt+'" width="1402" height="1122" decoding="async">':'<div class="s5-pending">اختر رفيق مغامرتك من «تعلّمي بطريقتي» لتظهر الخريطة.</div>')+
    '<span class="s5-halo" aria-hidden="true"></span><span class="s5-sparks" aria-hidden="true">'+[[24,14],[90,30],[18,48],[96,78],[52,4]].map(([x,y],i)=>'<i style="--x:'+x+'%;--y:'+y+'%;--d:'+i+'"></i>').join('')+'</span>'+
    '<span class="s5-veil" data-s5-veil aria-hidden="true" style="--x:'+m[0]+'%;--y:'+m[1]+'%;--w:'+m[2]+'%"></span>'+
@@ -200,6 +217,7 @@ function drawMap(){
   '<figcaption><ol class="s5-legend" aria-label="أماكن المغامرة وحالتها" data-s5-legend>'+legendHTML()+'</ol></figcaption>'+
  '</figure></article>';
  $('[data-s5-open]').onclick=()=>openPlace();
+ const kb=$('[data-s5-key]');if(kb)kb.onclick=()=>drawReward('map');
  // The lit place on the picture opens it too, for a child who taps the picture; keyboard and readers use the button.
  $('[data-s5-mark="oldTown"]').onclick=()=>openPlace();
  setupHelp();watchCompanion();startMotion();
@@ -218,7 +236,7 @@ function syncMap(){
 }
 // One watcher for the companion (set by the chooser or by «تعلّمي بطريقتي»); it is removed when the map is left.
 let watcher=null,lastWho=null;
-function watchCompanion(){unwatch();lastWho=companion();watcher=new MutationObserver(()=>{const c=companion();if(c!==lastWho){lastWho=c;if(mounted?.isConnected)(view==='map'?syncMap:syncPlace)()}});watcher.observe(document.body,{attributes:true,attributeFilter:['data-companion']})}
+function watchCompanion(){unwatch();lastWho=companion();watcher=new MutationObserver(()=>{const c=companion();if(c!==lastWho){lastWho=c;if(mounted?.isConnected)(view==='map'?syncMap:view==='reward'?syncReward:syncPlace)()}});watcher.observe(document.body,{attributes:true,attributeFilter:['data-companion']})}
 function unwatch(){watcher?.disconnect();watcher=null}
 
 // «كيف ألعب؟»: a small panel that closes by its button, by Escape or by a tap outside, and gives focus back to its button.
@@ -351,13 +369,72 @@ function solvedView(fresh){const {i,k}=current();feedback(k+'-done','ok');const 
   if(readyStage(i+1)){n.innerHTML='<button type="button" class="button" data-s5-go>المهمة التالية: '+next.tab+'</button>';n.querySelector('[data-s5-go]').onclick=()=>goStage(i+1)}
   else n.textContent='المهمة التالية «'+next.tab+'» — قيد الإعداد.'}
  else{const o=state.places.oldTown,d=o.stages.filter(x=>x.done).length;n.hidden=false;
-  n.innerHTML=(o.complete?'<strong class="s5-litline">'+STAR+' أَضَاءَ طَرِيقُ الْبَلْدَةِ الْقَدِيمَةِ.</strong> ':'الْمَهَامُّ الْمُنْجَزَةُ: '+ar(d)+' مِنْ ٣. ')+'<button type="button" class="button" data-s5-back>العودة إلى الخريطة</button>';n.querySelector('[data-s5-back]').onclick=()=>{live?.stop?.();drawMap()}}
- retryBtn();if(fresh&&i===0)(n.querySelector('[data-s5-go]')||$('[data-s5-map]'))?.focus({preventScroll:true})}
+  n.innerHTML=o.complete?'<strong class="s5-litline">'+STAR+' أَضَاءَ طَرِيقُ الْبَلْدَةِ الْقَدِيمَةِ.</strong> <span class="s5-rewardrow"><button type="button" class="button s5-rewardbtn" data-s5-reward>'+KEYICON+' '+form('reward')+'</button><button type="button" class="button secondary" data-s5-back>العودة إلى الخريطة</button></span>'
+   :'الْمَهَامُّ الْمُنْجَزَةُ: '+ar(d)+' مِنْ ٣. <button type="button" class="button" data-s5-back>العودة إلى الخريطة</button>';
+  n.querySelector('[data-s5-back]').onclick=()=>{live?.stop?.();drawMap()};const rb=n.querySelector('[data-s5-reward]');if(rb)rb.onclick=()=>{live?.stop?.();drawReward('place')}}
+ retryBtn();if(fresh&&i===2&&state.places.oldTown.complete)n.querySelector('[data-s5-reward]')?.focus({preventScroll:true});
+ if(fresh&&i===0)(n.querySelector('[data-s5-go]')||$('[data-s5-map]'))?.focus({preventScroll:true})}
 // The success is saved the moment the two ends are joined, once, before any motion; the conclusion waits for the bridge.
 function solve(){const {o,s}=current();if(s.done)return false;
  s.done=true;s.attempts++;// the place lights only when its three tasks are solved
  if(o.stages.every(x=>x.done)&&!o.complete){o.complete=true;if(!state.pieces.includes('oldTown')){state.pieces.push('oldTown');o.piece=true}}
  persist();return true}
+/* ---------- مكافأة المكان: قطعة من مفتاح بوابة التراث ---------- */
+const KEYICON='<svg class="s5-keyicon" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M9 1a9 9 0 1 1 0 18A9 9 0 0 1 9 1zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M17 8h22v4h-3v5h-4v-5h-3v3h-4v-3h-8z"/></svg>';
+// The four pieces of one key: the bow (Old Town) and three parts of the shaft. A piece earned is gold with a check mark;
+// one not earned is pale with a dashed edge and its number, so the difference never rests on colour alone.
+const KEYPATH={'reward-road':'M110 22a88 88 0 1 1 0 176a88 88 0 1 1 0-176zM110 68a42 42 0 1 0 0 84a42 42 0 1 0 0-84zM194 90h46v40h-46z',
+ 'reward-windows':'M244 90h96v40h-96z','reward-tiles':'M344 90h96v40h-28v44h-34v-44h-34z','reward-harbor':'M444 90h88v40h-14v52h-34v-24h-14v-28h-26z'};
+const KEYMARK={'reward-road':[110,110],'reward-windows':[292,110],'reward-tiles':[392,110],'reward-harbor':[488,110]};
+function keySVG(have,fresh){const got=new Set(have);
+ const parts=PIECES.map((p,i)=>{const on=got.has(p.id),[x,y]=KEYMARK[p.g],name=i===0?'طريق البلدة القديمة':SHORT[i];
+  return '<g id="'+p.g+'" class="s5-kp '+(on?'on':'off')+(on&&fresh===p.id?' s5-kp-new':'')+'" role="img" aria-label="قطعة '+name+': '+(on?'مكتسبة':'لم تُكتسب بعد')+'">'+
+   '<path class="s5-kp-body" fill-rule="evenodd" d="'+KEYPATH[p.g]+'"/>'+(on?'<path class="s5-kp-shine" fill-rule="evenodd" d="'+KEYPATH[p.g]+'"/>':'')+
+   (i===0?(on?'<g class="s5-kp-star" transform="translate(110 44) scale(.92)">'+STAR.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>':''):'')+
+   (i===0?'':'<g class="s5-kp-tag" transform="translate('+x+' '+y+')"><circle r="15"/><text dy="1">'+(on?'✓':ar(i+1))+'</text></g>')+'</g>'}).join('');
+ return '<svg class="s5-key" viewBox="0 0 560 220" role="group" aria-label="مفتاح بوابة التراث: '+ar(got.size)+' من ٤ قطع" focusable="false">'+
+  '<defs><linearGradient id="s5-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#f6bf45"/><stop offset="1" stop-color="#c98418"/></linearGradient>'+
+  '<linearGradient id="s5-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+  '<filter id="s5-kshadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#7a4b0a" flood-opacity=".28"/></filter></defs>'+
+  '<ellipse class="s5-key-floor" cx="300" cy="206" rx="230" ry="10"/>'+parts+'</svg>'}
+function pieceTrack(have){const got=new Set(have);return PIECES.map((p,i)=>{const on=got.has(p.id),name=i===0?'البلدة القديمة':SHORT[i];
+ return '<li class="'+(on?'on':'off')+'"><b aria-hidden="true">'+(on?'✓':ar(i+1))+'</b><span>'+name+'</span><small>'+(on?'مكتسبة':'لم تُكتسب بعد')+'</small></li>'}).join('')}
+const KID={girl:{src:'assets/girl-welcome-sm.webp',alt:'الطفلة المستكشفة بالثوب المطرّز والكوفية تحمل كتابها'},boy:{src:'assets/boy-welcome-sm.webp',alt:'الطفل المستكشف بالكوفية يحمل كتابه'}};
+let rewardFrom='map';
+// «from» is where the card was opened: the Old Town's last task, or the map. The piece is saved before the card opens;
+// the card only shows it, so closing it, a reload or reduced motion never loses or repeats it.
+function drawReward(from){const o=state.places.oldTown;if(!o.complete){drawMap();return}
+ stopVoice();stopMotion();unwatch();helpOff?.();view='reward';rewardFrom=from;
+ const first=!o.seen,have=earned(),n=have.length,c=companion()||'boy',next=PLACES[1];
+ if(first){o.seen=true;persist()}// the celebration plays the first time only; after that the card is the record of the piece
+ mounted.innerHTML='<article class="s5-adventure s5-reward-view" aria-labelledby="s5-rw-title">'+
+ '<section class="s5-rcard">'+
+  '<p class="s5-rbadge"><span aria-hidden="true">✓</span> اكْتَمَلَ طَرِيقُ الْبَلْدَةِ الْقَدِيمَةِ</p>'+
+  '<h2 id="s5-rw-title" tabindex="-1" data-s5-rtitle>'+form('title')+'</h2>'+
+  '<div class="s5-rmsg">'+speaker('teacher')+'<p data-s5-rmsg data-k="'+(first?'reward-intro':'reward-review')+'">'+say(first?'reward-intro':'reward-review')+'</p></div>'+
+  '<div class="s5-rstage">'+
+   '<img class="s5-rkid" data-s5-rkid src="'+KID[c].src+'" alt="'+KID[c].alt+'" width="660" height="990" decoding="async">'+
+   '<div class="s5-rkey" data-s5-rkey>'+keySVG(have,first&&!reduced()?'oldTown':'')+'</div>'+
+  '</div>'+
+  '<p class="s5-rcount" role="status"><span aria-hidden="true">'+KEYICON+'</span> '+ar(n)+' مِنْ ٤ قِطَعٍ لِمِفْتَاحِ بَوَّابَةِ التُّرَاثِ</p>'+
+  '<ol class="s5-rtrack" aria-label="قطع المفتاح وأماكنها">'+pieceTrack(have)+'</ol>'+
+  '<p class="s5-rprog" data-s5-rprog>'+say('reward-progress')+'</p>'+saveLine()+
+  '<div class="s5-ractions">'+(next.ready?'<button type="button" class="button" data-s5-rnext>إلى ساحة النوافذ</button>':'<button type="button" class="button s5-rsoon" disabled aria-disabled="true">ساحة النوافذ — قيد الإعداد</button>')+
+  '<button type="button" class="button secondary" data-s5-rmap>العودة إلى الخريطة</button></div>'+
+ '</section></article>';
+ $('[data-s5-rmap]').onclick=()=>{drawMap();$('[data-s5-key]')?.focus({preventScroll:true})};
+ const nx=$('[data-s5-rnext]');if(nx)nx.onclick=()=>{stopVoice();if(typeof window.S5OpenPlace==='function')window.S5OpenPlace('windows');else drawMap()};
+ mounted.querySelector('.s5-reward-view').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();$('[data-s5-rmap]').click()}});
+ watchCompanion();
+ $('[data-s5-rtitle]').focus({preventScroll:false});
+ // One message, the one chosen by opening the card; a companion switch or the motion never plays it again.
+ voice(first?'reward-intro':'reward-review');
+ const g=first&&!reduced()?mounted.querySelector('#reward-road'):null;
+ if(g&&g.animate){const a=g.animate([{transform:'translate(0,-46px) scale(.86)',opacity:.35},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});anims.push(a);a.onfinish=()=>g.classList.remove('s5-kp-new')}}
+function syncReward(){const c=companion();if(!c)return;const o=state.places.oldTown,t=$('[data-s5-rtitle]'),m=$('[data-s5-rmsg]'),p=$('[data-s5-rprog]'),k=$('[data-s5-rkid]');
+ if(t)t.textContent=form('title');if(m)m.textContent=say(m.dataset.k);
+ if(p)p.textContent=say('reward-progress');if(k&&k.dataset.who!==c){k.src=KID[c].src;k.alt=KID[c].alt;k.dataset.who=c}}
+window.S5Reward={keySVG,pieceTrack,PIECES};
 function solvedNow(){const {k}=current();solvedView(true);voice(k+'-done')}
 // «أجرّب من جديد» shows when there is something to clear: a picked point, a try that did not join, or a built bridge.
 function retryBtn(){const b=mounted?.querySelector('[data-s5-retry]');if(!b)return;const {s}=current();b.hidden=!(live?.shown?.()||s.draft||fbKey)}
