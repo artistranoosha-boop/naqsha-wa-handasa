@@ -306,3 +306,27 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
 .s5-adventure.s5-task-view .s5-cmp[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
 .s5-adventure.s5-task-view .s5-acutemark{white-space:nowrap}
 .s5-adventure.s5-reward-view .s5-rnextq{margin:0 0 4px;font-weight:700;color:#1f5a33}
+/* the plan from above: a stone wall and a wooden sash; and the small window from the front that follows it */
+.s5-adventure.s5-task-view .s5-wall{stroke:#ac8557;stroke-width:3}
+.s5-adventure.s5-task-view .s5-axis{stroke:#3f5866;stroke-width:2;stroke-dasharray:7 6;opacity:.75}
+.s5-adventure.s5-task-view .s5-leaf{stroke:#214f70;stroke-width:3}
+.s5-adventure.s5-task-view .s5-leafline{stroke:#b7d9e8;stroke-width:2;fill:none}
+.s5-adventure.s5-task-view .s5-glassp{fill:#d8f1f4;stroke:#83bdcc;stroke-width:2}
+.s5-adventure.s5-task-view .s5-glassl{stroke:#a1d2dc;stroke-width:2}
+.s5-adventure.s5-task-view .s5-lhandle{fill:#f0c458;stroke:#9d6c22;stroke-width:2}
+.s5-adventure.s5-task-view .s5-plabel rect{fill:#fffdf2;stroke:#d1b770;stroke-width:2}
+.s5-adventure.s5-task-view .s5-plabel text,.s5-adventure.s5-task-view .s5-ptitle{fill:#184165;text-anchor:middle;font-family:inherit}
+.s5-adventure.s5-task-view .s5-plabel text{font-size:27px}
+.s5-adventure.s5-task-view .s5-ptitle{font-size:30px;font-weight:700}
+.s5-adventure.s5-task-view .s5-winfig{position:relative;container-type:inline-size}
+.s5-adventure.s5-task-view .s5-front{position:absolute;left:31.58cqi;top:19.01cqi;width:17.9cqi;pointer-events:none;z-index:1}
+.s5-adventure.s5-task-view .s5-front svg{display:block;width:100%;height:auto}
+.s5-adventure.s5-task-view .s5-fcard{fill:#fffdf6;fill-opacity:.88;stroke:#d6be83;stroke-width:2}
+.s5-adventure.s5-task-view .s5-ftitle{fill:#184165;font-family:inherit;font-size:22px;font-weight:700;text-anchor:middle}
+.s5-adventure.s5-task-view .s5-fframe{fill:none;stroke:#2a6fa8;stroke-width:10}
+.s5-adventure.s5-task-view .s5-fhinge{fill:#f0c458;stroke:#9d6c22;stroke-width:1.5}
+@media (max-width:760px){
+ .s5-adventure.s5-task-view .s5-front{position:static;width:min(58%,230px);margin:8px auto 0}
+ .s5-adventure.s5-task-view .s5-winfig .s5-road{order:0}
+}
+@media (max-width:760px){.s5-adventure.s5-task-view .s5-sashknob{background:#ffffff8c}.s5-adventure.s5-task-view .s5-sashknob::before{inset:36%}}

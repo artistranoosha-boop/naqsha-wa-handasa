@@ -40,7 +40,7 @@ const T={
  's3-done':'أَحْسَنْتَ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.',
  's3-retry':'مَا زَالَ الِامْتِدَادُ نَاقِصًا فِي إِحْدَى الْجِهَتَيْنِ.',
  's3-name':'النُّقْطَتَانِ أَلِف وَبَاء تَقَعَانِ عَلَى الْمُسْتَقِيمِ، وَلَيْسَتَا طَرَفَيْهِ.',
- 'w1-task':'حَرِّكِ الضَّلْفَةَ لِتُكَوِّنَ زَاوِيَةً حَادَّةً.',
+ 'w1-task':'حَرِّكْ ضَلْفَةَ النَّافِذَةِ لِتُكَوِّنَ زَاوِيَةً حَادَّةً.',
  'w1-hint1':'قَارِنِ الْفَتْحَةَ بِرُكْنِ الزَّاوِيَةِ الْقَائِمَةِ.',
  'w1-hint2':'اِجْعَلِ الْفَتْحَةَ أَصْغَرَ مِنَ الزَّاوِيَةِ الْقَائِمَةِ.',
  'w1-done':'أَحْسَنْتَ! هَذِهِ زَاوِيَةٌ حَادَّةٌ؛ فَتْحَتُهَا أَصْغَرُ مِنْ فَتْحَةِ الزَّاوِيَةِ الْقَائِمَةِ.',
@@ -65,7 +65,7 @@ const TF={'s1-task':'صِلِي بَيْنَ النُّقْطَتَيْنِ لِ
  's3-task':'أَكْمِلِي الِامْتِدَادَ فِي الِاتِّجَاهِ الْآخَرِ.',
  's3-hint1':'اُنْظُرِي إِلَى اتِّجَاهَيِ الِامْتِدَادِ.',
  's3-done':'أَحْسَنْتِ! الْمُسْتَقِيمُ يَمْتَدُّ فِي الِاتِّجَاهَيْنِ، وَلَيْسَ لَهُ نُقْطَتَا طَرَفٍ.',
- 'w1-task':'حَرِّكِي الضَّلْفَةَ لِتُكَوِّنِي زَاوِيَةً حَادَّةً.',
+ 'w1-task':'حَرِّكِي ضَلْفَةَ النَّافِذَةِ لِتُكَوِّنِي زَاوِيَةً حَادَّةً.',
  'w1-hint1':'قَارِنِي الْفَتْحَةَ بِرُكْنِ الزَّاوِيَةِ الْقَائِمَةِ.',
  'w1-hint2':'اِجْعَلِي الْفَتْحَةَ أَصْغَرَ مِنَ الزَّاوِيَةِ الْقَائِمَةِ.',
  'w1-done':'أَحْسَنْتِ! هَذِهِ زَاوِيَةٌ حَادَّةٌ؛ فَتْحَتُهَا أَصْغَرُ مِنْ فَتْحَةِ الزَّاوِيَةِ الْقَائِمَةِ.',
@@ -354,9 +354,11 @@ const LINEROW={y:695,top:628,bot:763,paveX:768,from:780,goal:70,right:1490,A:128
 const LINE={girl:{...LINEROW},boy:{...LINEROW}};
 const ACUTESCENE={girl:{src:'assets/adventure/acute-scene-girl.webp',alt:'جدار حجري في ساحة، وفيه إطار نافذة أزرق بلوح فاتح، ومفصلان ذهبيان على جانبه. على اللوح نموذج ضلفة من أعلى: ضلع ثابت نحو اليمين وضلع متحرك يلتقيان في رأس واحد. المعلّمة والطفلة المستكشفة وشمس صغار عند شجرة زيتون على اليسار.'},
  boy:{src:'assets/adventure/acute-scene-boy.webp',alt:'جدار حجري في ساحة، وفيه إطار نافذة أزرق بلوح فاتح، ومفصلان ذهبيان على جانبه. على اللوح نموذج ضلفة من أعلى: ضلع ثابت نحو اليمين وضلع متحرك يلتقيان في رأس واحد. المعلّمة والطفل المستكشف وشمس صغار عند شجرة زيتون على اليسار.'}};
-// The light panel inside the frame (1536×1024, the same in both pictures: x 471–1364, y 255–803). The vertex sits a little
-// right of the panel's middle and low in it; the fixed arm points right; the moving arm stays inside the panel for 10°–160°.
-const SASH={v:{x:900,y:690},len:330,fixed:330,cmp:150,start:125};
+// The light panel inside the frame (1536×1024, the same in both pictures: x 471–1364, y 255–803).
+// Its right part holds the plan seen from above: the hinge (the vertex) low in it, the stone wall to the right,
+// the wooden sash turning about the hinge and staying inside the panel for 10°–160°. Its left corner holds the small
+// window seen from the front, which follows the same opening and is never measured.
+const SASH={v:{x:1030,y:640},len:260,wall:250,cmp:150,start:125,front:{x:485,y:292,w:275}};
 const sceneOf=i=>curPlace==='windows'?ACUTESCENE:i===1?RAYSCENE:i===2?LINESCENE:SCENE;
 const SW=1536,SH=1024;
 let live=null,fbKey='';// the interaction of the task on screen, and the feedback shown
@@ -627,30 +629,56 @@ const DEG=Math.PI/180,RSPAN=32,RSTART=20;// the learner can turn 32° each side 
 // The opening is checked only when a try ends (letting go, or a pause after the slider, the buttons or the keys),
 // never while passing through it; every acute opening is right, a right angle or more is not.
 function stageAcute(host,s,ctrl){
- host.insertAdjacentHTML('beforeend','<svg class="s5-roadsvg s5-sashsvg" viewBox="0 0 '+SW+' '+SH+'" aria-hidden="true" focusable="false">'+
+ const V=SASH.v,lab=(x,y,t,d)=>'<g class="s5-plabel" '+d+' transform="translate('+x+' '+y+')"><rect x="-66" y="-25" width="132" height="44" rx="14"/><text y="6">'+t+'</text></g>';
+ host.insertAdjacentHTML('beforeend','<svg class="s5-roadsvg s5-sashsvg" viewBox="0 0 '+SW+' '+SH+'" aria-hidden="true" focusable="false"><defs>'+
+  '<pattern id="s5-stone" width="76" height="36" patternUnits="userSpaceOnUse"><rect width="76" height="36" fill="#e7c697"/><path d="M0 35H76M38 0V35" stroke="#b9905f" stroke-width="2"/><path d="M3 3H34M42 3H72" stroke="#f9e6c4" stroke-width="2"/></pattern>'+
+  '<linearGradient id="s5-plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#69b0cf"/><stop offset="1" stop-color="#246b95"/></linearGradient></defs>'+
+  '<text class="s5-ptitle" data-s5-ptitle x="'+(V.x+30)+'" y="318">فتحة النافذة من أعلى</text>'+
   '<path data-s5-sector class="s5-sector"/>'+
-  '<line data-s5-fixb class="s5-armb"/><line data-s5-fix class="s5-arm"/><line data-s5-fixs class="s5-arms"/>'+
-  '<line data-s5-movb class="s5-armb"/><line data-s5-mov class="s5-arm s5-armmove"/><line data-s5-movs class="s5-arms"/>'+
+  // the wall: stone, fixed; its thin dashed axis is the fixed side of the angle
+  '<rect class="s5-wall" x="'+V.x+'" y="'+(V.y-25)+'" width="'+SASH.wall+'" height="50" rx="4" fill="url(#s5-stone)"/><line class="s5-axis" x1="'+V.x+'" y1="'+V.y+'" x2="'+(V.x+SASH.wall)+'" y2="'+V.y+'"/>'+
+  // the sash: a blue wooden leaf with a glass strip and a small gold handle, turning about the hinge only
+  '<g data-s5-leaf><rect class="s5-leaf" x="0" y="-22" width="'+SASH.len+'" height="44" rx="4" fill="url(#s5-plank)"/><path class="s5-leafline" d="M10 -16H'+(SASH.len-10)+'M10 16H'+(SASH.len-10)+'"/>'+
+   '<rect class="s5-glassp" x="38" y="-11" width="152" height="22" rx="3"/><path class="s5-glassl" d="M88 -10V10M138 -10V10"/><rect class="s5-lhandle" x="212" y="-12" width="16" height="24" rx="4"/><line class="s5-axis" x1="0" y1="0" x2="'+SASH.len+'" y2="0"/></g>'+
   '<g data-s5-cmp class="s5-cmpl" hidden><path data-s5-cmpl/><path data-s5-cmpq class="s5-cmpq"/></g>'+
-  '<circle data-s5-hinge r="17" class="s5-hinge"/></svg>'+
+  '<circle data-s5-hinge r="14" class="s5-hinge"/>'+
+  lab(0,0,'الْجِدَارُ','data-s5-walllabel')+lab(0,0,'الضَّلْفَةُ','data-s5-leaflabel')+'</svg>'+
   '<span class="s5-litmark s5-acutemark" data-s5-litmark hidden>✓ زاوية حادة</span>'+
   '<button type="button" class="s5-knob s5-sashknob" data-s5-knob aria-label="مقبض الضلفة: اسحبه، أو استعمل الأسهم لتفتح النافذة أو تغلقها"></button>');
+ // The window seen from the front: one shared window for both companions, drawn in code, following the same opening.
+ // It sits in the panel's corner on a wide screen and just under the scene on a phone.
+ host.insertAdjacentHTML('afterend','<div class="s5-front" data-s5-front role="img" aria-label="نافذة من الأمام: إطار أزرق بمفصلين ذهبيين وضلفة خشبية بمقبض، تنفتح وتنغلق مع الضلفة في الرسم من أعلى. للتوضيح فقط."><svg viewBox="0 0 275 280" aria-hidden="true" focusable="false"><defs>'+
+  '<linearGradient id="s5-fwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#69afcf"/><stop offset=".4" stop-color="#2776a4"/><stop offset="1" stop-color="#15517d"/></linearGradient>'+
+  '<linearGradient id="s5-fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7effb"/><stop offset="1" stop-color="#f4eed7"/></linearGradient></defs>'+
+  '<rect class="s5-fcard" x="2" y="2" width="271" height="276" rx="18"/><text class="s5-ftitle" x="137" y="38">نافذة من الأمام</text>'+
+  '<rect x="87" y="80" width="130" height="140" fill="url(#s5-fsky)"/><path d="M87 180Q125 152 150 178T217 168V220H87Z" fill="#b6c59a"/><path d="M87 202Q125 170 155 198T217 186V220H87Z" fill="#8fa776"/>'+
+  '<rect class="s5-fframe" x="81" y="74" width="142" height="152" rx="3"/>'+
+  '<g data-s5-fsash><rect x="0" y="0" width="130" height="140" fill="url(#s5-fwood)" stroke="#15466e" stroke-width="3"/><path d="M26 3V137M52 3V137M78 3V137M104 3V137" stroke="#1d5f8c" stroke-width="2" opacity=".7"/><path d="M4 4H126" stroke="#9fd0e6" stroke-width="2" opacity=".7"/><rect x="114" y="58" width="7" height="24" rx="3" fill="#f0c458" stroke="#9d6c22" stroke-width="1.5"/></g>'+
+  '<rect class="s5-fhinge" x="77" y="92" width="9" height="22" rx="2"/><rect class="s5-fhinge" x="77" y="186" width="9" height="22" rx="2"/></svg></div>');
+ const front=host.nextElementSibling;
  const q=k=>host.querySelector(k),svg=q('svg'),knob=q('[data-s5-knob]'),range=ctrl.querySelector('[data-s5-range]'),cmpBtn=ctrl.querySelector('[data-s5-compare]');
- const V=SASH.v,snap=v=>Math.max(10,Math.min(160,Math.round(v/5)*5));
+ const snap=v=>Math.max(10,Math.min(160,Math.round(v/5)*5));
  let deg=s.draft?.deg??SASH.start,compare=!!s.draft?.compare,moved=false,drag=null,tEnd=0,tSave=0;
  const acute=()=>checkAcute(deg);
  const pct=p=>({left:p.x/SW*100+'%',top:p.y/SH*100+'%'});
  const at=(a,r)=>({x:V.x+r*Math.cos(a*DEG),y:V.y-r*Math.sin(a*DEG)});
  const line=(sel,a,b)=>{const l=q(sel);l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y)};
- function draw(){const end=at(deg,SASH.len),fx={x:V.x+SASH.fixed,y:V.y};
-  for(const k of ['[data-s5-fixb]','[data-s5-fix]','[data-s5-fixs]'])line(k,V,fx);
-  for(const k of ['[data-s5-movb]','[data-s5-mov]','[data-s5-movs]'])line(k,V,end);
-  const r=92,e=at(deg,r);q('[data-s5-sector]').setAttribute('d','M'+V.x+' '+V.y+'L'+(V.x+r)+' '+V.y+'A'+r+' '+r+' 0 0 0 '+e.x+' '+e.y+'Z');
+ function draw(){const end=at(deg,SASH.len),t=deg*DEG;
+  // one opening drives both drawings: the plan turns the sash about the hinge, the front view opens the same sash
+  q('[data-s5-leaf]').setAttribute('transform','translate('+V.x+' '+V.y+') rotate('+(-deg)+')');
+  const k=Math.cos(t)+.32*Math.sin(t),b=-.18*Math.sin(t);front.querySelector('[data-s5-fsash]').setAttribute('transform','matrix('+k.toFixed(4)+' '+b.toFixed(4)+' 0 1 87 80)');
+  front.dataset.deg=String(deg);
+  // On a small screen the words grow with the drawing's scale, so they stay readable; they never cover the hinge or the handle.
+  const z=Math.max(1,Math.min(2.2,640/(svg.getBoundingClientRect().width||SW))),L=at(deg,130+(z-1)*20);
+  q('[data-s5-leaflabel]').setAttribute('transform','translate('+(L.x-(54*z)*Math.sin(t))+' '+(L.y-(54*z)*Math.cos(t))+') scale('+z+')');
+  q('[data-s5-walllabel]').setAttribute('transform','translate('+(V.x+SASH.wall/2)+' '+(V.y+38+24*z)+') scale('+z+')');
+  const ti=q('[data-s5-ptitle]');ti.style.fontSize=(30*z)+'px';ti.setAttribute('y',String(300+18*z));
+  const r=72,e=at(deg,r);q('[data-s5-sector]').setAttribute('d','M'+V.x+' '+V.y+'L'+(V.x+r)+' '+V.y+'A'+r+' '+r+' 0 0 0 '+e.x+' '+e.y+'Z');
   const c=SASH.cmp;q('[data-s5-cmpl]').setAttribute('d','M'+(V.x+c)+' '+V.y+'H'+V.x+'V'+(V.y-c));
   q('[data-s5-cmpq]').setAttribute('d','M'+(V.x+30)+' '+V.y+'V'+(V.y-30)+'H'+V.x);
   q('[data-s5-cmp]').toggleAttribute('hidden',!compare);cmpBtn.setAttribute('aria-pressed',String(compare));
   const h=q('[data-s5-hinge]');h.setAttribute('cx',V.x);h.setAttribute('cy',V.y);
-  Object.assign(knob.style,pct(end));Object.assign(q('[data-s5-litmark]').style,pct({x:V.x+175,y:V.y+62}));
+  Object.assign(knob.style,pct(end));Object.assign(q('[data-s5-litmark]').style,pct({x:V.x+SASH.wall/2,y:V.y+88+34*z}));
   range.value=String(deg);range.setAttribute('aria-valuetext','الموضع '+ar((deg-10)/5+1)+' من ٣١');
   const shown=!!s.done&&acute();q('[data-s5-litmark]').hidden=!shown;host.classList.toggle('s5-lit',shown)}
  function keep(){clearTimeout(tSave);tSave=setTimeout(()=>{s.draft={deg,compare};persist();retryBtn()},250)}
@@ -674,13 +702,13 @@ function stageAcute(host,s,ctrl){
  ctrl.querySelectorAll('[data-s5-sash]').forEach(b=>b.onclick=()=>{setDeg(deg+Number(b.dataset.s5Sash)*5);endSoon()});
  // The right-angle corner for comparing: a fixed L with no numbers, its corner on the vertex and one side on the fixed arm.
  cmpBtn.onclick=()=>{compare=!compare;draw();keep()};
- draw();
+ draw();const onResize=()=>{if(host.isConnected)draw();else window.removeEventListener('resize',onResize)};window.addEventListener('resize',onResize);
  function stopAll(){clearTimeout(tEnd);clearTimeout(tSave);tEnd=0;drag=null}
  return {place:draw,
   shown:()=>moved||deg!==SASH.start||compare,
   onHint(n){if(n===1&&!compare){compare=true;draw();keep()}},// the first hint brings the right-angle corner, and moves nothing
   reset(){stopAll();deg=SASH.start;compare=false;moved=false;draw()},
-  stop:stopAll};
+  stop(){stopAll();window.removeEventListener('resize',onResize)}};
 }
 function stageLamp(host,s,ctrl){
  host.insertAdjacentHTML('beforeend','<svg class="s5-roadsvg s5-raysvg" viewBox="0 0 '+SW+' '+SH+'" aria-hidden="true" focusable="false"><defs>'+
