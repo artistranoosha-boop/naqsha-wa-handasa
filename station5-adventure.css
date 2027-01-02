@@ -288,3 +288,21 @@ body.reduce-motion .s5-adventure *{transition:none!important;animation:none!impo
  .s5-adventure.s5-reward-view .s5-ractions{flex-direction:column;align-items:stretch}
 }
 .s5-adventure .s5-keybtn,.s5-adventure .s5-rewardbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+/* ---------- the windows square: a sash seen from above, on the light panel ---------- */
+.s5-adventure.s5-task-view .s5-sector{fill:#e8bc51;opacity:.34}
+.s5-adventure.s5-task-view .s5-armb{stroke:#10365f;stroke-width:28;stroke-linecap:round}
+.s5-adventure.s5-task-view .s5-arm{stroke:#3a8dbe;stroke-width:19;stroke-linecap:round}
+.s5-adventure.s5-task-view .s5-arms{stroke:#bfe1f4;stroke-width:3;stroke-linecap:round;opacity:.8}
+.s5-adventure.s5-task-view .s5-hinge{fill:#f3c34c;stroke:#9b6920;stroke-width:5}
+.s5-adventure.s5-task-view .s5-cmpl path{fill:none;stroke:#b3261e;stroke-width:7;stroke-dasharray:16 10;stroke-linecap:round;stroke-linejoin:round}
+.s5-adventure.s5-task-view .s5-cmpl .s5-cmpq{stroke-dasharray:none;stroke-width:4}
+.s5-adventure.s5-task-view .s5-cmpl{opacity:.85}
+.s5-adventure.s5-task-view .s5-sashknob{border-color:#c79930;cursor:grab}
+.s5-adventure.s5-task-view .s5-sashknob::before{background:#c79930}
+.s5-adventure.s5-task-view .s5-sashknob:active{cursor:grabbing}
+.s5-adventure.s5-task-view .s5-winaim{flex-wrap:wrap;justify-content:center;padding:10px 12px;border-radius:18px;background:#fffdf4;border:2px solid #e6c878}
+.s5-adventure.s5-task-view .s5-winaim input{flex:1 1 180px}
+@media (max-width:760px){.s5-adventure.s5-task-view .s5-winaim input{flex-basis:100%;order:-1}.s5-adventure.s5-task-view .s5-winaim .button{flex:1 1 auto}}
+.s5-adventure.s5-task-view .s5-cmp[aria-pressed=true]{background:#13294b;border-color:#13294b;color:#fff}
+.s5-adventure.s5-task-view .s5-acutemark{white-space:nowrap}
+.s5-adventure.s5-reward-view .s5-rnextq{margin:0 0 4px;font-weight:700;color:#1f5a33}

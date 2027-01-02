@@ -36,6 +36,7 @@ const onEdge=p=>Math.min(p.x-18,982-p.x,p.y-18,542-p.y)<1e-6;assert(onEdge(near)
 const cross=(far.x-near.x)*(A3.y-near.y)-(far.y-near.y)*(A3.x-near.x),cross2=(far.x-near.x)*(B3.y-near.y)-(far.y-near.y)*(B3.x-near.x);assert(Math.abs(cross)<1e-6&&Math.abs(cross2)<1e-6,'A and B on the line');
 const along=p=>((p.x-near.x)*(far.x-near.x)+(p.y-near.y)*(far.y-near.y))/((far.x-near.x)**2+(far.y-near.y)**2);assert(along(A3)>0.05&&along(A3)<0.95&&along(B3)>0.05&&along(B3)<0.95,'A and B inside, not endpoints');
 assert.equal(g.checkLine(full),'done');assert.equal(g.checkLine(full/2),'short');assert.equal(g.checkLine(0),'empty');
+for(const d of [20,45,75,10,85])assert(g.checkAcute(d),'acute '+d);for(const d of [90,120,160,0,180])assert(!g.checkAcute(d),'not acute '+d);assert.equal(g.angleBetween({x:1,y:0},{x:0,y:-1}),90);
 // الحفظ: مخطط مُتحقَّق منه، ولا قطعة دون إكمال المراحل الثلاث، ولا تكرار.
 assert.equal(S.KEY,'stationFiveAdventureV1');
 const ok=S.read(undefined);assert(!ok.bad&&ok.state.pieces.length===0);
@@ -44,6 +45,7 @@ const stage=(done,draft=null)=>({done,attempts:1,hint:false,draft});
 const forged=S.read({version:1,places:{oldTown:{current:1,stages:[stage(true),stage(false),stage(false)]}},pieces:['oldTown','oldTown']});
 assert(!forged.bad&&forged.state.pieces.length===0&&!forged.state.places.oldTown.complete,'no piece without three solved stages');
 const real=S.read({version:1,places:{oldTown:{current:2,stages:[stage(true,{from:'B',to:'A',end:null}),stage(true,{angle:toL}),stage(true,{ext:300})]}},pieces:['oldTown','oldTown']});
+const wb=S.read({version:1,places:{oldTown:{current:0,stages:[stage(true),stage(true),stage(true)]},windows:{current:0,stages:[{done:true,attempts:1,hint:false,hints:0,draft:{deg:0}},{done:true},{done:true}]}},pieces:['windows']});assert(!wb.bad&&wb.state.places.oldTown.complete&&wb.state.places.windows.stages[0].draft===null&&!wb.state.places.windows.complete&&!wb.state.pieces.includes('windows'),'a broken windows draft is dropped alone; no windows piece without its tasks');
 assert.deepEqual([...real.state.pieces],['oldTown'],'a piece is kept once');
 assert(S.read({version:1,places:{oldTown:{current:0,stages:[stage(false,{from:'Z',to:null,end:null}),stage(false),stage(false)]}},pieces:[]}).bad,'rejects a bad draft');
 // لا تمسّ المغامرة النجوم ولا الإتقان ولا علامة إكمال المحطات.
